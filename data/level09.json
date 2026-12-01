@@ -1,0 +1,444 @@
+{
+ "title": "부사 역할: 부정사·부사절·분사구문",
+ "goal": "목적·원인·결과의 to부정사, 부사절, 분사구문을 문장 뼈대와 구별해 읽는다.",
+ "tip": "뼈대(S+V)를 먼저 잡고, 앞뒤에 붙은 덩어리가 '왜·언제·어떻게'를 말해 주면 수식어(M)입니다. 분사구문은 생략된 접속사를 떠올려 보세요.",
+ "words": [
+  "surprised=놀란",
+  "scientist=과학자",
+  "although=비록 ~이지만",
+  "run into=우연히 만나다",
+  "lift=들어 올리다",
+  "until=~할 때까지",
+  "picnic=소풍",
+  "save=(돈을) 모으다, 저축하다",
+  "smart=똑똑한",
+  "as soon as=~하자마자",
+  "shower=샤워",
+  "so that=~하도록",
+  "fall asleep=잠들다",
+  "island=섬",
+  "bank=은행",
+  "while=~하는 동안",
+  "bench=벤치",
+  "unless=~하지 않으면",
+  "hurry=서두르다",
+  "accent=억양, 말투",
+  "even though=비록 ~일지라도",
+  "empty=비어 있는",
+  "wake up=잠에서 깨다",
+  "drive=운전하다",
+  "in order to=~하기 위해",
+  "result=결과",
+  "cause=원인, 일으키다",
+  "purpose=목적",
+  "finally=마침내",
+  "once=일단 ~하면",
+  "since=~ 이후로, ~ 때문에",
+  "though=~이지만",
+  "judging from=~으로 판단하건대",
+  "turn left=왼쪽으로 돌다",
+  "nervous=긴장한",
+  "relieved=안도한",
+  "prepare=준비하다",
+  "prevent=막다, 예방하다",
+  "achieve=성취하다",
+  "improve=향상시키다",
+  "comfortable=편안한",
+  "crowded=붐비는",
+  "exhausted=몹시 지친",
+  "confident=자신감 있는",
+  "terrible=끔찍한"
+ ],
+ "items": [
+  {
+   "id": "s01",
+   "c": "S:She=그녀는|V:went=갔다|M:to the library=도서관에|M:to borrow some books=책을 몇 권 빌리기 위해",
+   "t": "그녀는 책을 몇 권 빌리러 도서관에 갔다.",
+   "q": "to borrow의 의미는?",
+   "a": [
+    "목적(~하기 위해)",
+    "감정의 원인",
+    "결과",
+    "명사 수식"
+   ],
+   "x": "in order to borrow와 같은 목적의 의미입니다."
+  },
+  {
+   "id": "s02",
+   "c": "S:I=나는|V:was=~였다|C:surprised=놀란|M:to hear the news=그 소식을 듣고",
+   "t": "나는 그 소식을 듣고 놀랐다.",
+   "q": "to hear의 의미는?",
+   "a": [
+    "감정의 원인(~해서)",
+    "목적",
+    "결과",
+    "조건"
+   ],
+   "x": "감정 형용사(surprised, happy, sad) 뒤의 to부정사는 감정의 원인입니다."
+  },
+  {
+   "id": "s03",
+   "c": "S:He=그는|V:grew up=자랐다|M:to be a famous scientist=그래서 유명한 과학자가 되었다",
+   "t": "그는 자라서 유명한 과학자가 되었다.",
+   "q": "to be의 의미는?",
+   "a": [
+    "결과(~해서 결국 …하다)",
+    "목적",
+    "원인",
+    "조건"
+   ],
+   "x": "grow up to be ~ = 자라서 ~가 되다. 결과 용법입니다."
+  },
+  {
+   "id": "s04",
+   "c": "M:Although it was raining=비가 오고 있었지만|S:they=그들은|V:played=했다|O:soccer=축구를",
+   "t": "비가 오고 있었지만 그들은 축구를 했다.",
+   "q": "Although의 뜻은?",
+   "a": [
+    "비록 ~이지만",
+    "~때문에",
+    "~하자마자",
+    "만약 ~라면"
+   ],
+   "x": "양보의 부사절 접속사입니다. (= Though, Even though)"
+  },
+  {
+   "id": "s05",
+   "c": "M:If you study hard=열심히 공부하면|S:you=너는|V:will pass=통과할 것이다|O:the test=시험을",
+   "t": "열심히 공부하면 너는 시험에 통과할 것이다.",
+   "q": "If절에 will study가 아니라 study를 쓴 이유는?",
+   "a": [
+    "조건의 부사절에서는 현재 시제가 미래를 대신하므로",
+    "과거 일이므로",
+    "명령문이므로",
+    "가정법이므로"
+   ],
+   "x": "시간·조건의 부사절에서는 미래의 일도 현재 시제로 씁니다."
+  },
+  {
+   "id": "s06",
+   "c": "M:Walking down the street=길을 걷다가|S:I=나는|V:ran into=우연히 만났다|O:my old teacher=옛 선생님을",
+   "t": "길을 걷다가 나는 옛 선생님을 우연히 만났다.",
+   "q": "Walking down the street와 같은 뜻은?",
+   "a": [
+    "While I was walking down the street",
+    "Because I walked down the street",
+    "If I walk down the street",
+    "Although I walked down the street"
+   ],
+   "x": "분사구문은 문맥에 따라 접속사를 살려 해석합니다. 여기서는 '~하는 동안'입니다."
+  },
+  {
+   "id": "s07",
+   "c": "M:Tired from the long trip=긴 여행으로 피곤해서|S:she=그녀는|V:went=갔다|M:to bed early=일찍 잠자리에",
+   "t": "긴 여행으로 피곤해서 그녀는 일찍 잠자리에 들었다.",
+   "q": "Tired 앞에 생략된 말은?",
+   "a": [
+    "Being",
+    "Having",
+    "To be",
+    "It"
+   ],
+   "x": "(Being) Tired ~: 분사구문의 Being은 흔히 생략됩니다. 이유를 나타냅니다."
+  },
+  {
+   "id": "s08",
+   "c": "M:Not knowing what to say=무슨 말을 해야 할지 몰라서|S:he=그는|V:kept=유지했다|C:silent=침묵하는",
+   "t": "무슨 말을 해야 할지 몰라서 그는 침묵을 지켰다.",
+   "q": "분사구문의 부정어 Not의 위치는?",
+   "a": [
+    "분사 바로 앞",
+    "주어 뒤",
+    "문장 맨 끝",
+    "동사 뒤"
+   ],
+   "x": "분사구문의 부정은 분사 앞에 not/never를 둡니다."
+  },
+  {
+   "id": "s09",
+   "c": "S:The box=그 상자는|V:was=~였다|C:too heavy=너무 무거운|M:for me to lift=내가 들기에는",
+   "t": "그 상자는 너무 무거워서 내가 들 수 없었다.",
+   "q": "같은 뜻의 문장은?",
+   "a": [
+    "The box was so heavy that I couldn't lift it.",
+    "The box was heavy enough for me to lift.",
+    "The box was so heavy that I could lift it.",
+    "The box was not heavy, so I lifted it."
+   ],
+   "x": "too ~ to-v = 너무 ~해서 …할 수 없다 = so ~ that S can't."
+  },
+  {
+   "id": "s10",
+   "c": "M:Having finished his homework=숙제를 끝낸 후|S:he=그는|V:went out=나갔다|M:to play=놀러",
+   "t": "숙제를 끝낸 후 그는 놀러 나갔다.",
+   "q": "Having finished를 쓴 이유는?",
+   "a": [
+    "주절보다 먼저 일어난 일이므로 (완료형 분사구문)",
+    "수동태이므로",
+    "미래의 일이므로",
+    "진행 중인 일이므로"
+   ],
+   "x": "Having p.p.는 주절의 시점보다 앞선 일을 나타냅니다."
+  },
+  {
+   "id": "s11",
+   "c": "S:I=나는|V:will wait=기다릴 것이다|M:until you come back=네가 돌아올 때까지",
+   "t": "네가 돌아올 때까지 나는 기다릴 것이다.",
+   "q": "until절에 will come이 아니라 come을 쓴 이유는?",
+   "a": [
+    "시간의 부사절에서는 현재 시제가 미래를 대신하므로",
+    "과거 일이므로",
+    "가정법이므로",
+    "you가 2인칭이므로"
+   ],
+   "x": "when, until, before, after, as soon as 등 시간 부사절의 규칙입니다."
+  },
+  {
+   "id": "s12",
+   "c": "M:The weather being nice=날씨가 좋아서|S:we=우리는|V:went=갔다|M:on a picnic=소풍을",
+   "t": "날씨가 좋아서 우리는 소풍을 갔다.",
+   "q": "분사 앞에 The weather를 남긴 이유는?",
+   "a": [
+    "분사구문의 주어가 주절의 주어(we)와 다르므로",
+    "강조하기 위해",
+    "목적어이므로",
+    "생략하면 안 되는 관사 때문에"
+   ],
+   "x": "분사구문의 주어가 주절과 다르면 주어를 남깁니다 (독립분사구문). = As the weather was nice"
+  },
+  {
+   "id": "s13",
+   "c": "S:He=그는|V:saved=모았다|O:money=돈을|M:to buy a new bike=새 자전거를 사기 위해",
+   "t": "그는 새 자전거를 사려고 돈을 모았다.",
+   "q": "to buy의 의미는?",
+   "a": [
+    "목적 (~하기 위해)",
+    "원인",
+    "결과",
+    "판단의 근거"
+   ],
+   "x": "in order to buy와 같은 목적의 의미입니다."
+  },
+  {
+   "id": "s14",
+   "c": "S:I=나는|V:was=~였다|C:happy=기쁜|M:to see my old friends=옛 친구들을 만나서",
+   "t": "옛 친구들을 만나서 기뻤다.",
+   "q": "to see의 의미는?",
+   "a": [
+    "감정의 원인 (~해서)",
+    "목적",
+    "결과",
+    "조건"
+   ],
+   "x": "감정 형용사 뒤의 to부정사는 원인을 나타냅니다."
+  },
+  {
+   "id": "s15",
+   "c": "S:She=그녀는|V:must be=~임에 틀림없다|C:smart=똑똑한|M:to solve the problem so quickly=그 문제를 그렇게 빨리 풀다니",
+   "t": "그 문제를 그렇게 빨리 풀다니 그녀는 똑똑한 게 틀림없다.",
+   "q": "to solve의 의미는?",
+   "a": [
+    "판단의 근거 (~하다니)",
+    "목적",
+    "결과",
+    "조건"
+   ],
+   "x": "must be, can't be 등의 판단 뒤에 오는 to부정사는 판단의 근거입니다."
+  },
+  {
+   "id": "s16",
+   "c": "S:This book=이 책은|V:is=~이다|C:easy=쉬운|M:to read=읽기에",
+   "t": "이 책은 읽기 쉽다.",
+   "q": "to read가 꾸미는 말은?",
+   "a": [
+    "easy",
+    "book",
+    "is",
+    "This"
+   ],
+   "x": "형용사 easy를 꾸며 '~하기에 쉬운'이라는 뜻입니다."
+  },
+  {
+   "id": "s17",
+   "c": "M:Because he was sick=아팠기 때문에|S:he=그는|V:stayed=머물렀다|M:at home=집에",
+   "t": "그는 아파서 집에 있었다.",
+   "q": "Because절의 역할은?",
+   "a": [
+    "이유를 나타내는 부사절",
+    "명사절",
+    "형용사절",
+    "주어"
+   ],
+   "x": "Because + S + V = ~ 때문에 (이유)."
+  },
+  {
+   "id": "s18",
+   "c": "M:As soon as I got home=집에 도착하자마자|S:I=나는|V:took=했다|O:a shower=샤워를",
+   "t": "나는 집에 오자마자 샤워를 했다.",
+   "q": "As soon as의 뜻은?",
+   "a": [
+    "~하자마자",
+    "~만큼 빨리",
+    "~하는 동안",
+    "~ 때문에"
+   ],
+   "x": "As soon as + S + V = ~하자마자."
+  },
+  {
+   "id": "s19",
+   "c": "S:He=그는|V:spoke=말했다|M:slowly=천천히|M:so that everyone could understand=모두가 이해할 수 있도록",
+   "t": "그는 모두가 이해할 수 있도록 천천히 말했다.",
+   "q": "so that의 의미는?",
+   "a": [
+    "목적 (~하도록)",
+    "결과 (그래서)",
+    "양보",
+    "조건"
+   ],
+   "x": "so that + S + can/could = ~하도록 (목적)."
+  },
+  {
+   "id": "s20",
+   "c": "S:The movie=그 영화는|V:was=~였다|C:so boring=너무 지루한|M:that I fell asleep=그래서 나는 잠들었다",
+   "t": "그 영화는 너무 지루해서 나는 잠들었다.",
+   "q": "so ~ that의 의미는?",
+   "a": [
+    "너무 ~해서 …하다 (결과)",
+    "~하도록 (목적)",
+    "~만큼",
+    "비록 ~지만"
+   ],
+   "x": "so + 형용사 + that + S + V = 너무 ~해서 …하다."
+  },
+  {
+   "id": "s21",
+   "c": "M:Seen from the sky=하늘에서 보면|S:the island=그 섬은|V:looks=보인다|C:like a heart=하트 모양처럼",
+   "t": "하늘에서 보면 그 섬은 하트 모양처럼 보인다.",
+   "q": "Seen(과거분사)으로 시작한 이유는?",
+   "a": [
+    "섬이 '보여지는' 수동 관계이므로",
+    "과거 시제이므로",
+    "완료형이므로",
+    "명령문이므로"
+   ],
+   "x": "= When it is seen from the sky. 수동 분사구문입니다."
+  },
+  {
+   "id": "s22",
+   "c": "M:Turning left=왼쪽으로 돌면|S:you=너는|V:will find=찾을 것이다|O:the bank=은행을",
+   "t": "왼쪽으로 돌면 은행이 보일 거야.",
+   "q": "Turning left와 같은 뜻은?",
+   "a": [
+    "If you turn left",
+    "Because you turned left",
+    "Although you turn left",
+    "While you turned left"
+   ],
+   "x": "분사구문은 문맥에 맞는 접속사를 살려 해석합니다. 여기서는 조건입니다."
+  },
+  {
+   "id": "s23",
+   "c": "M:While I was studying=내가 공부하는 동안|S:my brother=남동생은|V:was playing=하고 있었다|O:games=게임을",
+   "t": "내가 공부하는 동안 남동생은 게임을 하고 있었다.",
+   "q": "While의 뜻은?",
+   "a": [
+    "~하는 동안",
+    "~하자마자",
+    "~ 때문에",
+    "~할 때까지"
+   ],
+   "x": "While + S + V = ~하는 동안 (또는 '반면에')."
+  },
+  {
+   "id": "s24",
+   "c": "S:She=그녀는|V:sat=앉아 있었다|M:on the bench=벤치에|M:reading a book=책을 읽으면서",
+   "t": "그녀는 책을 읽으면서 벤치에 앉아 있었다.",
+   "q": "reading a book의 의미는?",
+   "a": [
+    "동시 동작 (~하면서)",
+    "목적",
+    "조건",
+    "양보"
+   ],
+   "x": "주절의 동작과 동시에 일어나는 일을 나타내는 분사구문입니다."
+  },
+  {
+   "id": "s25",
+   "c": "M:Unless you hurry=서두르지 않으면|S:you=너는|V:will miss=놓칠 것이다|O:the train=기차를",
+   "t": "서두르지 않으면 기차를 놓칠 거야.",
+   "q": "Unless와 같은 뜻은?",
+   "a": [
+    "If ~ not",
+    "Because",
+    "Although",
+    "Until"
+   ],
+   "x": "Unless = If ~ not (~하지 않으면)."
+  },
+  {
+   "id": "s26",
+   "c": "M:Born in Canada=캐나다에서 태어나서|S:he=그는|V:speaks=한다|O:English and French=영어와 프랑스어를",
+   "t": "그는 캐나다에서 태어나서 영어와 프랑스어를 한다.",
+   "q": "Born 앞에 생략된 말은?",
+   "a": [
+    "Being",
+    "Having",
+    "To be",
+    "It"
+   ],
+   "x": "(Being) Born ~: 이유를 나타내는 수동 분사구문입니다. = As he was born in Canada."
+  },
+  {
+   "id": "s27",
+   "c": "S:He=그는|V:is=~이다|C:old enough=충분히 나이가 든|M:to drive a car=차를 운전할 만큼",
+   "t": "그는 차를 운전할 만큼 나이가 들었다.",
+   "q": "enough의 위치가 바른 이유는?",
+   "a": [
+    "형용사 뒤에 enough가 오므로",
+    "enough는 항상 문장 끝에 오므로",
+    "enough가 명사이므로",
+    "강조하기 위해"
+   ],
+   "x": "형용사/부사 + enough + to-v: ~할 만큼 충분히 …한."
+  },
+  {
+   "id": "s28",
+   "c": "M:Even though she was tired=비록 피곤했지만|S:she=그녀는|V:kept=계속했다|O:working=일하는 것을",
+   "t": "그녀는 피곤했지만 계속 일했다.",
+   "q": "Even though의 뜻은?",
+   "a": [
+    "비록 ~지만",
+    "~ 때문에",
+    "~하는 동안",
+    "만약 ~라면"
+   ],
+   "x": "Even though = Although (양보)."
+  },
+  {
+   "id": "s29",
+   "c": "M:Judging from his accent=그의 억양으로 판단하건대|S:he=그는|V:must be=~임에 틀림없다|C:from Australia=호주 출신",
+   "t": "억양으로 보아 그는 호주 출신인 게 틀림없다.",
+   "q": "Judging from에 대한 설명으로 알맞은 것은?",
+   "a": [
+    "주절의 주어와 관계없이 쓰는 관용적 분사구문",
+    "수동 분사구문",
+    "완료형 분사구문",
+    "진행형"
+   ],
+   "x": "judging from(~으로 판단하건대), generally speaking 등은 관용적으로 쓰는 분사구문입니다."
+  },
+  {
+   "id": "s30",
+   "c": "S:I=나는|V:woke up=잠에서 깼다|M:only to find the house empty=그런데 결국 집이 비어 있었다",
+   "t": "나는 잠에서 깼는데, 집이 텅 비어 있었다.",
+   "q": "only to의 의미는?",
+   "a": [
+    "(그러나) 결국 ~하게 되었다 (결과)",
+    "~하기 위해서만",
+    "~하기 직전에",
+    "~할 만큼"
+   ],
+   "x": "only to-v: 결과를 나타내며 주로 실망스러운 결과에 씁니다."
+  }
+ ]
+}

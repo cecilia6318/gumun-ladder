@@ -1,0 +1,293 @@
+// 구문 사다리 — 학생용 앱
+{
+const {ROLES,RORDER,esc,shuf,API,ann,legend,speak,summary,apiGet,apiPost}=G;
+const PASS=10,NQ=12,PRAC_MIN=8,RETRY=4;
+const STAGES=[
+ {k:'slides',t:'단어 카드',d:'카드를 모두 넘겨 보기'},
+ {k:'meaning',t:'뜻 맞추기',d:'20문제 중 16개 이상',n:20,pass:16,types:['m']},
+ {k:'spelling',t:'단어 쓰기',d:'15문제 중 11개 이상',n:15,pass:11,types:['s']},
+ {k:'match',t:'짝 맞추기',d:'4판 · 실수 8번 이하',rounds:4,size:6,maxMiss:8},
+ {k:'quiz',t:'최종 퀴즈',d:'25문제 중 20개 이상',n:25,pass:20,mix:{m:10,w:10,s:5}}];
+const $=s=>document.querySelector(s);
+const def=()=>({id:'',name:'',placed:false,cur:0,passed:{},voc:{},prac:{},wrong:[],tests:[],need:{},ans:0,cor:0,last:0});
+let L=[],P=null,V='login',lvSel=0,C=null,Q=null,VQ=null,VM=null,VS=null,VR=null,warn='',syncState='',loginErr='',busy=false;
+let saving=Promise.resolve(),pendingSave=false;
+
+/* ---------- 저장 ---------- */
+const lkey=id=>'gubun:'+id;
+function loadLocal(id){try{return JSON.parse(localStorage.getItem(lkey(id))||'null')}catch(e){return null}}
+function saveLocal(){try{localStorage.setItem(lkey(P.id),JSON.stringify(P));localStorage.setItem('gubun:last',JSON.stringify({id:P.id,name:P.name}))}catch(e){}}
+function save(){P.last=Date.now();saveLocal();if(!API)return;
+  if(pendingSave)return;pendingSave=true;
+  saving=saving.then(async()=>{pendingSave=false;setSync('저장 중…');
+    const body={action:'save',id:P.id,name:P.name,summary:summary(P,L),data:JSON.parse(JSON.stringify(P))};
+    for(let t=0;t<2;t++){try{const r=await apiPost(body);if(r&&r.ok){setSync('저장됨 ✓');return}
+        if(r&&r.error==='name_mismatch'){setSync('저장 실패: 학번과 이름이 맞지 않아요',1);return}throw new Error(r&&r.error)}
+      catch(e){if(t)setSync('저장 실패 · 다음 활동 때 다시 저장해요',1);else await new Promise(r=>setTimeout(r,1500))}}})}
+function setSync(t,bad){syncState=t;const el=$('#sync');if(el){el.textContent=t;el.className='sync'+(bad?' bad':'')}}
+
+/* ---------- 공통 ---------- */
+const roleSet=lv=>{const s=new Set(['S','V','O','C','M']);L[lv].items.forEach(it=>it.ch.forEach(c=>{if(ROLES[c.r])s.add(c.r)}));return RORDER.filter(r=>s.has(r))};
+const pracIds=lv=>P.prac[lv]||[];
+const wkey=(lv,id)=>lv+':'+id;
+const itemById=(lv,id)=>L[lv]&&L[lv].items.find(it=>it.id===id);
+const vocabDone=lv=>P.passed[lv]==='place'||!!(P.voc[lv]&&P.voc[lv].quiz);
+const stageDone=(lv,s)=>!!(P.voc[lv]&&P.voc[lv][STAGES[s].k]);
+const stageOpen=(lv,s)=>P.passed[lv]==='place'||s===0||stageDone(lv,s-1);
+const nextStage=lv=>{for(let s=0;s<STAGES.length;s++)if(!stageDone(lv,s))return s;return -1};
+
+function nav(){const n=$('#nav');if(!P){n.innerHTML='';return}
+  const it=[['home','학습'],['review','오답노트'+(P.wrong.length?' '+P.wrong.length:'')]];
+  const on=v=>V===v||(v==='home'&&!['review'].includes(V));
+  n.innerHTML=it.map(([v,t])=>`<button class="nb${on(v)?' on':''}" data-act="${v}">${esc(t)}</button>`).join('')+
+   `<span class="who">${esc(P.name)} · ${esc(P.id)}</span><button class="nb" data-act="logout">나가기</button>`+(API?`<span id="sync" class="sync">${esc(syncState)}</span>`:'')}
+const VIEWS={};
+function render(keep){nav();const y=window.scrollY;const f=VIEWS[V]||VIEWS.home;
+  $('#app').innerHTML=(warn&&!['card','test','vq','match','slides'].includes(V)?`<div class="note">${esc(warn)}</div>`:'')+f();
+  window.scrollTo({top:keep?y:0})}
+const rr=()=>render(true);
+
+/* ---------- 로그인 ---------- */
+VIEWS.login=()=>{let last=null;try{last=JSON.parse(localStorage.getItem('gubun:last')||'null')}catch(e){}
+  return `<div class="card pop"><h1>구문 사다리</h1><p class="sub">이름과 학번을 입력하고 시작하세요. 다음에도 같은 이름과 학번으로 들어오면 이어서 학습할 수 있어요.</p>
+${ann(G.parseChunks('S:Every step=한 걸음 한 걸음이|V:takes=데려간다|O:you=너를|M:higher=더 높이'),{ko:true})}
+<form id="fl"><label for="nm">이름</label><input id="nm" type="text" maxlength="20" required autocomplete="off" value="${last?esc(last.name):''}">
+<label for="sid">학번 (다섯 자리, 예: 10101)</label><input id="sid" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="off" value="${last?esc(last.id):''}">
+${loginErr?`<p class="err">${esc(loginErr)}</p>`:''}
+<div class="row" style="margin-top:18px"><button class="btn pri" type="submit" ${busy?'disabled':''}>${busy?'불러오는 중…':'시작하기'}</button></div></form>
+${API?'':'<p class="sub" style="margin-top:16px">※ 기록 저장 서버가 설정되지 않아 학습 기록이 이 기기에만 저장됩니다.</p>'}</div>`};
+async function doLogin(name,id){loginErr='';busy=true;render();
+  let local=loadLocal(id);if(local&&local.name!==name)local=null;
+  let remote=null,ok=!API;
+  if(API){try{const r=await apiGet({action:'load',id,name});
+      if(r&&r.ok){remote=r.data;ok=true}else if(r&&r.error==='name_mismatch'){busy=false;loginErr='이 학번은 다른 이름으로 등록되어 있어요. 이름을 확인하거나 선생님께 문의하세요.';render();return}
+      else throw new Error(r&&r.error)}
+    catch(e){warn='기록 저장 서버에 연결하지 못했어요. 지금은 이 기기에 저장하고, 연결되면 다시 저장합니다.'}}
+  let p=remote&&(!local||(+remote.last||0)>=(+local.last||0))?remote:local;
+  P=Object.assign(def(),p||{});P.id=id;P.name=name;busy=false;
+  if(!p){P.last=Date.now();save();V='placeIntro'}else{saveLocal();if(API&&ok&&local&&(!remote||(+local.last||0)>(+remote.last||0)))save();V='home'}
+  render()}
+
+/* ---------- 진단 ---------- */
+VIEWS.placeIntro=()=>`<div class="card pop"><h1>${esc(P.name)}님, 어디서부터 시작할까요?</h1>
+<p class="sub">진단 테스트는 ${L.length}개 단계에서 2문제씩, 모두 ${L.length*2}문제예요(약 10분). 결과에 따라 시작 단계가 정해지고, 그 아래 단계는 통과한 것으로 처리돼요. 통과 처리된 단계도 언제든 들어가 복습할 수 있어요.</p>
+<div class="row"><button class="btn pri" data-act="placeStart">진단 테스트 보기</button><button class="btn" data-act="placeSkip">1단계부터 시작</button></div></div>`;
+
+/* ---------- 홈 ---------- */
+VIEWS.home=()=>{const passed=Object.keys(P.passed).length,acc=P.ans?Math.round(P.cor/P.ans*100):0,cur=Math.min(P.cur,L.length-1),vd=vocabDone(cur),ns=nextStage(cur);
+  const nx=L[cur].items.find(it=>it.id===nextId(cur))||L[cur].items[0];
+  return `<h1>${esc(P.name)}님의 구문 사다리</h1><p class="sub">학번 ${esc(P.id)} · 지금 단계: ${cur+1}. ${esc(L[cur].title)}</p>
+<div class="card pop">${vd?`<p class="lab">다음에 읽을 문장 · ${cur+1}단계</p>${ann(nx.ch,{hide:true})}
+<div class="row" style="margin-top:12px"><button class="btn pri" data-act="practice" data-lv="${cur}">구문 학습 이어 하기</button><button class="btn" data-act="level" data-lv="${cur}">단계 보기</button></div>`:
+`<p class="lab">${cur+1}단계 어휘부터 익혀요</p><p class="qm" style="margin:4px 0 12px">${esc(STAGES[ns<0?0:ns].t)} <span class="sub" style="font-size:15px;font-weight:400">· 어휘 ${L[cur].W.length}개</span></p>
+<div class="row"><button class="btn pri" data-act="stage" data-lv="${cur}" data-s="${ns<0?0:ns}">어휘 학습 이어 하기</button><button class="btn" data-act="level" data-lv="${cur}">단계 보기</button></div>`}</div>
+<div class="stats"><div class="st"><b>${cur+1}<small style="font-size:14px"> / ${L.length}</small></b><span>현재 단계</span></div><div class="st"><b>${passed}</b><span>통과한 단계</span></div><div class="st"><b>${acc}%</b><span>구문 연습 정답률</span></div><div class="st"><b>${P.wrong.length}</b><span>오답노트 문장</span></div></div>
+${!P.placed?`<div class="note">아직 진단 테스트를 보지 않았어요. <button class="btn sm" style="margin-left:6px" data-act="placeIntro">진단 테스트 보기</button></div>`:''}
+<h2>단계</h2><div class="ladder">${L.map((l,i)=>{const lock=i>P.cur,done=!!P.passed[i],n=pracIds(i).length,vs=STAGES.filter((_,s)=>stageDone(i,s)).length,best=Math.max(0,...P.tests.filter(t=>t.lv===i).map(t=>t.s));
+  const pill=done?`<span class="pill g">${P.passed[i]==='place'?'진단 통과':'통과 ✓'}</span>`:lock?'<span class="pill">잠김</span>':`<span class="pill b">${vocabDone(i)?'구문 학습 중':`어휘 ${vs}/5`}${best?` · 최고 ${best}/${NQ}`:''}</span>`;
+  return `<button class="lv${lock?' lock':''}${done?' done':''}${i===P.cur&&!done?' now':''}" ${lock?'disabled':`data-act="level" data-lv="${i}"`}><span class="no">${i+1}</span><span><h3>${esc(l.title)}</h3><p>${esc(l.goal)}</p><span class="bar" title="어휘 ${vs}/5 · 문장 ${n}/${l.items.length}"><i style="width:${(vs/5*0.3+Math.min(1,n/l.items.length)*0.7)*100}%"></i></span></span>${pill}</button>`}).join('')}</div>`};
+
+/* ---------- 단계 화면 ---------- */
+VIEWS.level=()=>{const lv=lvSel,l=L[lv],n=pracIds(lv).length,need=P.need[lv]||0,done=!!P.passed[lv],vd=vocabDone(lv);
+  const can=vd&&n>=PRAC_MIN&&!need,why=!vd?'어휘 최종 퀴즈를 통과하면 구문 학습이 열려요.':n<PRAC_MIN?`문장을 ${PRAC_MIN}개 이상 학습하면 통과 테스트를 볼 수 있어요 (지금 ${n}개).`:need?`지난 테스트를 통과하지 못했어요. 문장 ${need}개를 더 학습하면 다시 도전할 수 있어요.`:`${NQ}문제 중 ${PASS}문제 이상 맞히면 통과, 다음 단계가 열려요.`;
+  const tests=P.tests.filter(t=>t.lv===lv).slice(-5).reverse();
+  return `<p class="lab">${lv+1}단계</p><h1>${esc(l.title)}</h1><p class="sub">${esc(l.goal)}</p>
+<div class="sec"><span class="num">1</span><h2>어휘 익히기 <span class="sub" style="font-size:15px;font-weight:400">· ${l.W.length}개</span></h2></div>
+<p class="sub" style="margin:4px 0 0">다섯 활동을 차례로 통과하면 구문 학습이 열려요. 통과한 활동은 언제든 다시 할 수 있어요.</p>
+<div class="track">${STAGES.map((s,i)=>{const d=stageDone(lv,i),open=stageOpen(lv,i),nx=!d&&open;
+  return `<button class="tk${d?' done':''}${nx?' next':''}" data-act="stage" data-lv="${lv}" data-s="${i}" ${open?'':'disabled'}><b>${i+1}. ${s.t}</b><span>${d?'통과 ✓':open?esc(s.d):'잠김'}</span></button>`}).join('')}</div>
+<div class="sec"><span class="num">2</span><h2>구문 학습</h2></div>
+<div class="${vd?'':'locked'}"><div class="card" style="margin-top:8px"><p class="lab">읽기 요령</p><p style="margin:0">${esc(l.tip)}</p>${legend(roleSet(lv))}</div>
+<div class="row" style="margin:18px 0"><button class="btn pri" data-act="practice" data-lv="${lv}" ${vd?'':'disabled'}>${n<l.items.length?'다음 문장 학습':'복습하기 (무작위)'}</button>
+<button class="btn" data-act="testStart" data-lv="${lv}" ${can?'':'disabled'}>${done&&P.passed[lv]==='test'?'테스트 다시 보기':'통과 테스트'}</button></div>
+<p class="sub">${esc(why)}</p>
+${tests.length?`<p class="lab">최근 테스트</p><p class="sub">${tests.map(t=>`${t.s}/${t.n}${t.ok?' 통과':''}`).join(' · ')}</p>`:''}
+<h2>이 단계의 문장 ${n}/${l.items.length}</h2><div class="list">${l.items.map(it=>{const did=pracIds(lv).includes(it.id),w=P.wrong.includes(wkey(lv,it.id));
+  return `<button class="li" data-act="practice" data-lv="${lv}" data-id="${esc(it.id)}" ${vd?'':'disabled'}><span class="ck2">${did?'✓':''}</span><span class="en2">${esc(it.en)}</span>${w?'<span class="pill r">오답</span>':''}</button>`}).join('')}</div></div>`};
+function nextId(lv){const p=pracIds(lv),items=L[lv].items;const f=items.find(it=>!p.includes(it.id));if(f)return f.id;
+  const w=items.filter(it=>P.wrong.includes(wkey(lv,it.id)));const pool=w.length?w:items;return pool[Math.random()*pool.length|0].id}
+
+/* ---------- 어휘: 단어 카드 ---------- */
+VIEWS.slides=()=>{const W=L[VS.lv].W,w=W[VS.i],all=VS.seen.size>=W.length;
+  return `${vhead(VS.lv,0)}<div class="card"><p class="lab">카드를 눌러 뜻을 확인하세요 · ${VS.i+1}/${W.length} · 본 카드 ${VS.seen.size}개</p>
+<button class="flash pop" data-act="flip">${VS.flip?`<span><span class="w" style="font-size:clamp(28px,5vw,40px)">${esc(w.w)}</span><br><span class="m">${esc(w.m)}</span></span>`:`<span><span class="w">${esc(w.w)}</span><span class="h">눌러서 뜻 보기</span></span>`}</button>
+<div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" data-act="slide" data-d="-1" ${VS.i?'':'disabled'}>← 이전</button><button class="spk" data-act="say">🔊 발음 듣기</button><button class="btn ${VS.flip?'pri':''}" data-act="slide" data-d="1" ${VS.i<W.length-1?'':'disabled'}>다음 →</button></div>
+<div class="bar" style="margin-top:14px"><i style="width:${VS.seen.size/W.length*100}%"></i></div>
+<div class="row" style="margin-top:16px"><button class="btn pri" data-act="slidesDone" ${all?'':'disabled'}>${all?'단어 카드 완료':`카드를 모두 보면 완료할 수 있어요 (${W.length-VS.seen.size}개 남음)`}</button></div></div>
+<details><summary>전체 단어 목록 보기</summary><table><tbody>${W.map(x=>`<tr><td style="font-family:Newsreader,serif;font-size:18px">${esc(x.w)}</td><td>${esc(x.m)}</td></tr>`).join('')}</tbody></table></details>`};
+function vhead(lv,s){return `<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${lv+1}단계 어휘 · ${s+1}. ${STAGES[s].t}</p><button class="btn sm" data-act="level" data-lv="${lv}">나가기</button></div>
+<div class="steps" aria-hidden="true">${STAGES.map((_,i)=>`<span class="${i<=s?'on':''}"></span>`).join('')}</div>`}
+
+/* ---------- 어휘: 문제형 (뜻 맞추기 / 단어 쓰기 / 최종 퀴즈) ---------- */
+function distract(W,k,field){const used=new Set([W[k][field]]),out=[];for(const j of shuf(W.map((_,j)=>j))){if(j===k||used.has(W[j][field]))continue;used.add(W[j][field]);out.push(j);if(out.length===3)break}return shuf([k,...out])}
+function startVQ(lv,s){const st=STAGES[s],W=L[lv].W;let types=[];
+  if(st.mix){for(const t in st.mix)for(let i=0;i<st.mix[t];i++)types.push(t);types=shuf(types)}else types=Array(st.n).fill(st.types[0]);
+  const n=Math.min(types.length,W.length);const ks=shuf(W.map((_,i)=>i)).slice(0,n);
+  const pass=Math.ceil(st.pass*n/st.n);
+  VQ={lv,s,pos:0,score:0,pass,list:ks.map((k,i)=>({t:types[i],k,o:types[i]==='s'?null:distract(W,k,types[i]==='m'?'m':'w'),ans:null,ok:null}))};V='vq';render()}
+const norm=s=>String(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();
+function hintOf(w){return w.split('').map((c,i)=>i===0?c:/[a-z]/i.test(c)?'_':c===' '?'\u00a0\u00a0':c).join('')}
+VIEWS.vq=()=>{const W=L[VQ.lv].W,q=VQ.list[VQ.pos],w=W[q.k],done=q.ans!==null,n=VQ.list.length;let body='';
+  if(q.t==='m')body=`<p class="lab">알맞은 뜻을 고르세요</p><div class="qw">${esc(w.w)} <button class="spk" data-act="sayw" data-w="${esc(w.w)}" aria-label="발음 듣기">🔊</button></div>
+<div class="opts two">${q.o.map(j=>`<button class="opt${done?(j===q.k?' ok':j===q.ans?' no':''):''}" data-act="vAns" data-j="${j}" ${done?'disabled':''}>${esc(W[j].m)}</button>`).join('')}</div>`;
+  else if(q.t==='w')body=`<p class="lab">뜻에 알맞은 단어를 고르세요</p><div class="qm">${esc(w.m)}</div>
+<div class="opts two">${q.o.map(j=>`<button class="opt${done?(j===q.k?' ok':j===q.ans?' no':''):''}" data-act="vAns" data-j="${j}" ${done?'disabled':''} style="font-family:Newsreader,serif;font-size:20px">${esc(W[j].w)}</button>`).join('')}</div>`;
+  else body=`<p class="lab">뜻을 보고 영어 단어를 쓰세요</p><div class="qm">${esc(w.m)}</div><p class="hint" aria-label="${w.w.length}글자, ${esc(w.w[0])}로 시작">${esc(hintOf(w.w))}</p>
+<form id="fsp"><input id="sp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${done?'disabled':''} value="${done?esc(q.ans):''}" aria-label="영어 단어"><div class="row" style="margin-top:10px">${done?'':'<button class="btn pri" type="submit">확인</button>'}</div></form>
+${done&&!q.ok?`<div class="ex">정답: <b style="font-family:Newsreader,serif;font-size:20px">${esc(w.w)}</b></div>`:''}`;
+  return `${vhead(VQ.lv,VQ.s)}<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${VQ.pos+1}/${n} · 통과 기준 ${VQ.pass}개</p><span class="pill b">맞힌 문제 ${VQ.score}</span></div>
+<div class="card" style="margin-top:8px">${body}${done?`<div class="row" style="margin-top:10px"><b class="${q.ok?'o':'x'}">${q.ok?'정답':'오답'}</b><button class="btn pri" data-act="vNext" id="vnext">${VQ.pos+1<n?'다음 문제':'결과 보기'}</button></div>`:''}</div>`};
+function vGrade(ok,ans){const q=VQ.list[VQ.pos];q.ans=ans;q.ok=ok;if(ok)VQ.score++;rr();const b=$('#vnext');if(b)b.focus({preventScroll:true})}
+function vEnd(){const ok=VQ.score>=VQ.pass,st=STAGES[VQ.s];if(ok)markStage(VQ.lv,VQ.s);
+  VR={lv:VQ.lv,s:VQ.s,ok,line:`${VQ.score} / ${VQ.list.length}`,msg:ok?'통과!':`통과 기준은 ${VQ.pass}개예요. 새 문제로 다시 도전해요.`,wrong:VQ.list.filter(q=>!q.ok).map(q=>L[VQ.lv].W[q.k])};V='vres';render()}
+function markStage(lv,s){P.voc[lv]=P.voc[lv]||{};P.voc[lv][STAGES[s].k]=Date.now();save()}
+VIEWS.vres=()=>{const r=VR,last=r.s===STAGES.length-1;
+  return `<div class="card pop" style="text-align:center"><p class="lab">${r.lv+1}단계 어휘 · ${STAGES[r.s].t}</p><div class="big" style="color:var(${r.ok?'--ok':'--red'})">${esc(r.line)}</div>
+<h1 style="margin-top:12px">${r.ok?(last?'어휘 통과! 이제 구문 학습이 열렸어요':'통과! 다음 활동으로 가요'):'조금만 더 익혀요'}</h1><p class="sub">${esc(r.ok?'':r.msg)}</p>
+<div class="row" style="justify-content:center">${r.ok?(last?`<button class="btn pri" data-act="practice" data-lv="${r.lv}">구문 학습 시작</button>`:`<button class="btn pri" data-act="stage" data-lv="${r.lv}" data-s="${r.s+1}">${STAGES[r.s+1].t}</button>`):`<button class="btn pri" data-act="stage" data-lv="${r.lv}" data-s="${r.s}">다시 도전</button><button class="btn" data-act="stage" data-lv="${r.lv}" data-s="0">단어 카드 복습</button>`}<button class="btn" data-act="level" data-lv="${r.lv}">단계로</button></div></div>
+${r.wrong&&r.wrong.length?`<h2>틀린 단어</h2><table><tbody>${r.wrong.map(x=>`<tr><td style="font-family:Newsreader,serif;font-size:18px">${esc(x.w)}</td><td>${esc(x.m)}</td></tr>`).join('')}</tbody></table>`:''}`};
+
+/* ---------- 어휘: 짝 맞추기 ---------- */
+function startMatch(lv){const st=STAGES[3],W=L[lv].W,size=st.size,rounds=Math.max(1,Math.min(st.rounds,Math.floor(W.length/size)));
+  const ks=shuf(W.map((_,i)=>i)).slice(0,rounds*size);VM={lv,rounds:Array.from({length:rounds},(_,r)=>ks.slice(r*size,r*size+size)),r:0,miss:0,sel:null,gone:new Set(),bad:null};newRound();V='match';render()}
+function newRound(){const ks=VM.rounds[VM.r];VM.Lc=shuf(ks);VM.Rc=shuf(ks);VM.gone=new Set();VM.sel=null;VM.bad=null}
+VIEWS.match=()=>{const W=L[VM.lv].W,mx=STAGES[3].maxMiss;
+  return `${vhead(VM.lv,3)}<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${VM.r+1}/${VM.rounds.length}판 · 단어와 뜻을 차례로 눌러 짝을 지으세요</p><span class="pill ${VM.miss>mx?'r':'b'}">실수 ${VM.miss} / 최대 ${mx}</span></div>
+<div class="mgrid"><div class="mcol">${VM.Lc.map(k=>`<button class="mc en${VM.gone.has(k)?' gone':''}${VM.sel&&VM.sel.side==='L'&&VM.sel.k===k?' sel':''}${VM.bad&&VM.bad.L===k?' bad':''}" data-act="mPick" data-side="L" data-k="${k}">${esc(W[k].w)}</button>`).join('')}</div>
+<div class="mcol">${VM.Rc.map(k=>`<button class="mc${VM.gone.has(k)?' gone':''}${VM.sel&&VM.sel.side==='R'&&VM.sel.k===k?' sel':''}${VM.bad&&VM.bad.R===k?' bad':''}" data-act="mPick" data-side="R" data-k="${k}">${esc(W[k].m)}</button>`).join('')}</div></div>`};
+function mPick(side,k){if(VM.gone.has(k))return;VM.bad=null;
+  if(!VM.sel||VM.sel.side===side){VM.sel={side,k};rr();return}
+  const a=VM.sel;VM.sel=null;
+  if(a.k===k){VM.gone.add(k);if(VM.gone.size===VM.rounds[VM.r].length){if(VM.r+1<VM.rounds.length){VM.r++;newRound()}else return mEnd()}}
+  else{VM.miss++;VM.bad=side==='L'?{L:k,R:a.k}:{L:a.k,R:k}}
+  rr()}
+function mEnd(){const ok=VM.miss<=STAGES[3].maxMiss;if(ok)markStage(VM.lv,3);
+  VR={lv:VM.lv,s:3,ok,line:`실수 ${VM.miss}번`,msg:`실수는 ${STAGES[3].maxMiss}번까지 괜찮아요. 단어 카드를 한 번 더 보고 다시 도전해요.`,wrong:[]};V='vres';render()}
+
+/* ---------- 구문 학습 카드 ---------- */
+function startCard(lv,id,src='level',queue=[]){const it=itemById(lv,id);if(!it){V='level';lvSel=lv;render();return}
+  C={lv,id,src,queue,step:1,sel:0,lab:{},checked:false,err:0,err1:0,fo:shuf([0,1,2,3]),fa:null,pick:[],pool:shuf(it.ch.map((_,k)=>k)),oc:null};
+  if(C.pool.every((v,k)=>v===k))C.pool.reverse();V='card';render()}
+VIEWS.card=()=>{const it=itemById(C.lv,C.id),ch=it.ch,num=L[C.lv].items.indexOf(it)+1;
+  const head=`<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${C.src==='review'?'오답 복습 · ':''}${C.lv+1}단계 · ${esc(L[C.lv].title)} · 문장 ${num}</p><button class="btn sm" data-act="${C.src==='review'?'review':'level'}" data-lv="${C.lv}">나가기</button></div>
+<div class="steps" aria-hidden="true">${[1,2,3,4].map(s=>`<span class="${s<=C.step?'on':''}"></span>`).join('')}</div>`;
+  if(C.step===1){const rs=roleSet(C.lv);
+    return head+`<div class="card"><p class="lab">1단계 · 성분 표시하기</p><p class="sub" style="margin:0 0 8px">덩어리를 누르고, 아래에서 알맞은 성분을 고르세요.</p>
+<div class="sent">${ch.map((c,k)=>{const a=C.lab[k],bad=C.checked&&a!==c.r;
+  return (k?'<span class="sl" aria-hidden="true">/</span>':'')+`<button class="ck r-${C.checked?c.r:(a||'x')}${!C.checked&&C.sel===k?' sel':''}${bad?' bad':''}" data-act="pickChunk" data-k="${k}" ${C.checked?'disabled':''}><span class="en">${esc(c.en)}</span><span class="tag">${a?esc(a):'?'}</span>${bad?`<span class="fix">정답 ${esc(c.r)}</span>`:''}</button>`}).join('')}</div>
+${C.checked?`<div class="ex">${C.err1?`<b class="x">${C.err1}개를 고쳐야 해요.</b> 색깔 밑줄이 정답이에요.`:'<b class="o">모두 맞았어요!</b>'}</div><button class="btn pri" data-act="step" data-s="2">다음: 구조 확인</button>`:
+`<div class="pal">${rs.map(r=>`<button class="rb r-${r}" data-act="setRole" data-r="${r}">${r}<small>${ROLES[r]}</small></button>`).join('')}</div>
+<button class="btn pri" data-act="checkRoles" ${Object.keys(C.lab).length===ch.length?'':'disabled'}>확인</button>`}</div>`}
+  if(C.step===2)return head+`<div class="card"><p class="lab">2단계 · 구조 확인</p>${ann(ch)}<p class="qq">${esc(it.q)}</p>
+<div class="opts">${C.fo.map(o=>{const cls=C.fa===null?'':o===0?' ok':o===C.fa?' no':'';return `<button class="opt${cls}" data-act="focus" data-o="${o}" ${C.fa!==null?'disabled':''}>${esc(it.a[o])}</button>`}).join('')}</div>
+${C.fa!==null?`<div class="ex"><b class="${C.fa===0?'o':'x'}">${C.fa===0?'정답!':'아쉬워요.'}</b> ${esc(it.x)}</div><button class="btn pri" data-act="step" data-s="3">다음: 어순 배열</button>`:''}</div>`;
+  if(C.step===3)return head+`<div class="card"><p class="lab">3단계 · 해석을 보고 덩어리를 순서대로 배열하기</p><p class="ko-t">${esc(it.t)}</p>
+<div class="tray">${C.pick.map((k,j)=>`<button class="chip" data-act="unpick" data-j="${j}" ${C.oc!==null?'disabled':''}>${esc(ch[k].en)}</button>`).join('')||'<span class="sub" style="margin:0 6px">아래 덩어리를 차례로 누르세요</span>'}</div>
+<div class="row">${C.pool.map(k=>`<button class="chip${C.pick.includes(k)?' used':''}" data-act="pick" data-k="${k}" ${C.oc!==null?'disabled':''}>${esc(ch[k].en)}</button>`).join('')}</div>
+${C.oc===null?`<div class="row" style="margin-top:14px"><button class="btn pri" data-act="checkOrder" ${C.pick.length===ch.length?'':'disabled'}>확인</button><button class="btn" data-act="clearPick">다시 놓기</button></div>`:
+`<div class="ex"><b class="${C.oc?'o':'x'}">${C.oc?'정확해요!':'순서가 달라요.'}</b> 정답: <span style="font-family:Newsreader,serif;font-size:18px">${esc(it.en)}</span></div><button class="btn pri" data-act="step" data-s="4">직독직해 보기</button>`}</div>`;
+  const more=C.src==='review'?C.queue.length:1;
+  return head+`<div class="card pop"><p class="lab">정리 · 끊어 읽고 앞에서부터 해석하기</p>${ann(ch,{ko:true})}<p class="ko-t">${esc(it.t)}</p>
+<div class="ex">${C.err?`<b class="x">${C.err}곳에서 실수했어요.</b> 이 문장은 오답노트에 담겼어요.`:`<b class="o">완벽해요!</b>${C.src==='review'?' 오답노트에서 지웠어요.':''}`}</div>
+<div class="row">${more?`<button class="btn pri" data-act="nextCard">다음 문장</button>`:''}<button class="btn" data-act="${C.src==='review'?'review':'level'}" data-lv="${C.lv}">${C.src==='review'?'오답노트로':'단계로 돌아가기'}</button></div></div>`};
+function finishCard(){const k=wkey(C.lv,C.id);P.prac[C.lv]=P.prac[C.lv]||[];if(!P.prac[C.lv].includes(C.id))P.prac[C.lv].push(C.id);
+  P.wrong=P.wrong.filter(x=>x!==k);if(C.err)P.wrong.push(k);if(P.need[C.lv])P.need[C.lv]--;save()}
+
+/* ---------- 구문 테스트 · 진단 ---------- */
+function mkQ(lv,it,type){const q={lv,id:it.id,type,ans:null};
+  if(type==='focus')q.o=shuf([0,1,2,3]);
+  else if(type==='role'){const ks=it.ch.map((_,k)=>k),pref=ks.filter(k=>it.ch[k].r!=='M');const pool=pref.length?pref:ks;q.k=pool[Math.random()*pool.length|0];
+    const right=it.ch[q.k].r;q.o=shuf([right,...shuf(roleSet(lv).filter(r=>r!==right)).slice(0,3)])}
+  else{q.pool=shuf(it.ch.map((_,k)=>k));if(q.pool.every((v,k)=>v===k))q.pool.reverse();q.pick=[]}
+  return q}
+function startTest(lv){const items=shuf(L[lv].items).slice(0,NQ),types=shuf(Array.from({length:items.length},(_,i)=>['focus','role','order'][i%3]));
+  Q={kind:'test',lv,list:items.map((it,n)=>mkQ(lv,it,types[n])),pos:0,score:0};V='test';render()}
+function startPlace(){const list=[];L.forEach((l,lv)=>shuf(l.items).slice(0,2).forEach(it=>list.push(mkQ(lv,it,'focus'))));Q={kind:'place',list,pos:0,score:0};V='test';render()}
+VIEWS.test=()=>{const q=Q.list[Q.pos],it=itemById(q.lv,q.id),ch=it.ch,n=Q.list.length,done=q.ans!==null;let body='';
+  if(q.type==='focus')body=`${ann(ch)}<p class="qq">${esc(it.q)}</p><div class="opts">${q.o.map(o=>`<button class="opt${done?(o===0?' ok':o===q.ans?' no':''):''}" data-act="tAns" data-v="${o}" ${done?'disabled':''}>${esc(it.a[o])}</button>`).join('')}</div>${done?`<div class="ex">${esc(it.x)}</div>`:''}`;
+  else if(q.type==='role'){const right=ch[q.k].r;body=`<div class="sent">${ch.map((c,k)=>(k?'<span class="sl" aria-hidden="true">/</span>':'')+`<span class="ck ${k===q.k?'r-V':'r-x'}"><span class="en">${esc(c.en)}</span><span class="tag">${k===q.k?'▲':''}</span></span>`).join('')}</div>
+<p class="qq">표시된 덩어리(▲)의 문장 성분은?</p><div class="opts two">${q.o.map(r=>`<button class="opt${done?(r===right?' ok':r===q.ans?' no':''):''}" data-act="tAns" data-v="${r}" ${done?'disabled':''}>${r} · ${ROLES[r]}</button>`).join('')}</div>${done?ann(ch):''}`}
+  else body=`<p class="lab">해석을 보고 덩어리를 순서대로 배열하세요</p><p class="ko-t">${esc(it.t)}</p><div class="tray">${q.pick.map((k,j)=>`<button class="chip" data-act="tUnpick" data-j="${j}" ${done?'disabled':''}>${esc(ch[k].en)}</button>`).join('')}</div>
+<div class="row">${q.pool.map(k=>`<button class="chip${q.pick.includes(k)?' used':''}" data-act="tPick" data-k="${k}" ${done?'disabled':''}>${esc(ch[k].en)}</button>`).join('')}</div>
+${done?`<div class="ex">정답: <span style="font-family:Newsreader,serif;font-size:18px">${esc(it.en)}</span></div>`:`<div class="row" style="margin-top:14px"><button class="btn pri" data-act="tOrder" ${q.pick.length===ch.length?'':'disabled'}>확인</button><button class="btn" data-act="tClear">다시 놓기</button></div>`}`;
+  return `<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${Q.kind==='place'?'진단 테스트':`${Q.lv+1}단계 통과 테스트 · 기준 ${PASS}/${NQ}`} · ${Q.pos+1}/${n}</p><span class="pill b">맞힌 문제 ${Q.score}</span></div>
+<div class="steps" aria-hidden="true">${Q.list.map((x,j)=>`<span class="${x.ans!==null?(x.ok?'on':'x'):''}"></span>`).join('')}</div>
+<div class="card">${body}${done?`<div class="row" style="margin-top:10px"><b class="${q.ok?'o':'x'}">${q.ok?'정답':'오답'}</b><button class="btn pri" data-act="tNext">${Q.pos+1<n?'다음 문제':'결과 보기'}</button></div>`:''}</div>`};
+function grade(q,ok){q.ok=ok;if(ok)Q.score++;rr()}
+function endTest(){const res={kind:Q.kind};
+  if(Q.kind==='place'){const per=L.map((_,lv)=>Q.list.filter(q=>q.lv===lv&&q.ok).length);let start=per.findIndex(c=>c<2);if(start<0)start=L.length-1;
+    P.placed=true;for(const k in P.passed)if(P.passed[k]==='place')delete P.passed[k];for(let j=0;j<start;j++)if(!P.passed[j])P.passed[j]='place';P.cur=Math.max(P.cur,start);res.per=per;res.start=start}
+  else{const ok=Q.score>=PASS;P.tests.push({lv:Q.lv,s:Q.score,n:Q.list.length,ok,at:Date.now()});if(P.tests.length>60)P.tests=P.tests.slice(-60);
+    Q.list.filter(q=>!q.ok).forEach(q=>{const k=wkey(q.lv,q.id);if(!P.wrong.includes(k))P.wrong.push(k)});
+    if(ok){P.passed[Q.lv]='test';P.need[Q.lv]=0;if(Q.lv+1<L.length)P.cur=Math.max(P.cur,Q.lv+1)}else P.need[Q.lv]=RETRY;
+    Object.assign(res,{lv:Q.lv,s:Q.score,n:Q.list.length,ok,wrong:Q.list.filter(q=>!q.ok).length})}
+  save();Q.res=res;V='result';render()}
+VIEWS.result=()=>{const r=Q.res;
+  if(r.kind==='place')return `<div class="card pop"><p class="lab">진단 결과</p><h1>${r.start+1}단계부터 시작해요</h1><p class="sub">${r.start?`1~${r.start}단계는 통과한 것으로 처리했어요. ${r.start+1}단계 어휘부터 익히고 구문으로 넘어가요.`:'1단계 어휘부터 차근차근 올라가 봐요.'}</p>
+<table class="stack"><thead><tr><th>단계</th><th>내용</th><th>맞힌 문제</th></tr></thead><tbody>${L.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.title)}</td><td class="n">${r.per[i]}/2</td></tr>`).join('')}</tbody></table>
+<div class="row" style="margin-top:18px"><button class="btn pri" data-act="level" data-lv="${r.start}">${r.start+1}단계로 가기</button></div></div>`;
+  const last=r.lv+1>=L.length;
+  return `<div class="card pop" style="text-align:center"><p class="lab">${r.lv+1}단계 통과 테스트</p><div class="big" style="color:var(${r.ok?'--ok':'--red'})">${r.s}<span style="font-size:.45em;color:var(--mute)"> / ${r.n}</span></div>
+<h1 style="margin-top:12px">${r.ok?(last?'마지막 단계까지 통과했어요!':'통과! 다음 단계가 열렸어요'):'조금만 더 연습해요'}</h1>
+<p class="sub">${r.ok?(r.wrong?`틀린 ${r.wrong}문장은 오답노트에 담았어요.`:'한 문제도 틀리지 않았어요.'):`통과 기준은 ${PASS}문제예요. 틀린 ${r.wrong}문장을 오답노트에 담았어요. 이 단계 문장을 ${RETRY}개 더 학습하면 다시 도전할 수 있어요.`}</p>
+<div class="row" style="justify-content:center">${r.ok&&!last?`<button class="btn pri" data-act="level" data-lv="${r.lv+1}">${r.lv+2}단계로 (어휘부터)</button>`:''}${!r.ok?`<button class="btn pri" data-act="review">오답 복습하기</button><button class="btn" data-act="practice" data-lv="${r.lv}">이 단계 더 학습</button>`:''}<button class="btn" data-act="home">사다리로</button></div></div>`};
+
+/* ---------- 오답노트 ---------- */
+const wrongList=()=>P.wrong.map(k=>{const [lv,id]=k.split(':');return[+lv,id]}).filter(([lv,id])=>itemById(lv,id));
+VIEWS.review=()=>{const ws=wrongList();
+  return `<h1>오답노트</h1><p class="sub">구문 학습이나 테스트에서 틀린 문장이 모여요. 다시 풀어서 실수 없이 끝내면 목록에서 빠집니다.</p>
+${ws.length?`<div class="row" style="margin-bottom:16px"><button class="btn pri" data-act="reviewStart">오답 복습 시작 (${ws.length}문장)</button></div>
+<div class="list">${ws.map(([lv,id])=>`<button class="li" data-act="reviewOne" data-lv="${lv}" data-id="${esc(id)}"><span class="pill">${lv+1}단계</span><span class="en2">${esc(itemById(lv,id).en)}</span></button>`).join('')}</div>`:
+`<div class="card"><p style="margin:0">오답노트가 비어 있어요. 잘하고 있어요!</p></div>`}`};
+
+/* ---------- 동작 ---------- */
+const A={
+ home(){V='home';render()},
+ logout(){P=null;C=Q=VQ=VM=VS=VR=null;warn='';syncState='';V='login';render()},
+ placeIntro(){V='placeIntro';render()},
+ placeStart(){startPlace()},
+ placeSkip(){P.placed=true;save();lvSel=0;V='level';render()},
+ level(d){lvSel=Math.min(+d.lv||0,P.cur);V='level';render()},
+ stage(d){const lv=Math.min(+d.lv,P.cur),s=+d.s;if(!stageOpen(lv,s))return;
+   if(s===0){VS={lv,i:0,flip:false,seen:new Set([0])};V='slides';render()}else if(s===3)startMatch(lv);else startVQ(lv,s)},
+ flip(){VS.flip=!VS.flip;rr()},
+ slide(d){const n=L[VS.lv].W.length;VS.i=Math.max(0,Math.min(n-1,VS.i+ +d.d));VS.flip=false;VS.seen.add(VS.i);rr()},
+ say(){speak(L[VS.lv].W[VS.i].w)},
+ sayw(d){speak(d.w)},
+ slidesDone(){markStage(VS.lv,0);VR={lv:VS.lv,s:0,ok:true,line:`${L[VS.lv].W.length}개`,msg:'',wrong:[]};V='vres';render()},
+ vAns(d){const q=VQ.list[VQ.pos];if(q.ans!==null)return;vGrade(+d.j===q.k,+d.j)},
+ vNext(){if(VQ.pos+1<VQ.list.length){VQ.pos++;render();const i=$('#sp');if(i)i.focus()}else vEnd()},
+ mPick(d){mPick(d.side,+d.k)},
+ practice(d){const lv=Math.min(+d.lv,P.cur);if(!vocabDone(lv)){lvSel=lv;V='level';render();return}startCard(lv,d.id||nextId(lv))},
+ pickChunk(d){C.sel=+d.k;rr()},
+ setRole(d){C.lab[C.sel]=d.r;const n=itemById(C.lv,C.id).ch.length;for(let j=1;j<=n;j++){const k=(C.sel+j)%n;if(!C.lab[k]){C.sel=k;break}}rr()},
+ checkRoles(){const ch=itemById(C.lv,C.id).ch;C.err1=ch.filter((c,k)=>C.lab[k]!==c.r).length;C.checked=true;P.ans++;if(!C.err1)P.cor++;else C.err++;rr()},
+ step(d){C.step=+d.s;if(C.step===4)finishCard();rr()},
+ focus(d){C.fa=+d.o;P.ans++;if(C.fa===0)P.cor++;else C.err++;rr()},
+ pick(d){if(!C.pick.includes(+d.k))C.pick.push(+d.k);rr()},
+ unpick(d){C.pick.splice(+d.j,1);rr()},
+ clearPick(){C.pick=[];rr()},
+ checkOrder(){const ch=itemById(C.lv,C.id).ch;C.oc=C.pick.every((k,j)=>ch[k].en===ch[j].en);P.ans++;if(C.oc)P.cor++;else C.err++;rr()},
+ nextCard(){if(C.src==='review'){const q=C.queue;if(!q.length){V='review';render();return}startCard(q[0][0],q[0][1],'review',q.slice(1))}else startCard(C.lv,nextId(C.lv))},
+ testStart(d){startTest(+d.lv)},
+ tAns(d){const q=Q.list[Q.pos];if(q.ans!==null)return;const it=itemById(q.lv,q.id);q.ans=q.type==='focus'?+d.v:d.v;grade(q,q.type==='focus'?q.ans===0:q.ans===it.ch[q.k].r)},
+ tPick(d){const q=Q.list[Q.pos];if(!q.pick.includes(+d.k))q.pick.push(+d.k);rr()},
+ tUnpick(d){Q.list[Q.pos].pick.splice(+d.j,1);rr()},
+ tClear(){Q.list[Q.pos].pick=[];rr()},
+ tOrder(){const q=Q.list[Q.pos],ch=itemById(q.lv,q.id).ch;q.ans=q.pick.slice();grade(q,q.pick.every((k,j)=>ch[k].en===ch[j].en))},
+ tNext(){if(Q.pos+1<Q.list.length){Q.pos++;render()}else endTest()},
+ review(){V='review';render()},
+ reviewStart(){const ws=shuf(wrongList());if(ws.length)startCard(ws[0][0],ws[0][1],'review',ws.slice(1))},
+ reviewOne(d){startCard(+d.lv,d.id,'review',[])}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f){e.preventDefault();f(b.dataset)}});
+document.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='fl'){const nm=$('#nm').value.trim().slice(0,20),id=$('#sid').value.trim();
+    if(!nm){loginErr='이름을 입력하세요.';render();return}if(!/^\d{5}$/.test(id)){loginErr='학번은 숫자 다섯 자리로 입력하세요. (예: 10101)';render();return}doLogin(nm,id)}
+  if(e.target.id==='fsp'){const q=VQ.list[VQ.pos];if(q.ans!==null)return;const v=$('#sp').value;if(!v.trim())return;vGrade(norm(v)===norm(L[VQ.lv].W[q.k].w),v)}});
+document.addEventListener('keydown',e=>{if(V==='slides'){if(e.key==='ArrowRight')A.slide({d:1});else if(e.key==='ArrowLeft')A.slide({d:-1});else if(e.key===' '&&e.target===document.body){e.preventDefault();A.flip()}}});
+
+/* ---------- 시작 ---------- */
+(async()=>{try{L=await G.loadLevels()}catch(e){$('#app').innerHTML=`<div class="card"><p class="err">학습 자료(data 폴더)를 불러오지 못했어요.</p><p class="sub">${esc(e.message)} 파일이 있는지 확인하고 새로고침하세요.</p></div>`;return}
+  V='login';render()})();
+}

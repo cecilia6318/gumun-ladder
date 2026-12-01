@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>구문 사다리 · 문장·어휘 편집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.bar2{position:sticky;top:61px;z-index:4;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.ed{border:1.5px solid var(--line);border-radius:14px;margin:8px 0;background:var(--bg)}
+.ed>button.top{display:flex;gap:10px;align-items:baseline;width:100%;padding:12px 14px;border:0;background:none;text-align:left;cursor:pointer;min-height:52px}
+.ed .num{font-weight:700;color:var(--mute);width:2.4em;flex:none}.ed .s{font-family:Newsreader,serif;font-size:18px;flex:1}
+.ed.open{border-color:var(--blue)}.ed .body{padding:0 14px 16px}
+.ed.bad{border-color:var(--red)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}.bar2{top:0;position:static}}
+code{background:var(--paper);padding:1px 5px;border-radius:5px;font-size:14px}
+textarea.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="hd"><a class="logo" href="./"><i></i>구문 사다리 · 교사용</a><nav><a class="nb" href="teacher.html">학생 현황</a><a class="nb on" href="editor.html">문장·어휘 편집</a></nav></div></header>
+<main id="app" style="max-width:1000px"><p class="sub">불러오는 중…</p></main>
+<script src="config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>

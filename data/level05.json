@@ -1,0 +1,444 @@
+{
+ "title": "동사의 변신: 시제·조동사·수동태",
+ "goal": "완료 시제, 조동사+have p.p., 수동태가 들어간 동사 덩어리를 한 번에 읽는다.",
+ "tip": "동사 덩어리는 조동사부터 본동사까지 한 묶음입니다. be + p.p.가 보이면 '~되다/당하다'로 해석하세요.",
+ "words": [
+  "town=마을",
+  "build=짓다",
+  "bridge=다리",
+  "museum=박물관",
+  "thousands of=수천의",
+  "appointment=약속",
+  "truth=진실, 사실",
+  "library=도서관",
+  "downtown=시내에",
+  "elect=선출하다",
+  "class president=반장",
+  "snow=눈",
+  "change=바꾸다",
+  "age=나이, 연령",
+  "recently=최근에",
+  "window=창문",
+  "thief=도둑",
+  "police=경찰",
+  "wait=기다리다",
+  "prize=상",
+  "essay=에세이, 글",
+  "take care of=돌보다",
+  "had better=~하는 게 낫다",
+  "used to=~하곤 했다",
+  "hold=(행사를) 열다, 개최하다",
+  "meeting=회의",
+  "enter=들어가다",
+  "building=건물",
+  "already=이미",
+  "miss=놓치다",
+  "immediately=즉시",
+  "twice=두 번",
+  "lose=잃어버리다",
+  "catch=잡다",
+  "visit=방문하다",
+  "invent=발명하다",
+  "destroy=파괴하다",
+  "repair=수리하다",
+  "announce=발표하다",
+  "publish=출판하다",
+  "invite=초대하다",
+  "cancel=취소하다",
+  "deliver=배달하다",
+  "damage=손상을 입히다",
+  "injure=부상을 입히다"
+ ],
+ "items": [
+  {
+   "id": "s01",
+   "c": "S:I=나는|V:have lived=살아왔다|M:in this town=이 마을에|M:for ten years=10년 동안",
+   "t": "나는 10년 동안 이 마을에 살아왔다.",
+   "q": "현재완료의 의미는?",
+   "a": [
+    "계속",
+    "경험",
+    "완료",
+    "결과"
+   ],
+   "x": "for ten years와 함께 과거부터 지금까지 이어지는 '계속'을 나타냅니다."
+  },
+  {
+   "id": "s02",
+   "c": "S:The bridge=그 다리는|V:was built=지어졌다|M:in 1990=1990년에",
+   "t": "그 다리는 1990년에 지어졌다.",
+   "q": "was built의 형태는?",
+   "a": [
+    "과거 수동태",
+    "현재완료",
+    "과거진행",
+    "미래"
+   ],
+   "x": "was + p.p.는 과거 수동태로 '~되었다'입니다."
+  },
+  {
+   "id": "s03",
+   "c": "S:The museum=그 박물관은|V:is visited=방문된다|M:by thousands of tourists=수천 명의 관광객들에 의해|M:every year=매년",
+   "t": "매년 수천 명의 관광객이 그 박물관을 방문한다.",
+   "q": "by thousands of tourists의 역할은?",
+   "a": [
+    "행위자(동작을 하는 사람)",
+    "장소",
+    "이유",
+    "목적어"
+   ],
+   "x": "수동태에서 by + 명사는 그 동작을 실제로 하는 행위자입니다."
+  },
+  {
+   "id": "s04",
+   "c": "S:She=그녀는|V:must have forgotten=잊어버렸음에 틀림없다|O:our appointment=우리 약속을",
+   "t": "그녀는 우리 약속을 잊어버린 게 틀림없다.",
+   "q": "must have p.p.의 의미는?",
+   "a": [
+    "과거 일에 대한 강한 추측",
+    "과거에 하지 않은 일에 대한 후회",
+    "과거의 의무",
+    "미래에 대한 추측"
+   ],
+   "x": "must have p.p. = ~했음에 틀림없다."
+  },
+  {
+   "id": "s05",
+   "c": "S:You=너는|V:should have told=말했어야 했다|IO:me=나에게|DO:the truth=사실을",
+   "t": "너는 나에게 사실을 말했어야 했다.",
+   "q": "should have p.p.의 의미는?",
+   "a": [
+    "과거에 하지 않은 일에 대한 후회·유감",
+    "과거 일에 대한 강한 추측",
+    "현재의 의무",
+    "가능성"
+   ],
+   "x": "should have p.p. = ~했어야 했는데 (안 했다)."
+  },
+  {
+   "id": "s06",
+   "c": "S:The work=그 일은|V:will have been finished=끝나 있을 것이다|M:by next Monday=다음 주 월요일까지는",
+   "t": "그 일은 다음 주 월요일까지는 끝나 있을 것이다.",
+   "q": "will have been finished의 형태는?",
+   "a": [
+    "미래완료 수동태",
+    "현재완료 진행",
+    "과거완료",
+    "미래진행"
+   ],
+   "x": "will have p.p.(미래완료) + be p.p.(수동) = will have been p.p."
+  },
+  {
+   "id": "s07",
+   "c": "S:A new library=새 도서관이|V:is being built=지어지고 있다|M:downtown=시내에",
+   "t": "시내에 새 도서관이 지어지고 있다.",
+   "q": "is being built의 의미는?",
+   "a": [
+    "~되고 있다 (진행형 수동태)",
+    "~되었다",
+    "~해 왔다",
+    "~될 것이다"
+   ],
+   "x": "be being p.p.는 진행형 수동태입니다."
+  },
+  {
+   "id": "s08",
+   "c": "S:He=그는|V:was elected=선출되었다|C:class president=반장으로",
+   "t": "그는 반장으로 선출되었다.",
+   "q": "class president의 문장 성분은?",
+   "a": [
+    "주격보어",
+    "목적어",
+    "수식어",
+    "주어"
+   ],
+   "x": "5형식(They elected him class president)을 수동태로 바꾸면 목적격보어가 동사 뒤에 남아 주격보어가 됩니다."
+  },
+  {
+   "id": "s09",
+   "c": "S:The children=아이들은|V:were made=~하게 되었다|C:to clean the classroom=교실을 청소하도록",
+   "t": "아이들은 교실 청소를 해야 했다.",
+   "q": "clean 앞에 to가 붙은 이유는?",
+   "a": [
+    "사역동사 make가 수동태가 되면 동사원형이 to부정사로 바뀌므로",
+    "목적을 나타내므로",
+    "과거 시제이므로",
+    "clean이 형용사이므로"
+   ],
+   "x": "능동: made the children clean → 수동: were made to clean."
+  },
+  {
+   "id": "s10",
+   "c": "S:I=나는|V:had never seen=본 적이 없었다|O:snow=눈을|M:before I came to Korea=한국에 오기 전에",
+   "t": "나는 한국에 오기 전에는 눈을 본 적이 없었다.",
+   "q": "had seen(과거완료)을 쓴 이유는?",
+   "a": [
+    "한국에 온 과거 시점보다 더 이전의 경험이므로",
+    "현재까지 계속되므로",
+    "미래의 일이므로",
+    "수동태이므로"
+   ],
+   "x": "과거의 기준 시점(came to Korea)까지의 경험·계속·완료는 과거완료로 씁니다."
+  },
+  {
+   "id": "s11",
+   "c": "S:Smartphones=스마트폰은|V:may have changed=바꿨을지도 모른다|O:the way we think=우리가 생각하는 방식을",
+   "t": "스마트폰은 우리가 생각하는 방식을 바꿨을지도 모른다.",
+   "q": "may have p.p.의 의미는?",
+   "a": [
+    "~했을지도 모른다",
+    "~했어야 했다",
+    "~했음에 틀림없다",
+    "~할 수 있었다"
+   ],
+   "x": "may/might have p.p. = 과거 일에 대한 약한 추측."
+  },
+  {
+   "id": "s12",
+   "c": "S:This song=이 노래는|V:is loved=사랑받는다|M:by people of all ages=모든 연령대의 사람들에게",
+   "t": "이 노래는 모든 연령대의 사람들에게 사랑받는다.",
+   "q": "능동태로 바르게 바꾼 것은?",
+   "a": [
+    "People of all ages love this song.",
+    "This song loves people of all ages.",
+    "People of all ages are loved by this song.",
+    "This song is loving people of all ages."
+   ],
+   "x": "by 뒤의 행위자가 능동태의 주어가 되고, 원래 주어는 목적어가 됩니다."
+  },
+  {
+   "id": "s13",
+   "c": "S:He=그는|V:has just finished=막 끝냈다|O:his homework=숙제를",
+   "t": "그는 막 숙제를 끝냈다.",
+   "q": "현재완료의 의미는?",
+   "a": [
+    "완료",
+    "계속",
+    "경험",
+    "결과"
+   ],
+   "x": "just와 함께 '막 ~했다'라는 완료를 나타냅니다."
+  },
+  {
+   "id": "s14",
+   "c": "S:I=나는|V:have been=가 본 적이 있다|M:to Jeju Island=제주도에|M:twice=두 번",
+   "t": "나는 제주도에 두 번 가 본 적이 있다.",
+   "q": "현재완료의 의미는?",
+   "a": [
+    "경험",
+    "계속",
+    "완료",
+    "결과"
+   ],
+   "x": "have been to + 장소 + 횟수: ~에 가 본 적이 있다."
+  },
+  {
+   "id": "s15",
+   "c": "S:She=그녀는|V:has lost=잃어버렸다|O:her phone=휴대전화를",
+   "t": "그녀는 휴대전화를 잃어버렸다. (그래서 지금 없다)",
+   "q": "현재완료의 의미는?",
+   "a": [
+    "결과",
+    "경험",
+    "계속",
+    "완료"
+   ],
+   "x": "잃어버린 결과 지금도 없다는 '결과' 용법입니다."
+  },
+  {
+   "id": "s16",
+   "c": "S:The windows=창문들은|V:are cleaned=청소된다|M:every week=매주",
+   "t": "창문들은 매주 청소된다.",
+   "q": "are cleaned의 형태는?",
+   "a": [
+    "현재 수동태",
+    "현재완료",
+    "현재진행",
+    "과거 수동태"
+   ],
+   "x": "am/is/are + p.p. = 현재 수동태."
+  },
+  {
+   "id": "s17",
+   "c": "S:English=영어는|V:is spoken=사용된다|M:in many countries=많은 나라에서",
+   "t": "영어는 많은 나라에서 사용된다.",
+   "q": "행위자(by people)가 생략된 이유로 알맞은 것은?",
+   "a": [
+    "행위자가 일반 사람이라 밝힐 필요가 없으므로",
+    "행위자가 없으므로",
+    "과거 시제이므로",
+    "영어가 주어가 될 수 없으므로"
+   ],
+   "x": "by people, by them처럼 일반적인 행위자는 흔히 생략합니다."
+  },
+  {
+   "id": "s18",
+   "c": "S:The thief=그 도둑은|V:was caught=잡혔다|M:by the police=경찰에게",
+   "t": "그 도둑은 경찰에게 잡혔다.",
+   "q": "능동태로 바르게 바꾼 것은?",
+   "a": [
+    "The police caught the thief.",
+    "The thief caught the police.",
+    "The police was caught by the thief.",
+    "The thief catches the police."
+   ],
+   "x": "by 뒤의 행위자가 능동태의 주어가 됩니다."
+  },
+  {
+   "id": "s19",
+   "c": "S:He=그는|V:can't have done=했을 리가 없다|O:such a thing=그런 일을",
+   "t": "그가 그런 일을 했을 리가 없다.",
+   "q": "can't have p.p.의 의미는?",
+   "a": [
+    "~했을 리가 없다",
+    "~했어야 했다",
+    "~했음에 틀림없다",
+    "~할 수 없었다"
+   ],
+   "x": "can't have p.p. = 과거 일에 대한 강한 부정적 추측."
+  },
+  {
+   "id": "s20",
+   "c": "S:We=우리는|V:have been waiting=기다리고 있다|M:for an hour=한 시간째",
+   "t": "우리는 한 시간째 기다리고 있다.",
+   "q": "have been waiting의 형태는?",
+   "a": [
+    "현재완료 진행",
+    "과거완료",
+    "현재진행 수동",
+    "미래진행"
+   ],
+   "x": "have been -ing: 과거부터 지금까지 계속 ~하고 있다."
+  },
+  {
+   "id": "s21",
+   "c": "S:The room=그 방은|V:has been painted=페인트칠이 되었다|M:recently=최근에",
+   "t": "그 방은 최근에 페인트칠을 했다.",
+   "q": "has been painted의 형태는?",
+   "a": [
+    "현재완료 수동태",
+    "현재완료 진행",
+    "과거 수동태",
+    "현재 수동태"
+   ],
+   "x": "have/has been + p.p. = 현재완료 수동태."
+  },
+  {
+   "id": "s22",
+   "c": "S:She=그녀는|V:was given=받았다|O:a prize=상을|M:for her essay=에세이로",
+   "t": "그녀는 에세이로 상을 받았다.",
+   "q": "능동태 문장으로 알맞은 것은?",
+   "a": [
+    "They gave her a prize for her essay.",
+    "She gave a prize for her essay.",
+    "A prize gave her for her essay.",
+    "They were given a prize."
+   ],
+   "x": "4형식의 간접목적어(her)가 수동태의 주어가 되고 직접목적어(a prize)는 동사 뒤에 남습니다."
+  },
+  {
+   "id": "s23",
+   "c": "S:The baby=그 아기는|V:was taken care of=돌봄을 받았다|M:by her grandmother=할머니에게",
+   "t": "그 아기는 할머니가 돌봐 주셨다.",
+   "q": "was taken care of에서 of가 남아 있는 이유는?",
+   "a": [
+    "take care of는 한 덩어리 동사(구동사)이므로",
+    "of가 행위자를 나타내므로",
+    "실수로 쓴 것이므로",
+    "과거 시제이므로"
+   ],
+   "x": "구동사는 수동태가 되어도 전치사까지 한 덩어리로 씁니다."
+  },
+  {
+   "id": "s24",
+   "c": "S:You=너는|V:had better see=가 보는 게 좋겠다|O:a doctor=의사를",
+   "t": "너는 병원에 가 보는 게 좋겠다.",
+   "q": "had better의 의미는?",
+   "a": [
+    "~하는 게 좋겠다 (충고)",
+    "~했었다",
+    "~하곤 했다",
+    "~할 수 있었다"
+   ],
+   "x": "had better + 동사원형 = ~하는 게 낫다. 과거의 뜻이 아닙니다."
+  },
+  {
+   "id": "s25",
+   "c": "S:I=나는|V:used to play=하곤 했다|O:soccer=축구를|M:after school=방과 후에",
+   "t": "나는 방과 후에 축구를 하곤 했다.",
+   "q": "used to + 동사원형의 의미는?",
+   "a": [
+    "(과거에) ~하곤 했다",
+    "~에 익숙하다",
+    "~하기 위해 사용되다",
+    "~할 것이다"
+   ],
+   "x": "used to-v: 과거의 습관. be used to -ing(~에 익숙하다)와 구별하세요."
+  },
+  {
+   "id": "s26",
+   "c": "S:The meeting=회의는|V:will be held=열릴 것이다|M:next Friday=다음 주 금요일에",
+   "t": "회의는 다음 주 금요일에 열릴 것이다.",
+   "q": "will be held의 형태는?",
+   "a": [
+    "미래 수동태",
+    "미래완료",
+    "현재 수동태",
+    "미래진행"
+   ],
+   "x": "will be + p.p. = 미래 수동태."
+  },
+  {
+   "id": "s27",
+   "c": "S:He=그는|V:was seen=목격되었다|C:to enter the building=건물에 들어가는 것이",
+   "t": "그가 건물에 들어가는 것이 목격되었다.",
+   "q": "enter 앞에 to가 붙은 이유는?",
+   "a": [
+    "지각동사가 수동태가 되면 동사원형이 to부정사로 바뀌므로",
+    "목적을 나타내므로",
+    "과거 시제이므로",
+    "enter가 명사이므로"
+   ],
+   "x": "능동: saw him enter → 수동: was seen to enter."
+  },
+  {
+   "id": "s28",
+   "c": "M:By the time we arrived=우리가 도착했을 때쯤|S:the movie=영화는|V:had already started=이미 시작했었다",
+   "t": "우리가 도착했을 때 영화는 이미 시작했었다.",
+   "q": "had started(과거완료)를 쓴 이유는?",
+   "a": [
+    "도착한 과거 시점보다 먼저 시작했으므로",
+    "지금까지 계속되므로",
+    "미래의 일이므로",
+    "수동태이므로"
+   ],
+   "x": "과거의 기준 시점보다 앞선 일은 과거완료로 씁니다."
+  },
+  {
+   "id": "s29",
+   "c": "S:She=그녀는|V:might have missed=놓쳤을지도 모른다|O:the bus=버스를",
+   "t": "그녀는 버스를 놓쳤을지도 모른다.",
+   "q": "might have p.p.의 의미는?",
+   "a": [
+    "~했을지도 모른다",
+    "~했어야 했다",
+    "~했음에 틀림없다",
+    "~했을 리가 없다"
+   ],
+   "x": "may/might have p.p. = 과거에 대한 약한 추측."
+  },
+  {
+   "id": "s30",
+   "c": "S:This problem=이 문제는|V:must be solved=해결되어야 한다|M:immediately=즉시",
+   "t": "이 문제는 즉시 해결되어야 한다.",
+   "q": "must be solved의 형태는?",
+   "a": [
+    "조동사 수동태",
+    "현재완료",
+    "과거 수동태",
+    "진행형"
+   ],
+   "x": "조동사 + be + p.p. = 조동사의 수동태."
+  }
+ ]
+}

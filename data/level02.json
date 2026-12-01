@@ -1,0 +1,444 @@
+{
+ "title": "목적어와 보어",
+ "goal": "목적어(O)와 목적격보어(OC)를 찾고 3·4·5형식을 구별한다.",
+ "tip": "동사 뒤에 명사가 둘 오면, '~에게 ~을'이면 4형식(IO+DO)이고 '목적어 = 보어' 관계이면 5형식(O+OC)입니다.",
+ "words": [
+  "scarf=목도리",
+  "warm=따뜻한",
+  "breakfast=아침 식사",
+  "news=소식",
+  "call=부르다",
+  "difficult=어려운",
+  "question=질문",
+  "keep=유지하다",
+  "closed=닫힌",
+  "boring=지루한",
+  "coach=코치",
+  "strategy=전략",
+  "player=선수",
+  "consider=여기다, 고려하다",
+  "genius=천재",
+  "heavy=무거운",
+  "dangerous=위험한",
+  "postcard=엽서",
+  "paint=칠하다",
+  "fence=울타리",
+  "name=이름을 짓다",
+  "delicious=맛있는",
+  "discuss=논의하다",
+  "judge=심사위원",
+  "correct=옳은, 맞는",
+  "reach=~에 도착하다",
+  "top=꼭대기, 정상",
+  "lend=빌려주다",
+  "umbrella=우산",
+  "appoint=임명하다",
+  "leader=대표, 지도자",
+  "rich=풍요로운, 부유한",
+  "explain=설명하다",
+  "history=역사",
+  "palace=궁궐, 궁전",
+  "impossible=불가능한",
+  "marry=~와 결혼하다",
+  "noise=소음",
+  "crazy=미친",
+  "send=보내다",
+  "show=보여 주다",
+  "noon=정오",
+  "plan=계획",
+  "mountain=산",
+  "dinner=저녁 식사"
+ ],
+ "items": [
+  {
+   "id": "s01",
+   "c": "S:I=나는|V:met=만났다|O:an old friend=옛 친구를|M:at the bus stop=버스 정류장에서",
+   "t": "나는 버스 정류장에서 옛 친구를 만났다.",
+   "q": "이 문장은 몇 형식인가요?",
+   "a": [
+    "3형식",
+    "1형식",
+    "2형식",
+    "4형식"
+   ],
+   "x": "an old friend가 동사 met의 대상(목적어)이므로 S+V+O, 3형식입니다."
+  },
+  {
+   "id": "s02",
+   "c": "S:My grandmother=할머니께서|V:gave=주셨다|IO:me=나에게|DO:a warm scarf=따뜻한 목도리를",
+   "t": "할머니께서 나에게 따뜻한 목도리를 주셨다.",
+   "q": "3형식으로 바꿀 때 빈칸에 알맞은 전치사는? My grandmother gave a warm scarf ___ me.",
+   "a": [
+    "to",
+    "for",
+    "of",
+    "at"
+   ],
+   "x": "give, send, show, tell 등은 3형식으로 바꿀 때 to를 씁니다."
+  },
+  {
+   "id": "s03",
+   "c": "S:Mom=엄마는|V:made=만들어 주셨다|IO:us=우리에게|DO:pancakes=팬케이크를|M:for breakfast=아침으로",
+   "t": "엄마는 아침으로 우리에게 팬케이크를 만들어 주셨다.",
+   "q": "3형식으로 바꿀 때 빈칸에 알맞은 전치사는? Mom made pancakes ___ us.",
+   "a": [
+    "for",
+    "to",
+    "of",
+    "with"
+   ],
+   "x": "make, buy, cook, get 등은 3형식으로 바꿀 때 for를 씁니다."
+  },
+  {
+   "id": "s04",
+   "c": "S:The news=그 소식은|V:made=만들었다|O:everyone=모든 사람을|OC:happy=행복하게",
+   "t": "그 소식은 모든 사람을 행복하게 했다.",
+   "q": "happy의 문장 성분은?",
+   "a": [
+    "목적격보어",
+    "주격보어",
+    "목적어",
+    "수식어"
+   ],
+   "x": "everyone = happy 관계입니다. 목적어의 상태를 설명하므로 목적격보어(OC), 5형식입니다."
+  },
+  {
+   "id": "s05",
+   "c": "S:We=우리는|V:call=부른다|O:our dog=우리 개를|OC:Coco=코코라고",
+   "t": "우리는 우리 개를 코코라고 부른다.",
+   "q": "이 문장은 몇 형식인가요?",
+   "a": [
+    "5형식",
+    "3형식",
+    "4형식",
+    "2형식"
+   ],
+   "x": "our dog = Coco 관계이므로 Coco는 목적격보어입니다. 4형식이라면 '~에게 ~을'의 뜻이어야 합니다."
+  },
+  {
+   "id": "s06",
+   "c": "S:The teacher=선생님은|V:asked=물으셨다|IO:me=나에게|DO:a difficult question=어려운 질문을",
+   "t": "선생님은 나에게 어려운 질문을 하셨다.",
+   "q": "3형식으로 바꿀 때 빈칸에 알맞은 전치사는? The teacher asked a difficult question ___ me.",
+   "a": [
+    "of",
+    "to",
+    "for",
+    "from"
+   ],
+   "x": "ask는 3형식으로 바꿀 때 of를 씁니다."
+  },
+  {
+   "id": "s07",
+   "c": "S:You=너는|V:should keep=유지해야 한다|O:the door=문을|OC:closed=닫힌 상태로",
+   "t": "너는 문을 닫아 두어야 한다.",
+   "q": "close가 아니라 closed를 쓴 이유는?",
+   "a": [
+    "문이 '닫히는' 수동 관계이므로",
+    "과거 시제이므로",
+    "close는 명사이므로",
+    "keep 뒤에는 항상 -ed가 오므로"
+   ],
+   "x": "목적어(the door)와 보어가 '닫히는' 수동 관계이므로 과거분사 closed를 씁니다."
+  },
+  {
+   "id": "s08",
+   "c": "S:He=그는|V:found=알게 되었다|O:the book=그 책이|OC:boring=지루하다는 것을",
+   "t": "그는 그 책이 지루하다는 것을 알게 되었다.",
+   "q": "이 문장에서 found의 뜻은?",
+   "a": [
+    "(~이 …하다는 것을) 알게 되었다",
+    "찾아냈다",
+    "설립했다",
+    "잃어버렸다"
+   ],
+   "x": "find + O + 형용사 보어는 '~이 …하다고 여기다/알게 되다'라는 5형식입니다."
+  },
+  {
+   "id": "s09",
+   "c": "S:The coach=코치는|V:showed=보여 주었다|IO:the players=선수들에게|DO:a new strategy=새로운 전략을",
+   "t": "코치는 선수들에게 새로운 전략을 보여 주었다.",
+   "q": "간접목적어(~에게)는?",
+   "a": [
+    "the players",
+    "a new strategy",
+    "The coach",
+    "showed"
+   ],
+   "x": "'~에게'에 해당하는 the players가 간접목적어(IO), '~을'에 해당하는 a new strategy가 직접목적어(DO)입니다."
+  },
+  {
+   "id": "s10",
+   "c": "S:Many people=많은 사람들은|V:consider=여긴다|O:him=그를|OC:a genius=천재로",
+   "t": "많은 사람들은 그를 천재로 여긴다.",
+   "q": "him과 a genius의 관계는?",
+   "a": [
+    "him = a genius (목적어와 목적격보어)",
+    "~에게 ~을 (간접·직접목적어)",
+    "주어와 보어",
+    "관계 없음"
+   ],
+   "x": "그 = 천재 관계가 성립하므로 a genius는 목적격보어입니다."
+  },
+  {
+   "id": "s11",
+   "c": "S:She=그녀는|V:bought=사 주었다|IO:her brother=남동생에게|DO:a new bike=새 자전거를",
+   "t": "그녀는 남동생에게 새 자전거를 사 주었다.",
+   "q": "3형식으로 바꿀 때 빈칸에 알맞은 전치사는? She bought a new bike ___ her brother.",
+   "a": [
+    "for",
+    "to",
+    "of",
+    "by"
+   ],
+   "x": "buy는 for를 씁니다."
+  },
+  {
+   "id": "s12",
+   "c": "S:The heavy rain=폭우는|V:left=만들었다|O:the roads=도로를|OC:dangerous=위험한 상태로",
+   "t": "폭우로 도로가 위험해졌다.",
+   "q": "이 문장은 몇 형식인가요?",
+   "a": [
+    "5형식",
+    "4형식",
+    "3형식",
+    "2형식"
+   ],
+   "x": "the roads = dangerous 관계이므로 dangerous는 목적격보어입니다. leave + O + 형용사는 '~을 …한 상태로 두다'입니다."
+  },
+  {
+   "id": "s13",
+   "c": "S:He=그는|V:sent=보냈다|IO:his parents=부모님께|DO:a postcard=엽서를|M:from Paris=파리에서",
+   "t": "그는 파리에서 부모님께 엽서를 보냈다.",
+   "q": "3형식으로 바꿀 때 알맞은 전치사는? He sent a postcard ___ his parents.",
+   "a": [
+    "to",
+    "for",
+    "of",
+    "with"
+   ],
+   "x": "send는 to를 씁니다."
+  },
+  {
+   "id": "s14",
+   "c": "S:The movie=그 영화는|V:made=만들었다|O:her=그녀를|OC:a star=스타로",
+   "t": "그 영화는 그녀를 스타로 만들었다.",
+   "q": "이 문장은 몇 형식인가요?",
+   "a": [
+    "5형식",
+    "4형식",
+    "3형식",
+    "2형식"
+   ],
+   "x": "her = a star 관계이므로 a star는 목적격보어입니다. 4형식(그녀에게 스타를 만들어 주었다)으로 해석하면 어색합니다."
+  },
+  {
+   "id": "s15",
+   "c": "S:I=나는|V:painted=칠했다|O:the fence=울타리를|OC:white=흰색으로",
+   "t": "나는 울타리를 흰색으로 칠했다.",
+   "q": "white의 문장 성분은?",
+   "a": [
+    "목적격보어",
+    "목적어",
+    "주격보어",
+    "수식어"
+   ],
+   "x": "칠한 결과 울타리 = 흰색. 목적어의 상태를 나타내는 목적격보어입니다."
+  },
+  {
+   "id": "s16",
+   "c": "S:She=그녀는|V:told=말해 주었다|IO:us=우리에게|DO:an interesting story=재미있는 이야기를",
+   "t": "그녀는 우리에게 재미있는 이야기를 해 주었다.",
+   "q": "직접목적어(~을)는?",
+   "a": [
+    "an interesting story",
+    "us",
+    "She",
+    "told"
+   ],
+   "x": "'~에게'는 us(간접목적어), '~을'은 an interesting story(직접목적어)."
+  },
+  {
+   "id": "s17",
+   "c": "S:They=그들은|V:named=이름 지었다|O:their baby=아기를|OC:Haneul=하늘이라고",
+   "t": "그들은 아기 이름을 하늘이라고 지었다.",
+   "q": "이 문장은 몇 형식인가요?",
+   "a": [
+    "5형식",
+    "4형식",
+    "3형식",
+    "1형식"
+   ],
+   "x": "their baby = Haneul. name + O + 이름(목적격보어)."
+  },
+  {
+   "id": "s18",
+   "c": "S:Hot tea=따뜻한 차는|V:keeps=유지한다|O:your body=몸을|OC:warm=따뜻하게",
+   "t": "따뜻한 차는 몸을 따뜻하게 해 준다.",
+   "q": "warm의 문장 성분은?",
+   "a": [
+    "목적격보어",
+    "주격보어",
+    "목적어",
+    "수식어"
+   ],
+   "x": "keep + O + 형용사: 목적어를 ~한 상태로 유지하다."
+  },
+  {
+   "id": "s19",
+   "c": "S:My uncle=삼촌은|V:cooked=요리해 주셨다|IO:us=우리에게|DO:a delicious dinner=맛있는 저녁을",
+   "t": "삼촌은 우리에게 맛있는 저녁을 요리해 주셨다.",
+   "q": "3형식으로 바꿀 때 알맞은 전치사는? My uncle cooked a delicious dinner ___ us.",
+   "a": [
+    "for",
+    "to",
+    "of",
+    "at"
+   ],
+   "x": "cook, make, buy 등 '~을 위해 해 주는' 동사는 for를 씁니다."
+  },
+  {
+   "id": "s20",
+   "c": "S:We=우리는|V:discussed=논의했다|O:the problem=그 문제를|M:for an hour=한 시간 동안",
+   "t": "우리는 한 시간 동안 그 문제를 논의했다.",
+   "q": "discussed about the problem이라고 쓰지 않는 이유는?",
+   "a": [
+    "discuss는 전치사 없이 목적어를 바로 쓰는 동사이므로",
+    "about이 명사이므로",
+    "과거 시제이므로",
+    "the problem이 보어이므로"
+   ],
+   "x": "discuss, reach, marry, enter 등은 전치사 없이 목적어를 씁니다."
+  },
+  {
+   "id": "s21",
+   "c": "S:The judges=심사위원들은|V:found=판단했다|O:his answer=그의 답이|OC:correct=맞다고",
+   "t": "심사위원들은 그의 답이 맞다고 판단했다.",
+   "q": "이 문장은 몇 형식인가요?",
+   "a": [
+    "5형식",
+    "4형식",
+    "3형식",
+    "2형식"
+   ],
+   "x": "his answer = correct 관계. find + O + 형용사는 5형식입니다."
+  },
+  {
+   "id": "s22",
+   "c": "S:She=그녀는|V:reached=도착했다|O:the top of the mountain=산 정상에|M:at noon=정오에",
+   "t": "그녀는 정오에 산 정상에 도착했다.",
+   "q": "the top of the mountain의 문장 성분은?",
+   "a": [
+    "목적어",
+    "수식어",
+    "보어",
+    "주어"
+   ],
+   "x": "reach는 타동사라서 바로 뒤의 명사가 목적어입니다. (reach at ×)"
+  },
+  {
+   "id": "s23",
+   "c": "S:He=그는|V:lent=빌려주었다|IO:me=나에게|DO:his umbrella=그의 우산을",
+   "t": "그는 나에게 우산을 빌려주었다.",
+   "q": "3형식으로 바꿀 때 알맞은 전치사는? He lent his umbrella ___ me.",
+   "a": [
+    "to",
+    "for",
+    "of",
+    "from"
+   ],
+   "x": "lend, give, send, show는 to를 씁니다."
+  },
+  {
+   "id": "s24",
+   "c": "S:The teacher=선생님은|V:appointed=임명하셨다|O:Minji=민지를|OC:class leader=반장으로",
+   "t": "선생님은 민지를 반장으로 임명하셨다.",
+   "q": "class leader의 문장 성분은?",
+   "a": [
+    "목적격보어",
+    "직접목적어",
+    "주격보어",
+    "수식어"
+   ],
+   "x": "Minji = class leader 관계. appoint/elect + O + 직책(목적격보어)."
+  },
+  {
+   "id": "s25",
+   "c": "S:Music=음악은|V:makes=만든다|O:our lives=우리 삶을|OC:richer=더 풍요롭게",
+   "t": "음악은 우리 삶을 더 풍요롭게 만든다.",
+   "q": "richer의 문장 성분은?",
+   "a": [
+    "목적격보어",
+    "주격보어",
+    "목적어",
+    "수식어"
+   ],
+   "x": "our lives가 더 풍요로워지는 것이므로 목적어의 상태를 나타냅니다."
+  },
+  {
+   "id": "s26",
+   "c": "S:I=나는|V:will get=가져다줄 것이다|IO:you=너에게|DO:a glass of water=물 한 잔을",
+   "t": "내가 너에게 물 한 잔을 가져다줄게.",
+   "q": "3형식으로 바꿀 때 알맞은 전치사는? I will get a glass of water ___ you.",
+   "a": [
+    "for",
+    "to",
+    "of",
+    "by"
+   ],
+   "x": "get(구해 주다)은 for를 씁니다."
+  },
+  {
+   "id": "s27",
+   "c": "S:The guide=가이드는|V:explained=설명했다|O:the history of the palace=궁궐의 역사를|M:to us=우리에게",
+   "t": "가이드는 우리에게 궁궐의 역사를 설명했다.",
+   "q": "explained us the history라고 쓰지 않는 이유는?",
+   "a": [
+    "explain은 4형식으로 쓰지 않고 'to + 사람'을 쓰므로",
+    "us가 주어이므로",
+    "history가 보어이므로",
+    "과거 시제이므로"
+   ],
+   "x": "explain, say, suggest 등은 간접목적어를 바로 쓰지 않고 to + 사람을 씁니다."
+  },
+  {
+   "id": "s28",
+   "c": "S:Everyone=모두가|V:thought=생각했다|O:the plan=그 계획이|OC:impossible=불가능하다고",
+   "t": "모두가 그 계획이 불가능하다고 생각했다.",
+   "q": "impossible의 문장 성분은?",
+   "a": [
+    "목적격보어",
+    "주격보어",
+    "목적어",
+    "수식어"
+   ],
+   "x": "the plan = impossible 관계. think + O + 형용사."
+  },
+  {
+   "id": "s29",
+   "c": "S:She=그녀는|V:married=결혼했다|O:a doctor=의사와",
+   "t": "그녀는 의사와 결혼했다.",
+   "q": "married with a doctor라고 쓰지 않는 이유는?",
+   "a": [
+    "marry는 전치사 없이 목적어를 쓰는 동사이므로",
+    "doctor가 보어이므로",
+    "과거 시제이므로",
+    "a doctor가 주어이므로"
+   ],
+   "x": "marry는 '~와 결혼하다'라는 뜻의 타동사입니다."
+  },
+  {
+   "id": "s30",
+   "c": "S:The noise=그 소음은|V:drove=만들었다|O:me=나를|OC:crazy=미치게",
+   "t": "그 소음 때문에 나는 미칠 것 같았다.",
+   "q": "이 문장은 몇 형식인가요?",
+   "a": [
+    "5형식",
+    "4형식",
+    "3형식",
+    "1형식"
+   ],
+   "x": "drive + O + 형용사: ~을 …한 상태로 몰아가다. me = crazy."
+  }
+ ]
+}

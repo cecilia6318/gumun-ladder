@@ -1,0 +1,444 @@
+{
+ "title": "명사를 꾸미는 말 ②: 관계대명사",
+ "goal": "관계대명사절이 꾸미는 명사를 찾고, 생략된 관계대명사와 what을 구별한다.",
+ "tip": "명사 뒤에 '주어+동사'가 바로 이어지면 목적격 관계대명사가 생략된 것일 수 있어요. 문장 전체의 동사가 무엇인지 꼭 확인하세요.",
+ "words": [
+  "next door=옆집에",
+  "violin=바이올린",
+  "bag=가방",
+  "touching=감동적인",
+  "pilot=조종사",
+  "attitude=태도",
+  "friendly=친절한, 다정한",
+  "sign up=신청하다, 등록하다",
+  "exactly=정확히, 바로",
+  "born=태어난",
+  "punish=처벌하다",
+  "advice=조언",
+  "life=삶, 인생",
+  "steal=훔치다",
+  "famous=유명한",
+  "writer=작가",
+  "beginner=초보자",
+  "turn out=~으로 드러나다",
+  "understand=이해하다",
+  "teach=가르치다",
+  "bark=짖다",
+  "outside=밖에서",
+  "order=주문하다",
+  "worry about=~에 대해 걱정하다",
+  "rarely=좀처럼 ~않는",
+  "rule=규칙",
+  "club=동아리",
+  "evening=저녁",
+  "relative=친척",
+  "customer=고객",
+  "author=저자",
+  "recommend=추천하다",
+  "describe=묘사하다",
+  "character=등장인물, 성격",
+  "borrow=빌리다",
+  "return=돌려주다",
+  "volunteer=자원봉사자",
+  "owner=주인",
+  "prefer=선호하다",
+  "trust=신뢰하다",
+  "include=포함하다",
+  "respect=존경하다",
+  "decorate=장식하다",
+  "mention=언급하다",
+  "break the rules=규칙을 어기다"
+ ],
+ "items": [
+  {
+   "id": "s01",
+   "c": "S:The girl who lives next door=옆집에 사는 소녀는|V:plays=연주한다|O:the violin=바이올린을|M:every evening=매일 저녁",
+   "t": "옆집에 사는 소녀는 매일 저녁 바이올린을 연주한다.",
+   "q": "who의 역할은?",
+   "a": [
+    "주격 관계대명사",
+    "목적격 관계대명사",
+    "의문사",
+    "소유격 관계대명사"
+   ],
+   "x": "who 뒤에 바로 동사(lives)가 오므로 관계절 안에서 주어 역할을 합니다."
+  },
+  {
+   "id": "s02",
+   "c": "S:This=이것은|V:is=~이다|C:the bag which I bought yesterday=내가 어제 산 가방",
+   "t": "이것은 내가 어제 산 가방이다.",
+   "q": "which를 생략할 수 있을까요?",
+   "a": [
+    "생략할 수 있다 (목적격)",
+    "생략할 수 없다 (주격)",
+    "what으로만 바꿀 수 있다",
+    "that으로 바꿀 수 없다"
+   ],
+   "x": "bought의 목적어 역할을 하는 목적격 관계대명사이므로 생략 가능합니다."
+  },
+  {
+   "id": "s03",
+   "c": "S:The movie we watched last night=우리가 어젯밤에 본 영화는|V:was=~였다|C:really touching=정말 감동적인",
+   "t": "우리가 어젯밤에 본 영화는 정말 감동적이었다.",
+   "q": "movie 뒤에 생략된 말은?",
+   "a": [
+    "which 또는 that",
+    "what",
+    "who",
+    "whose"
+   ],
+   "x": "명사 + 주어 + 동사 구조이므로 목적격 관계대명사가 생략되었습니다."
+  },
+  {
+   "id": "s04",
+   "c": "S:I=나는|V:have=있다|O:a friend whose father is a pilot=아버지가 조종사인 친구가",
+   "t": "나에게는 아버지가 조종사인 친구가 있다.",
+   "q": "whose의 역할은?",
+   "a": [
+    "소유격 관계대명사(그 친구의)",
+    "의문사 '누구의'",
+    "주격 관계대명사",
+    "목적격 관계대명사"
+   ],
+   "x": "whose father = 그 친구의 아버지."
+  },
+  {
+   "id": "s05",
+   "c": "S:What surprised me most=나를 가장 놀라게 한 것은|V:was=~였다|C:his calm attitude=그의 침착한 태도",
+   "t": "나를 가장 놀라게 한 것은 그의 침착한 태도였다.",
+   "q": "What과 같은 뜻은?",
+   "a": [
+    "The thing which",
+    "Which thing",
+    "That",
+    "Who"
+   ],
+   "x": "관계대명사 what은 선행사를 포함하여 '~하는 것'입니다."
+  },
+  {
+   "id": "s06",
+   "c": "S:The people who I met in Jeju=제주에서 만난 사람들은|V:were=~였다|C:very friendly=매우 친절한",
+   "t": "제주에서 만난 사람들은 매우 친절했다.",
+   "q": "who 대신 쓸 수 있는 것은?",
+   "a": [
+    "whom",
+    "whose",
+    "which",
+    "what"
+   ],
+   "x": "met의 목적어 역할을 하므로 목적격 whom(또는 that)도 쓸 수 있고, 생략도 가능합니다."
+  },
+  {
+   "id": "s07",
+   "c": "S:Students who want to join the club=동아리에 가입하고 싶은 학생들은|V:should sign up=신청해야 한다|M:by Friday=금요일까지",
+   "t": "동아리에 가입하고 싶은 학생들은 금요일까지 신청해야 한다.",
+   "q": "문장 전체의 동사는?",
+   "a": [
+    "should sign up",
+    "want",
+    "join",
+    "who"
+   ],
+   "x": "want는 관계절 안의 동사입니다. 주어 덩어리 뒤에 오는 should sign up이 문장의 동사입니다."
+  },
+  {
+   "id": "s08",
+   "c": "S:This=이것은|V:is=~이다|C:exactly what I wanted=바로 내가 원했던 것",
+   "t": "이것이 바로 내가 원했던 것이다.",
+   "q": "what I wanted의 역할은?",
+   "a": [
+    "보어 역할의 명사절",
+    "형용사절",
+    "부사절",
+    "의문문"
+   ],
+   "x": "what이 이끄는 절은 명사절이므로 주어·목적어·보어 자리에 옵니다."
+  },
+  {
+   "id": "s09",
+   "c": "S:The house in which he was born=그가 태어난 집은|V:is=~이다|C:now a museum=이제 박물관",
+   "t": "그가 태어난 집은 이제 박물관이다.",
+   "q": "in which와 바꿔 쓸 수 있는 것은?",
+   "a": [
+    "where",
+    "what",
+    "when",
+    "that"
+   ],
+   "x": "장소를 나타내는 전치사 + which는 관계부사 where로 바꿀 수 있습니다."
+  },
+  {
+   "id": "s10",
+   "c": "S:I=나는|V:lost=잃어버렸다|O:the pen that my teacher gave me=선생님이 주신 펜을",
+   "t": "나는 선생님이 주신 펜을 잃어버렸다.",
+   "q": "that의 역할은?",
+   "a": [
+    "목적격 관계대명사",
+    "명사절 접속사",
+    "지시대명사",
+    "강조 구문"
+   ],
+   "x": "gave의 직접목적어가 빠진 불완전한 절이므로 관계대명사입니다."
+  },
+  {
+   "id": "s11",
+   "c": "S:Anyone who breaks the rules=규칙을 어기는 사람은 누구나|V:will be punished=처벌받을 것이다",
+   "t": "규칙을 어기는 사람은 누구나 처벌받을 것이다.",
+   "q": "주어의 핵심어는?",
+   "a": [
+    "Anyone",
+    "rules",
+    "who",
+    "breaks"
+   ],
+   "x": "who breaks the rules가 Anyone을 꾸밉니다."
+  },
+  {
+   "id": "s12",
+   "c": "S:The advice that she gave me=그녀가 내게 해 준 조언은|V:changed=바꾸었다|O:my life=내 삶을",
+   "t": "그녀가 내게 해 준 조언이 내 삶을 바꾸었다.",
+   "q": "that을 생략할 수 있을까요?",
+   "a": [
+    "생략할 수 있다",
+    "생략할 수 없다",
+    "what으로 바꿔야 한다",
+    "who로 바꿔야 한다"
+   ],
+   "x": "gave의 목적어 역할을 하는 목적격 관계대명사라 생략할 수 있습니다."
+  },
+  {
+   "id": "s13",
+   "c": "S:The man who called you=너에게 전화한 남자는|V:was=~였다|C:my teacher=우리 선생님",
+   "t": "너에게 전화한 남자는 우리 선생님이었다.",
+   "q": "who의 역할은?",
+   "a": [
+    "주격 관계대명사",
+    "목적격 관계대명사",
+    "의문사",
+    "소유격 관계대명사"
+   ],
+   "x": "who 뒤에 바로 동사 called가 옵니다."
+  },
+  {
+   "id": "s14",
+   "c": "S:I=나는|V:like=좋아한다|O:people who are honest=정직한 사람들을",
+   "t": "나는 정직한 사람들을 좋아한다.",
+   "q": "관계절의 동사로 are를 쓴 이유는?",
+   "a": [
+    "선행사 people이 복수이므로",
+    "I가 주어이므로",
+    "honest가 형용사이므로",
+    "현재진행형이므로"
+   ],
+   "x": "주격 관계대명사 뒤의 동사는 선행사에 수를 맞춥니다."
+  },
+  {
+   "id": "s15",
+   "c": "S:The cake that she made=그녀가 만든 케이크는|V:was=~였다|C:delicious=맛있는",
+   "t": "그녀가 만든 케이크는 맛있었다.",
+   "q": "that을 생략할 수 있을까요?",
+   "a": [
+    "생략할 수 있다 (목적격)",
+    "생략할 수 없다 (주격)",
+    "what으로 바꿔야 한다",
+    "which로만 바꿀 수 있다"
+   ],
+   "x": "made의 목적어 역할이므로 목적격 관계대명사입니다."
+  },
+  {
+   "id": "s16",
+   "c": "S:He=그는|V:is=~이다|C:the boy whose bike was stolen=자전거를 도둑맞은 소년",
+   "t": "그는 자전거를 도둑맞은 소년이다.",
+   "q": "whose bike의 뜻은?",
+   "a": [
+    "그 소년의 자전거",
+    "누구의 자전거",
+    "그 자전거",
+    "어느 자전거"
+   ],
+   "x": "소유격 관계대명사 whose + 명사."
+  },
+  {
+   "id": "s17",
+   "c": "S:This=이것은|V:is=~이다|C:the song which made her famous=그녀를 유명하게 만든 노래",
+   "t": "이것은 그녀를 유명하게 만든 노래이다.",
+   "q": "which를 생략할 수 있을까요?",
+   "a": [
+    "생략할 수 없다 (주격)",
+    "생략할 수 있다 (목적격)",
+    "what으로 바꿔야 한다",
+    "who로 바꿔야 한다"
+   ],
+   "x": "which 뒤에 동사 made가 바로 오므로 주격입니다. 주격 관계대명사는 혼자 생략할 수 없습니다."
+  },
+  {
+   "id": "s18",
+   "c": "S:I=나는|V:can't believe=믿을 수 없다|O:what I just saw=내가 방금 본 것을",
+   "t": "나는 내가 방금 본 것을 믿을 수 없다.",
+   "q": "what I just saw의 문장 성분은?",
+   "a": [
+    "목적어",
+    "보어",
+    "주어",
+    "수식어"
+   ],
+   "x": "what절은 명사절이므로 believe의 목적어가 됩니다."
+  },
+  {
+   "id": "s19",
+   "c": "S:The woman I talked to=내가 이야기를 나눈 여자는|V:is=~이다|C:a famous writer=유명한 작가",
+   "t": "내가 이야기를 나눈 여자는 유명한 작가이다.",
+   "q": "woman 뒤에 생략된 말은?",
+   "a": [
+    "who(m) 또는 that",
+    "what",
+    "whose",
+    "where"
+   ],
+   "x": "talk to의 목적어 역할을 하는 목적격 관계대명사가 생략되었습니다."
+  },
+  {
+   "id": "s20",
+   "c": "S:Books that are written in easy English=쉬운 영어로 쓰인 책은|V:are=~이다|C:good for beginners=초보자에게 좋은",
+   "t": "쉬운 영어로 쓰인 책은 초보자에게 좋다.",
+   "q": "문장 전체의 동사는?",
+   "a": [
+    "good 앞의 are",
+    "written 앞의 are",
+    "written",
+    "easy"
+   ],
+   "x": "that are written in easy English는 Books를 꾸미는 관계절입니다."
+  },
+  {
+   "id": "s21",
+   "c": "S:The city which I visited last summer=내가 지난여름에 방문한 도시는|V:was=~였다|C:Rome=로마",
+   "t": "내가 지난여름에 방문한 도시는 로마였다.",
+   "q": "which를 생략할 수 있을까요?",
+   "a": [
+    "생략할 수 있다",
+    "생략할 수 없다",
+    "where로 바꿔야 한다",
+    "what으로 바꿔야 한다"
+   ],
+   "x": "visit는 타동사이고 which는 그 목적어이므로 목적격 → 생략 가능."
+  },
+  {
+   "id": "s22",
+   "c": "S:Everything that he said=그가 한 모든 말은|V:turned out=~로 드러났다|C:to be true=사실인 것으로",
+   "t": "그가 한 말은 모두 사실로 드러났다.",
+   "q": "that 대신 what을 쓸 수 없는 이유는?",
+   "a": [
+    "선행사 Everything이 있으므로",
+    "that이 접속사이므로",
+    "과거 시제이므로",
+    "what은 사람에만 쓰므로"
+   ],
+   "x": "what은 선행사를 포함하므로 앞에 선행사가 있으면 쓸 수 없습니다."
+  },
+  {
+   "id": "s23",
+   "c": "S:A friend=친구란|V:is=~이다|C:someone who understands you=너를 이해해 주는 사람",
+   "t": "친구란 너를 이해해 주는 사람이다.",
+   "q": "understands에 -s가 붙은 이유는?",
+   "a": [
+    "선행사 someone이 단수이므로",
+    "you가 주어이므로",
+    "friend가 단수이므로",
+    "현재진행형이므로"
+   ],
+   "x": "주격 관계대명사 뒤 동사는 선행사(someone)에 수를 맞춥니다."
+  },
+  {
+   "id": "s24",
+   "c": "S:What I need=내가 필요한 것은|V:is=~이다|C:your advice=너의 조언",
+   "t": "내가 필요한 것은 너의 조언이다.",
+   "q": "What I need와 같은 뜻은?",
+   "a": [
+    "The thing that I need",
+    "Which I need",
+    "That I need",
+    "Who I need"
+   ],
+   "x": "관계대명사 what = the thing that(which)."
+  },
+  {
+   "id": "s25",
+   "c": "S:The student whose essay won the prize=에세이로 상을 받은 학생은|V:is=~이다|C:in my class=우리 반에 있는",
+   "t": "에세이로 상을 받은 학생은 우리 반이다.",
+   "q": "whose의 역할은?",
+   "a": [
+    "소유격 관계대명사",
+    "의문사",
+    "주격 관계대명사",
+    "목적격 관계대명사"
+   ],
+   "x": "whose essay = 그 학생의 에세이."
+  },
+  {
+   "id": "s26",
+   "c": "S:I=나는|V:remember=기억한다|O:the teacher who taught me math=나에게 수학을 가르쳐 주신 선생님을",
+   "t": "나는 나에게 수학을 가르쳐 주신 선생님을 기억한다.",
+   "q": "who가 꾸미는 말은?",
+   "a": [
+    "the teacher",
+    "I",
+    "math",
+    "me"
+   ],
+   "x": "who taught me math가 선행사 the teacher를 꾸밉니다."
+  },
+  {
+   "id": "s27",
+   "c": "S:The dog that is barking outside=밖에서 짖고 있는 개는|V:belongs=속한다|M:to my neighbor=이웃에게",
+   "t": "밖에서 짖고 있는 개는 이웃집 개이다.",
+   "q": "that is를 생략하면?",
+   "a": [
+    "The dog barking outside — 가능하다",
+    "The dog is barking outside — 가능하다",
+    "생략할 수 없다",
+    "The dog that barking — 가능하다"
+   ],
+   "x": "'주격 관계대명사 + be동사'는 함께 생략할 수 있고, 분사가 명사를 꾸미는 형태가 됩니다."
+  },
+  {
+   "id": "s28",
+   "c": "S:This=이것은|V:is=~이다|C:not what I ordered=내가 주문한 것이 아닌",
+   "t": "이것은 내가 주문한 것이 아니다.",
+   "q": "what I ordered의 역할은?",
+   "a": [
+    "보어 역할의 명사절",
+    "형용사절",
+    "부사절",
+    "의문문"
+   ],
+   "x": "be동사 뒤 보어 자리에 온 명사절입니다."
+  },
+  {
+   "id": "s29",
+   "c": "S:The things which we worry about=우리가 걱정하는 일들은|V:rarely happen=좀처럼 일어나지 않는다",
+   "t": "우리가 걱정하는 일들은 좀처럼 일어나지 않는다.",
+   "q": "about이 문장 중간에 남은 이유는?",
+   "a": [
+    "worry about the things에서 온 전치사이므로",
+    "실수로 쓴 것이므로",
+    "about이 부사이므로",
+    "happen과 연결되므로"
+   ],
+   "x": "= The things about which we worry. 전치사를 관계절 끝에 둘 수 있습니다."
+  },
+  {
+   "id": "s30",
+   "c": "S:He=그는|V:gave=주었다|IO:me=나에게|DO:all the money he had=그가 가진 돈 전부를",
+   "t": "그는 가진 돈을 전부 나에게 주었다.",
+   "q": "money 뒤에 생략된 말은?",
+   "a": [
+    "that",
+    "what",
+    "who",
+    "whose"
+   ],
+   "x": "선행사에 all이 있으면 관계대명사로 주로 that을 쓰며, 목적격이라 생략되었습니다."
+  }
+ ]
+}

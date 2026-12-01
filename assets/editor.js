@@ -1,0 +1,88 @@
+// 구문 사다리 — 문장·어휘 편집기
+// 편집한 내용은 levelNN.json 파일로 내려받아 GitHub의 data 폴더에 덮어 올리면 학생 화면에 반영됩니다.
+{
+const {esc,pad,CFG,parseChunks,chunkErrors,sentence,ann,parseWord,ROLES}=G;
+const $=s=>document.querySelector(s);
+const N=+CFG.LEVELS||10;
+let lv=1,D=null,open=null,dirty=false,msg='',tm=null;
+const dkey=n=>'gubun:draft:'+pad(n);
+
+function toLines(c){return parseChunks(c).map(x=>`${x.r}: ${x.en} = ${x.ko}`).join('\n')}
+function fromLines(t){return String(t||'').split(/\n|\|/).map(s=>s.trim()).filter(Boolean).map(s=>{const ch=parseChunks(s)[0];return `${ch.r}:${ch.en}=${ch.ko}`}).join('|')}
+function fromFile(d){return{title:d.title||'',goal:d.goal||'',tip:d.tip||'',words:(d.words||[]).map(w=>{const x=parseWord(w);return x?`${x.w} = ${x.m}`:w}).join('\n'),
+  items:(d.items||[]).map(it=>{const a=(it.a||[]).slice(0,4);while(a.length<4)a.push('');return{id:it.id,lines:toLines(it.c),t:it.t||'',q:it.q||'',a,x:it.x||''}})}}
+function toFile(){return{title:D.title.trim(),goal:D.goal.trim(),tip:D.tip.trim(),
+  words:D.words.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const w=parseWord(s);return w?`${w.w}=${w.m}`:s}),
+  items:D.items.map(it=>({id:it.id,c:fromLines(it.lines),t:it.t.trim(),q:it.q.trim(),a:it.a.map(s=>s.trim()),x:it.x.trim()}))}}
+function itemErrs(it){const ch=parseChunks(fromLines(it.lines)),e=chunkErrors(ch);if(!it.t.trim())e.push('해석이 비어 있어요.');if(!it.q.trim())e.push('질문이 비어 있어요.');
+  if(it.a.some(s=>!s.trim()))e.push('정답과 오답 3개를 모두 채워 주세요.');else if(new Set(it.a.map(s=>s.trim())).size<4)e.push('보기 4개가 서로 달라야 해요.');return e}
+function wordErrs(){const ls=D.words.split('\n').map(s=>s.trim()).filter(Boolean),e=[],seen=new Set();
+  ls.forEach((s,i)=>{const w=parseWord(s);if(!w||!w.w||!w.m)e.push(`${i+1}번째 줄: "단어 = 뜻" 형식이 아니에요.`);else{if(seen.has(w.w))e.push(`"${w.w}"가 두 번 있어요.`);seen.add(w.w)}});
+  if(ls.length<24)e.push(`어휘가 ${ls.length}개예요. 짝 맞추기 4판을 위해 24개 이상 넣어 주세요.`);return{n:ls.length,e}}
+
+async function loadLevel(n,fromServer){lv=n;open=null;msg='';
+  let draft=null;try{draft=JSON.parse(localStorage.getItem(dkey(n))||'null')}catch(e){}
+  if(draft&&!fromServer){D=draft;dirty=true;msg='편집하던 임시 저장본을 불러왔어요. 아직 GitHub에 올리지 않았다면 내려받아 올려 주세요.';render();return}
+  try{const r=await fetch(`data/level${pad(n)}.json?v=${Date.now()}`);if(!r.ok)throw 0;D=fromFile(await r.json());dirty=false}
+  catch(e){D={title:'',goal:'',tip:'',words:'',items:[]};dirty=false;msg=`data/level${pad(n)}.json 파일이 없어 빈 단계로 시작해요.`}
+  if(fromServer)try{localStorage.removeItem(dkey(n))}catch(e){}
+  render()}
+function touch(){dirty=true;clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(dkey(lv),JSON.stringify(D))}catch(e){}},400);const s=$('#st');if(s)s.textContent='변경됨 · 이 브라우저에 임시 저장 중'}
+
+function focusKey(el){if(!el||!el.dataset)return null;const d=el.dataset;if(el.id)return '#'+el.id;if(d.f)return `[data-f="${d.f}"]`;if(d.i!==undefined)return d.a!==undefined?`[data-i="${d.i}"][data-a="${d.a}"]`:`[data-i="${d.i}"][data-k="${d.k}"]`;return null}
+function render(){const fk=focusKey(document.activeElement),fe=document.activeElement,ss=fe&&fe.selectionStart,se=fe&&fe.selectionEnd;_render();if(fk){const n=document.querySelector(fk);if(n&&n.focus){n.focus({preventScroll:true});try{if(ss!=null)n.setSelectionRange(ss,se)}catch(e){}}}}
+function _render(){const a=$('#app'),y=window.scrollY,we=wordErrs(),bad=D.items.map(itemErrs),nb=bad.filter(e=>e.length).length;
+  a.innerHTML=`<h1>문장·어휘 편집</h1>
+<details ${D.items.length?'':'open'} style="margin-top:0"><summary>편집 방법 보기</summary><div class="card" style="margin-bottom:10px"><ol style="margin:0;padding-left:1.2em">
+<li>위에서 단계를 고르고 단계 정보, 어휘, 문장을 고칩니다. 고치는 동안 이 브라우저에 자동으로 임시 저장돼요.</li>
+<li><b>파일 내려받기</b>를 누르면 <code>level${pad(lv)}.json</code> 파일이 내려받아집니다.</li>
+<li>GitHub 저장소의 <code>data</code> 폴더 → <b>Add file → Upload files</b> → 내려받은 파일을 끌어 놓기 → <b>Commit changes</b>. 같은 이름의 파일이 새 내용으로 바뀝니다.</li>
+<li>1~2분 뒤 학생 화면을 새로고침하면 반영돼요.</li></ol>
+<p class="sub" style="margin:10px 0 0">문장 구조는 한 줄에 덩어리 하나씩 <code>성분: 영어 = 뜻</code> 형식으로 씁니다. 성분은 ${Object.keys(ROLES).map(r=>`<code>${r}</code>`).join(' ')} 중 하나예요. 문장마다 붙은 번호(id)는 학생 기록과 연결되므로 문장을 지우면 그 문장의 기록도 사라집니다. 학기 중에는 지우기보다 고치기를 권해요.</p></div></details>
+<div class="bar2"><div class="row" style="justify-content:space-between"><div class="row"><label for="lv" style="margin:0">단계</label><select id="lv" style="width:auto">${Array.from({length:N},(_,i)=>`<option value="${i+1}" ${i+1===lv?'selected':''}>${i+1}단계</option>`).join('')}</select>
+<span id="st" class="sub" style="margin:0">${dirty?'변경됨 · 이 브라우저에 임시 저장 중':'저장된 파일과 같음'}</span></div>
+<div class="row"><button class="btn sm pri" data-act="dl">파일 내려받기</button><button class="btn sm" data-act="copy">JSON 복사</button><label class="btn sm" style="margin:0">파일 열기<input id="up" type="file" accept=".json,application/json" hidden></label><button class="btn sm" data-act="reset">되돌리기</button></div></div>
+${msg?`<p class="sub" style="margin:8px 0 0">${esc(msg)}</p>`:''}${nb||we.e.length?`<p class="err" style="margin:8px 0 0">확인이 필요한 곳: 문장 ${nb}개${we.e.length?`, 어휘 ${we.e.length}건`:''}</p>`:''}</div>
+<h2 style="margin-top:0">단계 정보</h2><div class="card">
+<label for="t" style="margin-top:0">단계 이름</label><input id="t" type="text" data-f="title" value="${esc(D.title)}">
+<label for="g">학습 목표</label><input id="g" type="text" data-f="goal" value="${esc(D.goal)}">
+<label for="p">읽기 요령</label><textarea id="p" rows="3" data-f="tip">${esc(D.tip)}</textarea></div>
+<h2>어휘 <span class="sub" style="font-size:15px;font-weight:400">· ${we.n}개 (권장 40~50개)</span></h2><div class="card">
+<label for="w" style="margin-top:0">한 줄에 하나씩 <code>단어 = 뜻</code></label><textarea id="w" class="mono" rows="12" data-f="words">${esc(D.words)}</textarea>
+${we.e.length?`<ul class="err" style="margin:8px 0 0">${we.e.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
+<div class="row" style="justify-content:space-between;margin-top:28px"><h2 style="margin:0">문장 <span class="sub" style="font-size:15px;font-weight:400">· ${D.items.length}개 (권장 30개)</span></h2><button class="btn sm" data-act="add">+ 새 문장 추가</button></div>
+<div>${D.items.map((it,i)=>card(it,i,bad[i])).join('')}</div>
+<div class="row" style="margin-top:12px"><button class="btn" data-act="add">+ 새 문장 추가</button></div>`;
+  window.scrollTo({top:y})}
+function card(it,i,e){const ch=parseChunks(fromLines(it.lines)),isOpen=open===it.id;
+  return `<div class="ed${isOpen?' open':''}${e.length?' bad':''}" id="ed-${esc(it.id)}"><button class="top" data-act="toggle" data-id="${esc(it.id)}"><span class="num">${i+1}</span><span class="s">${esc(ch.length?sentence(ch):'(새 문장)')}</span>${e.length?'<span class="pill r">확인 필요</span>':''}<span class="sub" style="margin:0;font-size:12px">${esc(it.id)}</span></button>
+${isOpen?`<div class="body">${ch.length?ann(ch,{ko:true}):''}
+<label>문장 구조 (한 줄에 덩어리 하나: <code>성분: 영어 = 뜻</code>)</label><textarea class="mono" rows="${Math.max(3,ch.length+1)}" data-i="${i}" data-k="lines">${esc(it.lines)}</textarea>
+<label>전체 해석</label><input type="text" data-i="${i}" data-k="t" value="${esc(it.t)}">
+<label>구조 확인 질문</label><input type="text" data-i="${i}" data-k="q" value="${esc(it.q)}">
+<div class="g2"><div><label>정답</label><input type="text" data-i="${i}" data-a="0" value="${esc(it.a[0])}"></div>${[1,2,3].map(j=>`<div><label>오답 ${j}</label><input type="text" data-i="${i}" data-a="${j}" value="${esc(it.a[j])}"></div>`).join('')}</div>
+<label>해설</label><textarea rows="2" data-i="${i}" data-k="x">${esc(it.x)}</textarea>
+${e.length?`<ul class="err">${e.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+<div class="row" style="margin-top:12px"><button class="btn sm" data-act="up" data-i="${i}" ${i?'':'disabled'}>↑ 위로</button><button class="btn sm" data-act="down" data-i="${i}" ${i<D.items.length-1?'':'disabled'}>↓ 아래로</button><button class="btn sm" data-act="del" data-i="${i}" style="color:var(--red)">삭제</button><button class="btn sm" data-act="toggle" data-id="${esc(it.id)}">접기</button></div></div>`:''}</div>`}
+
+function json(){return JSON.stringify(toFile(),null,1)}
+document.addEventListener('input',e=>{const t=e.target;if(!D)return;
+  if(t.dataset.f){D[t.dataset.f]=t.value;touch();return}
+  if(t.dataset.i!==undefined){const it=D.items[+t.dataset.i];if(t.dataset.a!==undefined)it.a[+t.dataset.a]=t.value;else it[t.dataset.k]=t.value;touch()}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='lv'){loadLevel(+t.value);return}
+  if(t.id==='up'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{D=fromFile(JSON.parse(r.result));touch();msg=`"${t.files[0].name}" 파일을 불러왔어요.`;render()}catch(x){msg='JSON 파일을 읽을 수 없어요.';render()}};r.readAsText(t.files[0])}
+  if(t.dataset.i!==undefined||t.dataset.f)setTimeout(render,0)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
+  if(a==='toggle'){open=open===b.dataset.id?null:b.dataset.id;render();const el=document.getElementById('ed-'+b.dataset.id);if(el&&open)el.scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(a==='add'){const mx=D.items.reduce((m,it)=>Math.max(m,parseInt(String(it.id).replace(/\D/g,''))||0),0);const id='s'+pad(mx+1);
+    D.items.push({id,lines:'S: \nV: ',t:'',q:'',a:['','','',''],x:''});open=id;touch();render();document.getElementById('ed-'+id).scrollIntoView({block:'start'});return}
+  if(a==='up'||a==='down'){const j=a==='up'?i-1:i+1;[D.items[i],D.items[j]]=[D.items[j],D.items[i]];touch();render();return}
+  if(a==='del'){if(b.dataset.sure){D.items.splice(i,1);open=null;touch();render()}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 삭제'}return}
+  if(a==='reset'){if(b.dataset.sure){loadLevel(lv,true)}else{b.dataset.sure='1';b.textContent='편집 내용을 버릴까요? 한 번 더'}return}
+  if(a==='dl'){const blob=new Blob([json()],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=`level${pad(lv)}.json`;document.body.appendChild(l);l.click();l.remove();
+    dirty=false;try{localStorage.removeItem(dkey(lv))}catch(x){}msg=`level${pad(lv)}.json 파일을 내려받았어요. GitHub의 data 폴더에 올리면 반영됩니다. (파일 열기로 언제든 다시 불러와 고칠 수 있어요.)`;render();return}
+  if(a==='copy'){try{await navigator.clipboard.writeText(json());msg='JSON을 복사했어요. GitHub에서 파일 편집(연필) 화면에 붙여 넣어도 됩니다.'}catch(x){msg='복사하지 못했어요. 파일 내려받기를 이용하세요.'}render()}});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+loadLevel(1);
+}

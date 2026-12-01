@@ -1,0 +1,444 @@
+{
+ "title": "명사를 꾸미는 말 ①",
+ "goal": "전치사구·to부정사·분사가 명사를 뒤에서 꾸미는 구조를 찾는다.",
+ "tip": "명사 뒤에 전치사구, to-v, -ing, p.p.가 붙으면 앞 명사를 꾸미는지 확인하세요. 꾸밈을 받는 명사가 덩어리의 핵심입니다.",
+ "words": [
+  "desk=책상",
+  "mine=나의 것",
+  "talk to=~와 이야기하다",
+  "stage=무대",
+  "cousin=사촌",
+  "park=주차하다",
+  "belong to=~에 속하다, ~의 것이다",
+  "neighbor=이웃",
+  "homework=숙제",
+  "lonely=외로운",
+  "French=프랑스어",
+  "waste=낭비하다",
+  "decision=결정",
+  "disappoint=실망시키다",
+  "wear=입다, 쓰다",
+  "cap=모자",
+  "increase=증가하다",
+  "broken=깨진",
+  "replace=교체하다",
+  "plane=비행기",
+  "photo=사진",
+  "Portuguese=포르투갈어",
+  "rising=떠오르는",
+  "accompany=동반하다",
+  "adult=성인, 어른",
+  "interested=관심 있는",
+  "science=과학",
+  "corner=구석, 모퉁이",
+  "hang=걸려 있다, 걸다",
+  "excited=흥분한, 신난",
+  "fan=팬",
+  "shout=소리치다",
+  "loudly=크게",
+  "ability=능력",
+  "impress=감명을 주다",
+  "across=~을 가로질러",
+  "Chinese=중국어",
+  "lecture=강의",
+  "sleepy=졸린",
+  "receive=받다",
+  "wall=벽",
+  "tablet=태블릿",
+  "under=~ 미만의, ~ 아래에",
+  "trip=여행",
+  "join=가입하다, 함께하다"
+ ],
+ "items": [
+  {
+   "id": "s01",
+   "c": "S:The book on the desk=책상 위의 책은|V:is=~이다|C:mine=내 것",
+   "t": "책상 위의 책은 내 것이다.",
+   "q": "주어의 핵심어는?",
+   "a": [
+    "book",
+    "desk",
+    "on",
+    "mine"
+   ],
+   "x": "on the desk가 book을 뒤에서 꾸밉니다."
+  },
+  {
+   "id": "s02",
+   "c": "S:I=나는|V:need=필요하다|O:someone to talk to=이야기할 누군가가",
+   "t": "나는 이야기를 나눌 누군가가 필요하다.",
+   "q": "to talk 뒤에 to가 하나 더 있는 이유는?",
+   "a": [
+    "talk to someone(누군가와 이야기하다)에서 온 전치사이므로",
+    "목적을 나타내므로",
+    "실수로 쓴 것이므로",
+    "부정사 표시를 강조하므로"
+   ],
+   "x": "꾸밈을 받는 명사가 전치사의 목적어일 때 전치사를 빼먹으면 안 됩니다."
+  },
+  {
+   "id": "s03",
+   "c": "S:The girl dancing on the stage=무대에서 춤추고 있는 소녀는|V:is=~이다|C:my cousin=내 사촌",
+   "t": "무대에서 춤추고 있는 소녀는 내 사촌이다.",
+   "q": "dancing의 역할은?",
+   "a": [
+    "girl을 꾸미는 현재분사(능동·진행)",
+    "문장의 동사",
+    "동명사 주어",
+    "목적어"
+   ],
+   "x": "girl이 춤을 '추는' 능동 관계라서 현재분사가 뒤에서 꾸밉니다. 문장의 동사는 is입니다."
+  },
+  {
+   "id": "s04",
+   "c": "S:The car parked in front of my house=우리 집 앞에 주차된 차는|V:belongs=속한다|M:to my neighbor=이웃에게",
+   "t": "우리 집 앞에 주차된 차는 이웃의 것이다.",
+   "q": "parked의 역할은?",
+   "a": [
+    "car를 꾸미는 과거분사(수동)",
+    "문장의 동사(과거형)",
+    "목적격보어",
+    "주격보어"
+   ],
+   "x": "차가 '주차된' 수동 관계입니다. 문장의 동사는 belongs이므로 parked는 동사가 아닙니다."
+  },
+  {
+   "id": "s05",
+   "c": "S:He=그는|V:has=가지고 있다|O:a lot of homework to do=해야 할 많은 숙제를",
+   "t": "그는 해야 할 숙제가 많다.",
+   "q": "to do가 꾸미는 말은?",
+   "a": [
+    "homework",
+    "He",
+    "has",
+    "a lot"
+   ],
+   "x": "'해야 할 숙제'로 명사를 꾸미는 to부정사의 형용사적 용법입니다."
+  },
+  {
+   "id": "s06",
+   "c": "S:People living in big cities=대도시에 사는 사람들은|V:often feel=종종 느낀다|C:lonely=외로운",
+   "t": "대도시에 사는 사람들은 종종 외로움을 느낀다.",
+   "q": "이 문장의 동사는?",
+   "a": [
+    "feel",
+    "living",
+    "lonely",
+    "People"
+   ],
+   "x": "living in big cities는 People을 꾸미는 분사구입니다. 진짜 동사는 feel입니다."
+  },
+  {
+   "id": "s07",
+   "c": "S:A letter written in French=프랑스어로 쓰인 편지가|V:arrived=도착했다|M:this morning=오늘 아침",
+   "t": "오늘 아침 프랑스어로 쓰인 편지가 도착했다.",
+   "q": "written의 역할은?",
+   "a": [
+    "letter를 꾸미는 과거분사",
+    "문장의 동사",
+    "현재완료",
+    "목적어"
+   ],
+   "x": "편지가 '쓰인' 수동 관계입니다."
+  },
+  {
+   "id": "s08",
+   "c": "M:There=(유도부사)|V:is=있다|S:no time to waste=낭비할 시간이 (없다)",
+   "t": "낭비할 시간이 없다.",
+   "q": "to waste의 역할은?",
+   "a": [
+    "time을 꾸미는 형용사적 용법",
+    "목적",
+    "결과",
+    "주어"
+   ],
+   "x": "'낭비할 시간'처럼 명사 뒤에서 '~할'로 해석됩니다."
+  },
+  {
+   "id": "s09",
+   "c": "S:The decision to cancel the trip=여행을 취소하기로 한 결정은|V:disappointed=실망시켰다|O:the kids=아이들을",
+   "t": "여행을 취소하기로 한 결정은 아이들을 실망시켰다.",
+   "q": "to cancel the trip의 역할은?",
+   "a": [
+    "decision의 내용을 설명하며 꾸민다",
+    "목적을 나타낸다",
+    "문장의 목적어이다",
+    "결과를 나타낸다"
+   ],
+   "x": "decision, plan, chance 등 뒤의 to부정사는 그 명사의 내용을 설명합니다."
+  },
+  {
+   "id": "s10",
+   "c": "S:I=나는|V:saw=보았다|O:a boy wearing a red cap=빨간 모자를 쓴 소년을",
+   "t": "나는 빨간 모자를 쓴 소년을 보았다.",
+   "q": "wearing a red cap이 꾸미는 말은?",
+   "a": [
+    "a boy",
+    "I",
+    "saw",
+    "cap"
+   ],
+   "x": "소년이 모자를 '쓰고 있는' 능동 관계로 boy를 꾸밉니다."
+  },
+  {
+   "id": "s11",
+   "c": "S:The number of students using tablets in class=수업에서 태블릿을 사용하는 학생의 수가|V:is increasing=증가하고 있다",
+   "t": "수업에서 태블릿을 사용하는 학생의 수가 증가하고 있다.",
+   "q": "is(단수)를 쓴 이유는?",
+   "a": [
+    "주어의 핵심어가 number이므로",
+    "tablets가 복수이므로",
+    "class가 단수이므로",
+    "현재진행형은 항상 is를 쓰므로"
+   ],
+   "x": "The number of ~는 '~의 수'로 단수 취급합니다. (A number of ~ = 많은 ~, 복수)"
+  },
+  {
+   "id": "s12",
+   "c": "S:The broken window=깨진 창문은|V:was replaced=교체되었다|M:yesterday=어제",
+   "t": "깨진 창문은 어제 교체되었다.",
+   "q": "broken의 역할은?",
+   "a": [
+    "window를 앞에서 꾸미는 과거분사",
+    "문장의 동사",
+    "목적격보어",
+    "부사"
+   ],
+   "x": "분사가 단독으로 쓰이면 명사 앞에서 꾸밉니다. '깨진' 창문(수동·완료)."
+  },
+  {
+   "id": "s13",
+   "c": "S:The man with a big hat=큰 모자를 쓴 남자는|V:is=~이다|C:my uncle=우리 삼촌",
+   "t": "큰 모자를 쓴 남자는 우리 삼촌이다.",
+   "q": "주어의 핵심어는?",
+   "a": [
+    "man",
+    "hat",
+    "big",
+    "uncle"
+   ],
+   "x": "with a big hat이 man을 뒤에서 꾸밉니다."
+  },
+  {
+   "id": "s14",
+   "c": "S:I=나는|V:bought=샀다|O:a book to read on the plane=비행기에서 읽을 책을",
+   "t": "나는 비행기에서 읽을 책을 샀다.",
+   "q": "to read가 꾸미는 말은?",
+   "a": [
+    "book",
+    "I",
+    "plane",
+    "bought"
+   ],
+   "x": "'읽을 책'처럼 명사를 꾸미는 형용사적 용법입니다."
+  },
+  {
+   "id": "s15",
+   "c": "S:The boy sitting next to me=내 옆에 앉아 있는 소년이|V:smiled=미소 지었다|M:at me=나를 보고",
+   "t": "내 옆에 앉아 있는 소년이 나를 보고 미소 지었다.",
+   "q": "이 문장의 동사는?",
+   "a": [
+    "smiled",
+    "sitting",
+    "next",
+    "me"
+   ],
+   "x": "sitting next to me는 boy를 꾸미는 분사구입니다."
+  },
+  {
+   "id": "s16",
+   "c": "S:She=그녀는|V:showed=보여 주었다|IO:me=나에게|DO:a photo taken in Paris=파리에서 찍은 사진을",
+   "t": "그녀는 나에게 파리에서 찍은 사진을 보여 주었다.",
+   "q": "taken의 역할은?",
+   "a": [
+    "photo를 꾸미는 과거분사(수동)",
+    "문장의 동사",
+    "현재완료",
+    "목적격보어"
+   ],
+   "x": "사진이 '찍힌' 수동 관계입니다."
+  },
+  {
+   "id": "s17",
+   "c": "S:The keys on the table=탁자 위의 열쇠들은|V:are=~이다|C:mine=내 것",
+   "t": "탁자 위의 열쇠들은 내 것이다.",
+   "q": "동사로 are를 쓴 이유는?",
+   "a": [
+    "핵심어 keys가 복수이므로",
+    "table이 단수이므로",
+    "mine이 복수이므로",
+    "현재진행형이므로"
+   ],
+   "x": "on the table은 수식어이고 핵심어는 keys입니다."
+  },
+  {
+   "id": "s18",
+   "c": "S:He=그는|V:was=~였다|C:the first person to arrive=도착한 첫 번째 사람",
+   "t": "그가 가장 먼저 도착했다.",
+   "q": "to arrive가 꾸미는 말은?",
+   "a": [
+    "person",
+    "He",
+    "first",
+    "was"
+   ],
+   "x": "the first/last + 명사 + to-v: ~한 첫 번째/마지막 …"
+  },
+  {
+   "id": "s19",
+   "c": "S:The language spoken in Brazil=브라질에서 쓰이는 언어는|V:is=~이다|C:Portuguese=포르투갈어",
+   "t": "브라질에서 쓰는 언어는 포르투갈어이다.",
+   "q": "spoken의 역할은?",
+   "a": [
+    "language를 꾸미는 과거분사",
+    "문장의 동사",
+    "현재완료",
+    "목적어"
+   ],
+   "x": "언어가 '말해지는' 수동 관계로 language를 꾸밉니다."
+  },
+  {
+   "id": "s20",
+   "c": "S:I=나는|V:have=있다|O:something important to tell you=너에게 말할 중요한 것이",
+   "t": "너에게 할 중요한 말이 있어.",
+   "q": "어순이 바른 이유는?",
+   "a": [
+    "-thing + 형용사 + to부정사 순서이므로",
+    "형용사가 항상 맨 뒤에 오므로",
+    "to부정사가 항상 맨 앞에 오므로",
+    "강조 구문이므로"
+   ],
+   "x": "something은 형용사가 뒤에서 꾸미고, 그 뒤에 to부정사가 붙습니다."
+  },
+  {
+   "id": "s21",
+   "c": "S:The rising sun=떠오르는 태양이|V:looked=보였다|C:beautiful=아름다운",
+   "t": "떠오르는 태양이 아름다워 보였다.",
+   "q": "rising의 역할은?",
+   "a": [
+    "sun을 앞에서 꾸미는 현재분사",
+    "동명사 주어",
+    "문장의 동사",
+    "진행형"
+   ],
+   "x": "분사가 단독으로 쓰이면 명사 앞에서 꾸밉니다. 해가 '떠오르는' 능동 관계."
+  },
+  {
+   "id": "s22",
+   "c": "S:Children under 12=12세 미만의 어린이는|V:must be accompanied=동반되어야 한다|M:by an adult=성인에 의해",
+   "t": "12세 미만의 어린이는 성인과 함께 와야 한다.",
+   "q": "주어의 핵심어는?",
+   "a": [
+    "Children",
+    "12",
+    "adult",
+    "under"
+   ],
+   "x": "under 12는 Children을 꾸미는 전치사구입니다."
+  },
+  {
+   "id": "s23",
+   "c": "S:The students interested in science=과학에 관심 있는 학생들은|V:can join=가입할 수 있다|O:the club=그 동아리에",
+   "t": "과학에 관심 있는 학생들은 그 동아리에 가입할 수 있다.",
+   "q": "interested의 역할은?",
+   "a": [
+    "students를 꾸미는 과거분사",
+    "문장의 동사",
+    "목적격보어",
+    "부사"
+   ],
+   "x": "학생들이 관심을 '갖게 된' 상태. interested in ~이 students를 꾸밉니다."
+  },
+  {
+   "id": "s24",
+   "c": "M:There=(유도부사)|V:is=있다|S:a chair to sit on=앉을 의자가|M:in the corner=구석에",
+   "t": "구석에 앉을 의자가 있다.",
+   "q": "to sit 뒤에 on이 있는 이유는?",
+   "a": [
+    "sit on a chair(의자에 앉다)에서 온 전치사이므로",
+    "목적을 나타내므로",
+    "on이 부사이므로",
+    "강조하기 위해"
+   ],
+   "x": "꾸밈을 받는 명사가 전치사의 목적어이면 전치사를 남겨야 합니다."
+  },
+  {
+   "id": "s25",
+   "c": "S:The picture hanging on the wall=벽에 걸려 있는 그림은|V:was painted=그려졌다|M:by my grandfather=할아버지에 의해",
+   "t": "벽에 걸린 그림은 할아버지가 그리셨다.",
+   "q": "문장 전체의 동사는?",
+   "a": [
+    "was painted",
+    "hanging",
+    "wall",
+    "painted 앞의 was만"
+   ],
+   "x": "hanging on the wall은 picture를 꾸미는 분사구입니다."
+  },
+  {
+   "id": "s26",
+   "c": "S:The excited fans=흥분한 팬들은|V:shouted=소리쳤다|M:loudly=크게",
+   "t": "흥분한 팬들이 크게 소리쳤다.",
+   "q": "exciting이 아니라 excited를 쓴 이유는?",
+   "a": [
+    "팬들이 흥분을 '느끼는' 쪽이므로",
+    "과거 시제이므로",
+    "fans가 복수이므로",
+    "형용사가 아니므로"
+   ],
+   "x": "감정을 느끼는 쪽은 과거분사(excited), 감정을 일으키는 쪽은 현재분사(exciting)."
+  },
+  {
+   "id": "s27",
+   "c": "S:Her ability to speak four languages=4개 국어를 하는 그녀의 능력은|V:impressed=감명을 주었다|O:everyone=모두에게",
+   "t": "4개 국어를 하는 그녀의 능력에 모두가 감탄했다.",
+   "q": "to speak가 꾸미는 말은?",
+   "a": [
+    "ability",
+    "Her",
+    "languages",
+    "everyone"
+   ],
+   "x": "ability to-v: ~할 수 있는 능력."
+  },
+  {
+   "id": "s28",
+   "c": "S:The bridge across the river=강을 가로지르는 다리는|V:is=~이다|C:very old=매우 오래된",
+   "t": "강을 가로지르는 그 다리는 매우 오래되었다.",
+   "q": "주어의 핵심어는?",
+   "a": [
+    "bridge",
+    "river",
+    "across",
+    "old"
+   ],
+   "x": "across the river가 bridge를 꾸밉니다."
+  },
+  {
+   "id": "s29",
+   "c": "S:I=나는|V:received=받았다|O:an email written in Chinese=중국어로 쓰인 이메일을",
+   "t": "나는 중국어로 쓰인 이메일을 받았다.",
+   "q": "written이 꾸미는 말은?",
+   "a": [
+    "email",
+    "I",
+    "Chinese",
+    "received"
+   ],
+   "x": "이메일이 '쓰인' 수동 관계입니다."
+  },
+  {
+   "id": "s30",
+   "c": "S:The boring lecture=지루한 강의가|V:made=만들었다|O:the students=학생들을|OC:sleepy=졸리게",
+   "t": "지루한 강의 때문에 학생들은 졸렸다.",
+   "q": "bored가 아니라 boring을 쓴 이유는?",
+   "a": [
+    "강의가 지루함을 '일으키는' 쪽이므로",
+    "강의가 지루함을 느끼므로",
+    "현재 시제이므로",
+    "동명사이므로"
+   ],
+   "x": "감정을 일으키는 쪽은 현재분사(boring), 느끼는 쪽은 과거분사(bored)."
+  }
+ ]
+}
