@@ -161,7 +161,18 @@
   "tablet=태블릿",
   "under=~ 미만의, ~ 아래에",
   "trip=여행",
-  "join=가입하다, 함께하다"
+  "join=가입하다, 함께하다",
+  "stray=길 잃은, 떠도는",
+  "shelter=보호소",
+  "collect=모으다",
+  "colorful=다채로운",
+  "describe=묘사하다",
+  "shine=빛나다",
+  "joy=기쁨",
+  "dull=따분한",
+  "bored=지루해하는",
+  "condition=상태, 조건",
+  "activity=활동"
  ],
  "items": [
   {

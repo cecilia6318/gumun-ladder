@@ -8,7 +8,7 @@ try{key=sessionStorage.getItem('gubun:tkey')||''}catch(e){}
 
 function stat(r){const P=r.data||{},prac=Object.values(P.prac||{}).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0),ts=Array.isArray(P.tests)?P.tests:[];
   return{id:String(r.id),name:String(r.name||P.name||''),g:String(r.id)[0]||'',c:String(r.id).slice(1,3),cur:Math.min(+P.cur||0,L.length-1)+1,
-    passed:Object.keys(P.passed||{}).length,voc:Object.keys(P.voc||{}).filter(k=>P.voc[k]&&P.voc[k].quiz).length,prac,
+    passed:Object.values(P.passed||{}).filter(x=>x==='test'||x==='place').length,voc:Object.keys(P.voc||{}).filter(k=>P.voc[k]&&P.voc[k].quiz).length,prac,
     acc:P.ans?Math.round(P.cor/P.ans*100):null,rd:Object.values(P.rd||{}).reduce((a,v)=>a+Object.values(v||{}).filter(x=>x&&x.ok).length,0),lt:ts[ts.length-1],tests:ts,wrong:(P.wrong||[]).length,last:+P.last||0,P}}
 async function load(){if(!key)return;loading=true;err='';render();
   try{const r=await apiGet({action:'list',key});if(!r||!r.ok){err=r&&r.error==='bad_key'?'교사용 비밀번호가 맞지 않아요.':'불러오지 못했어요: '+(r&&r.error||'알 수 없는 오류');rows=null;if(r&&r.error==='bad_key'){key='';try{sessionStorage.removeItem('gubun:tkey')}catch(e){}}}
@@ -43,7 +43,7 @@ function detail(r){if(!r)return '<p class="sub">학생을 찾을 수 없어요.<
 <div class="stats"><div class="st"><b>${r.cur}</b><span>현재 단계</span></div><div class="st"><b>${r.passed}</b><span>통과한 단계</span></div><div class="st"><b>${r.acc==null?'-':r.acc+'%'}</b><span>구문 연습 정답률</span></div><div class="st"><b>${r.wrong}</b><span>오답노트 문장</span></div></div>
 <h2>단계별 진행</h2><div class="scroll"><table class="stack"><thead><tr><th>단계</th><th>상태</th><th>어휘 (카드·뜻·고르기·짝·퀴즈)</th><th>개념</th><th>학습 문장</th><th>구문 테스트 (최고/횟수)</th><th>독해 (통과/지문)</th></tr></thead><tbody>
 ${L.map((l,i)=>{const v=(P.voc||{})[i]||{},pr=((P.prac||{})[i]||[]).length,ts=r.tests.filter(t=>+t.lv===i),best=ts.length?Math.max(...ts.map(t=>+t.s)):null,ps=(P.passed||{})[i];
-  return `<tr><td>${i+1}. ${esc(l.title)}</td><td>${ps==='test'?'<span class="pill g">통과</span>':ps==='place'?'<span class="pill g">진단 통과</span>':i<=(+P.cur||0)?'<span class="pill b">학습 중</span>':'<span class="pill">잠김</span>'}</td>
+  return `<tr><td>${i+1}. ${esc(l.title)}</td><td>${ps==='test'?'<span class="pill g">통과</span>':ps==='place'?'<span class="pill g">진단 통과</span>':ps==='pick'?'<span class="pill">건너뜀</span>':i<=(+P.cur||0)?'<span class="pill b">학습 중</span>':'<span class="pill">잠김</span>'}</td>
 <td>${STK.map((k,j)=>`<span style="color:var(${v[k]?'--ok':'--line'});font-weight:700" title="${STN[j]}">${v[k]?'●':'○'}</span>`).join(' ')} <span class="sub" style="font-size:13px">${STK.filter(k=>v[k]).length}/5</span></td><td>${(P.les||{})[i]?'✓':'-'}</td><td class="n">${pr}/${l.items.length}</td><td class="n">${best==null?'-':`${best}/12 · ${ts.length}회`}</td><td class="n">${(l.readings||[]).length?`${(l.readings||[]).filter(x=>((P.rd||{})[i]||{})[x.id]&&P.rd[i][x.id].ok).length}/${l.readings.length}`:'-'}</td></tr>`}).join('')}
 </tbody></table></div>
 <h2>최근 테스트</h2>${r.tests.length?`<table><thead><tr><th>날짜</th><th>단계</th><th>점수</th><th>결과</th></tr></thead><tbody>${r.tests.slice(-15).reverse().map(t=>`<tr><td>${fmtTime(t.at)}</td><td>${+t.lv+1}단계</td><td class="n">${+t.s}/${+t.n}</td><td>${t.ok?'통과':'미통과'}</td></tr>`).join('')}</tbody></table>`:'<p class="sub">아직 본 테스트가 없어요.</p>'}

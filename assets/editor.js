@@ -3,7 +3,7 @@
 {
 const {esc,pad,CFG,parseChunks,chunkErrors,sentence,ann,parseWord,ROLES}=G;
 const $=s=>document.querySelector(s);
-const N=+CFG.LEVELS||10;
+let N=+CFG.LEVELS||10;
 let lv=1,D=null,open=null,openR=null,openL=null,dirty=false,msg='',tm=null;
 const dkey=n=>'gubun:draft:'+pad(n);
 
@@ -36,7 +36,7 @@ async function loadLevel(n,fromServer){openR=null;openL=null;lv=n;open=null;msg=
   let draft=null;try{draft=JSON.parse(localStorage.getItem(dkey(n))||'null')}catch(e){}
   if(draft&&!fromServer){D=draft;if(!D.readings||!D.lessons){try{const r=await fetch(`data/level${pad(n)}.json?v=${Date.now()}`);const f=fromFile(await r.json());if(!D.readings)D.readings=f.readings;if(!D.lessons)D.lessons=f.lessons}catch(e){D.readings=D.readings||[];D.lessons=D.lessons||[]}}dirty=true;msg='편집하던 임시 저장본을 불러왔어요. 아직 GitHub에 올리지 않았다면 내려받아 올려 주세요.';render();return}
   try{const r=await fetch(`data/level${pad(n)}.json?v=${Date.now()}`);if(!r.ok)throw 0;D=fromFile(await r.json());dirty=false}
-  catch(e){D={title:'',goal:'',tip:'',words:'',items:[],readings:[],lessons:[]};dirty=false;msg=`data/level${pad(n)}.json 파일이 없어 빈 단계로 시작해요.`}
+  catch(e){D={title:'',goal:'',tip:'',words:'',items:[],readings:[],lessons:[]};dirty=false;msg=`새 단계(${n}단계)예요. 내용을 채운 뒤 파일 내려받기로 level${pad(n)}.json을 받아 GitHub의 data 폴더에 올리면 학생 화면에 ${n}단계가 자동으로 나타나요. (앞 번호 단계가 모두 있어야 해요)`}
   if(fromServer)try{localStorage.removeItem(dkey(n))}catch(e){}
   render()}
 function touch(){dirty=true;clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(dkey(lv),JSON.stringify(D))}catch(e){}},400);const s=$('#st');if(s)s.textContent='변경됨 · 이 브라우저에 임시 저장 중'}
@@ -51,7 +51,7 @@ function _render(){const a=$('#app'),y=window.scrollY,we=wordErrs(),bad=D.items.
 <li>GitHub 저장소의 <code>data</code> 폴더 → <b>Add file → Upload files</b> → 내려받은 파일을 끌어 놓기 → <b>Commit changes</b>. 같은 이름의 파일이 새 내용으로 바뀝니다.</li>
 <li>1~2분 뒤 학생 화면을 새로고침하면 반영돼요.</li></ol>
 <p class="sub" style="margin:10px 0 0">문장 구조는 한 줄에 덩어리 하나씩 <code>성분: 영어 = 뜻</code> 형식으로 씁니다. 성분은 ${Object.keys(ROLES).map(r=>`<code>${r}</code>`).join(' ')} 중 하나예요. 문장마다 붙은 번호(id)는 학생 기록과 연결되므로 문장을 지우면 그 문장의 기록도 사라집니다. 학기 중에는 지우기보다 고치기를 권해요.</p></div></details>
-<div class="bar2"><div class="row" style="justify-content:space-between"><div class="row"><label for="lv" style="margin:0">단계</label><select id="lv" style="width:auto">${Array.from({length:N},(_,i)=>`<option value="${i+1}" ${i+1===lv?'selected':''}>${i+1}단계</option>`).join('')}</select>
+<div class="bar2"><div class="row" style="justify-content:space-between"><div class="row"><label for="lv" style="margin:0">단계</label><select id="lv" style="width:auto">${Array.from({length:Math.max(N,lv)},(_,i)=>`<option value="${i+1}" ${i+1===lv?'selected':''}>${i+1}단계${i+1>N?' (새 단계)':''}</option>`).join('')}<option value="${Math.max(N,lv)+1}">+ 새 단계 만들기 (${Math.max(N,lv)+1}단계)</option></select>
 <span id="st" class="sub" style="margin:0">${dirty?'변경됨 · 이 브라우저에 임시 저장 중':'저장된 파일과 같음'}</span></div>
 <div class="row"><button class="btn sm pri" data-act="dl">파일 내려받기</button><button class="btn sm" data-act="copy">JSON 복사</button><label class="btn sm" style="margin:0">파일 열기<input id="up" type="file" accept=".json,application/json" hidden></label><button class="btn sm" data-act="reset">되돌리기</button></div></div>
 ${msg?`<p class="sub" style="margin:8px 0 0">${esc(msg)}</p>`:''}${nb||nr||nl||we.e.length?`<p class="err" style="margin:8px 0 0">확인이 필요한 곳: ${nl?`개념 카드 ${nl}장, `:''}문장 ${nb}개${nr?`, 독해 지문 ${nr}개`:''}${we.e.length?`, 어휘 ${we.e.length}건`:''}</p>`:''}</div>
@@ -142,5 +142,5 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
     dirty=false;try{localStorage.removeItem(dkey(lv))}catch(x){}msg=`level${pad(lv)}.json 파일을 내려받았어요. GitHub의 data 폴더에 올리면 반영됩니다. (파일 열기로 언제든 다시 불러와 고칠 수 있어요.)`;render();return}
   if(a==='copy'){try{await navigator.clipboard.writeText(json());msg='JSON을 복사했어요. GitHub에서 파일 편집(연필) 화면에 붙여 넣어도 됩니다.'}catch(x){msg='복사하지 못했어요. 파일 내려받기를 이용하세요.'}render()}});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-loadLevel(1);
+(async()=>{try{N=(await G.loadLevels()).length}catch(e){}loadLevel(1)})();
 }

@@ -165,7 +165,19 @@
   "crowded=붐비는",
   "exhausted=몹시 지친",
   "confident=자신감 있는",
-  "terrible=끔찍한"
+  "terrible=끔찍한",
+  "absent=결석한",
+  "memorize=암기하다",
+  "context=문맥",
+  "review=복습하다",
+  "completely=완전히",
+  "effective=효과적인",
+  "marathon=마라톤",
+  "halfway=중간에",
+  "cheer=응원하다",
+  "pace=속도를 조절하다",
+  "proud=자랑스러운",
+  "train=훈련하다"
  ],
  "items": [
   {
@@ -645,7 +657,7 @@
       "끝까지 달리며 속도 조절의 중요성을 배웠다.",
       "마라톤은 빨리 출발해야 이긴다.",
       "친구들의 응원은 방해가 된다.",
-      "민수는 마라톤에서 우승했다."
+      "친구가 많아야 마라톤을 완주할 수 있다."
      ],
      "x": "마지막 문장 pacing is as important as speed가 요지입니다."
     },

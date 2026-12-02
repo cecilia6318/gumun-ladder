@@ -1,0 +1,679 @@
+{
+ "title": "병렬·생략·무생물 주어",
+ "goal": "병렬 구조와 생략을 찾아 빠진 말을 채우고, 무생물 주어 문장을 자연스러운 우리말로 해석한다.",
+ "tip": "and, but, or 앞뒤에서 같은 모양끼리 짝을 지으세요. 사물이 주어인 문장은 '~ 때문에, ~하면'으로 바꿔 해석하면 자연스러워요.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "병렬 구조: 같은 모양끼리",
+   "body": "and, but, or로 연결된 말은 **같은 모양**이에요. (명사-명사, to-v-to-v, -ing-ing, 동사-동사)\n- 무엇과 무엇이 연결되었는지 찾으면 긴 문장이 짧아져요.\n- 셋 이상이면 A, B, and C 모양이에요.",
+   "ex": [
+    {
+     "c": "S:She=그녀는|V:likes=좋아한다|O:to sing, to dance, and to act=노래하고, 춤추고, 연기하는 것을",
+     "t": "그녀는 노래하고 춤추고 연기하는 것을 좋아한다."
+    }
+   ],
+   "tip": "to sing, dancing, and act처럼 모양이 섞이면 틀린 문장이에요.",
+   "check": {
+    "q": "She likes to sing, to dance, and ______.에 알맞은 것은?",
+    "a": [
+     "to act",
+     "acting",
+     "act"
+    ],
+    "x": "앞의 to sing, to dance와 같은 to부정사 모양이어야 해요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "상관접속사와 수 일치",
+   "body": "- **both A and B**: A와 B 둘 다 (복수)\n- **either A or B**: A나 B 중 하나 / **neither A nor B**: A도 B도 아닌\n- **not only A but also B** = **B as well as A**: A뿐만 아니라 B도\n- **not A but B**: A가 아니라 B\n- 수 일치: either/neither/not only/not A but B → **B에** 맞춰요. (as well as는 A에)",
+   "ex": [
+    {
+     "c": "S:Neither my parents nor my sister=부모님도 여동생도|V:knows=알지 못한다|O:the secret=그 비밀을",
+     "t": "부모님도 여동생도 그 비밀을 모른다."
+    }
+   ],
+   "tip": "Neither A nor B는 이미 부정의 뜻이라 동사에 not을 또 붙이지 않아요.",
+   "check": {
+    "q": "Either you or your brother ______ to clean the kitchen.에 알맞은 것은?",
+    "a": [
+     "has",
+     "have"
+    ],
+    "x": "Either A or B는 B(your brother, 단수)에 수를 맞춰요."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "생략과 대동사",
+   "body": "영어는 반복을 싫어해서 같은 말을 **빼거나 do/does/did로 대신**해요.\n- I like it, and **so does** my sister. (= my sister likes it, too)\n- He runs faster than I **do**. (do = run)\n- 부사절의 '주어 + be동사'는 생략돼요: **When asked**, **If necessary**",
+   "ex": [
+    {
+     "c": "S:I=나는|V:love=좋아한다|O:spicy food=매운 음식을|M:, and so does my brother=그리고 내 남동생도 그렇다",
+     "t": "나는 매운 음식을 좋아하고, 내 남동생도 그렇다."
+    }
+   ],
+   "tip": "대동사 does가 무엇을 대신하는지 앞 문장에서 찾아 채워 읽으세요.",
+   "check": {
+    "q": "He runs faster than I do.에서 do가 대신하는 말은?",
+    "a": [
+     "run",
+     "faster",
+     "He",
+     "than"
+    ],
+    "x": "do = run. 나보다 더 빨리 달린다는 뜻이에요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "무생물 주어 자연스럽게 해석하기",
+   "body": "사물·사건이 주어이고 동사가 **make, allow, enable, prevent, keep, take, bring, cause**이면 그대로 직역하면 어색해요.\n- 주어를 **원인·조건**(~ 때문에, ~ 덕분에, ~하면)으로,\n- 목적어를 **우리말 주어**로 바꿔 해석해요.",
+   "ex": [
+    {
+     "c": "S:The storm=폭풍은|V:prevented=막았다|O:the plane=비행기가|M:from taking off=이륙하는 것을",
+     "t": "폭풍 때문에 비행기가 이륙하지 못했다."
+    },
+    {
+     "c": "S:A short walk=잠깐 걸으면|V:will take=데려다줄 것이다|O:you=너를|M:to the beach=해변으로",
+     "t": "조금만 걸으면 해변에 갈 수 있다."
+    }
+   ],
+   "tip": "'폭풍이 비행기를 막았다'도 틀린 해석은 아니지만, 수능 해석에서는 원인으로 풀어야 뜻이 바로 들어와요.",
+   "check": {
+    "q": "The heavy rain kept us from going out.의 자연스러운 해석은?",
+    "a": [
+     "폭우 때문에 우리는 밖에 나가지 못했다.",
+     "폭우는 우리를 밖으로 내보냈다.",
+     "우리는 폭우 속에 밖에 나갔다."
+    ],
+    "x": "keep A from -ing = A가 ~하지 못하게 하다. 주어를 원인으로 풀어요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "명사구를 절로 풀기, with + 명사 + 분사",
+   "body": "- 명사 중심 표현은 **절(주어 + 동사)**로 풀면 쉬워요: his **refusal** to help = 그가 돕기를 **거절한 것**\n- **with + 명사 + 분사/형용사**: ~한 채로, ~하면서\n  - 명사가 하는 동작이면 -ing, 당하는 상태면 p.p.",
+   "ex": [
+    {
+     "c": "S:Her sudden departure=그녀의 갑작스러운 떠남은|V:shocked=충격을 주었다|O:everyone=모두에게",
+     "t": "그녀가 갑자기 떠나서 모두가 충격을 받았다."
+    },
+    {
+     "c": "M:With the TV turned on=TV를 켜 둔 채로|S:he=그는|V:fell asleep=잠들었다",
+     "t": "그는 TV를 켜 둔 채로 잠들었다."
+    }
+   ],
+   "tip": "with the TV turning on은 틀려요. TV는 '켜지는' 대상이라 turned예요.",
+   "check": {
+    "q": "She sat with her arms folded.에서 folded를 쓴 이유는?",
+    "a": [
+     "팔이 '접힌' 수동 상태이므로",
+     "과거 시제이므로",
+     "팔이 스스로 접는 능동이므로"
+    ],
+    "x": "with + 명사 + p.p.: 명사가 동작을 받는 상태예요."
+   }
+  }
+ ],
+ "words": [
+  "efficient=효율적인",
+  "landscape=풍경",
+  "novel=소설",
+  "refusal=거절",
+  "situation=상황",
+  "enable=가능하게 하다",
+  "species=(생물의) 종",
+  "discovery=발견",
+  "remind=상기시키다",
+  "prevent=막다",
+  "afford=~할 여유가 있다",
+  "concentration=집중(력)",
+  "submit=제출하다",
+  "attract=끌어들이다",
+  "visitor=방문객",
+  "fold=접다",
+  "eat out=외식하다",
+  "connected=연결된",
+  "planning=계획",
+  "departure=떠남, 출발",
+  "either A or B=A나 B 중 하나",
+  "neither A nor B=A도 B도 아닌",
+  "not only A but also B=A뿐만 아니라 B도",
+  "would rather=차라리 ~하겠다",
+  "headache=두통",
+  "horn=경적",
+  "cycle=자전거를 타다",
+  "limit=제한하다",
+  "pollution=오염",
+  "customer=손님, 고객",
+  "benefit=이익을 주다, 이익",
+  "design=설계하다",
+  "instant=즉각적인",
+  "receiver=받는 사람",
+  "sincere=진심 어린",
+  "summarize=요약하다",
+  "gratitude=감사",
+  "worth the trouble=수고할 가치가 있는",
+  "breathe=숨 쉬다",
+  "drown=물에 빠져 죽다",
+  "remarkable=놀라운",
+  "shut down=멈추다, 정지시키다",
+  "flight=비행",
+  "danger=위험",
+  "solution=해결책",
+  "rest=쉬다, 휴식",
+  "take off=이륙하다",
+  "cause=일으키다",
+  "efficiency=효율",
+  "dolphin=돌고래",
+  "handwritten=손으로 쓴",
+  "enjoy=즐기다"
+ ],
+ "items": [
+  {
+   "id": "s01",
+   "c": "S:She=그녀는|V:enjoys=즐긴다|O:reading novels, writing poems, and painting landscapes=소설 읽기, 시 쓰기, 풍경화 그리기를",
+   "t": "그녀는 소설 읽기, 시 쓰기, 풍경화 그리기를 즐긴다.",
+   "q": "목적어의 구조는?",
+   "a": [
+    "동명사구 세 개가 and로 나란히 연결",
+    "to부정사구 세 개의 병렬",
+    "명사절 세 개의 병렬",
+    "분사구문 세 개"
+   ],
+   "x": "reading, writing, painting이 같은 -ing 모양으로 병렬되었어요."
+  },
+  {
+   "id": "s02",
+   "c": "S:The new system=새 시스템은|V:is=~이다|C:not only cheaper but also more efficient=더 저렴할 뿐만 아니라 더 효율적인",
+   "t": "새 시스템은 더 저렴할 뿐만 아니라 더 효율적이다.",
+   "q": "not only A but also B와 같은 뜻은?",
+   "a": [
+    "B as well as A",
+    "A rather than B",
+    "neither A nor B",
+    "either A or B"
+   ],
+   "x": "not only A but also B = B as well as A."
+  },
+  {
+   "id": "s03",
+   "c": "S:Either you or your brother=너나 네 동생 중 한 명이|V:has to clean=청소해야 한다|O:the kitchen=부엌을",
+   "t": "너나 네 동생 중 한 명이 부엌을 청소해야 한다.",
+   "q": "동사로 has를 쓴 이유는?",
+   "a": [
+    "Either A or B는 B(your brother)에 수를 맞추므로",
+    "you가 단수이므로",
+    "kitchen이 단수이므로",
+    "과거 시제이므로"
+   ],
+   "x": "either A or B, neither A nor B는 B에 수 일치."
+  },
+  {
+   "id": "s04",
+   "c": "S:This medicine=이 약은|V:will help=도와줄 것이다|O:you=네가|OC:sleep better=더 잘 자도록",
+   "t": "이 약을 먹으면 더 잘 잘 수 있을 것이다.",
+   "q": "가장 자연스러운 해석은?",
+   "a": [
+    "이 약을 먹으면 더 잘 잘 수 있을 것이다.",
+    "이 약은 너를 잠재울 것이다.",
+    "너는 이 약을 도와줄 것이다.",
+    "이 약은 잠을 방해할 것이다."
+   ],
+   "x": "무생물 주어(This medicine)를 조건(~하면)으로 풀어 해석해요."
+  },
+  {
+   "id": "s05",
+   "c": "S:The heavy snow=폭설은|V:prevented=막았다|O:us=우리가|M:from leaving the house=집을 나서는 것을",
+   "t": "폭설 때문에 우리는 집을 나설 수 없었다.",
+   "q": "가장 자연스러운 해석은?",
+   "a": [
+    "폭설 때문에 우리는 집을 나설 수 없었다.",
+    "폭설은 우리를 집에서 떠나게 했다.",
+    "우리는 폭설 속에 집을 떠났다.",
+    "폭설은 집을 막았다."
+   ],
+   "x": "prevent A from -ing = A가 ~하지 못하게 하다. 주어를 원인으로 풀어요."
+  },
+  {
+   "id": "s06",
+   "c": "S:A ten-minute walk=10분 걷기는|V:will bring=데려다줄 것이다|O:you=너를|M:to the station=역으로",
+   "t": "10분만 걸으면 역에 도착할 것이다.",
+   "q": "가장 자연스러운 해석은?",
+   "a": [
+    "10분만 걸으면 역에 도착할 것이다.",
+    "10분 걷기가 역을 데려온다.",
+    "너는 역에서 10분 동안 걸을 것이다.",
+    "역은 10분 거리에 있지 않다."
+   ],
+   "x": "무생물 주어를 조건(~하면)으로 바꿔 해석해요."
+  },
+  {
+   "id": "s07",
+   "c": "S:His refusal to apologize=그가 사과하기를 거부한 것이|V:made=만들었다|O:the situation=상황을|OC:worse=더 나쁘게",
+   "t": "그가 사과하기를 거부해서 상황이 더 나빠졌다.",
+   "q": "His refusal to apologize를 절로 바르게 푼 것은?",
+   "a": [
+    "그가 사과하기를 거부한 것",
+    "그에게 사과를 거부한 것",
+    "그가 사과를 받은 것",
+    "그를 위해 사과한 것"
+   ],
+   "x": "refusal(거절) ← refuse. He refused to apologize로 풀어 읽어요."
+  },
+  {
+   "id": "s08",
+   "c": "S:I=나는|V:like=좋아한다|O:summer=여름을|M:, and so does my sister=그리고 내 여동생도 그렇다",
+   "t": "나는 여름을 좋아하고, 내 여동생도 그렇다.",
+   "q": "does가 대신하는 말은?",
+   "a": [
+    "likes summer",
+    "like",
+    "sister",
+    "so"
+   ],
+   "x": "so does my sister = my sister likes summer, too."
+  },
+  {
+   "id": "s09",
+   "c": "S:He=그는|V:runs=달린다|M:faster than I do=나보다 더 빨리",
+   "t": "그는 나보다 더 빨리 달린다.",
+   "q": "do가 대신하는 말은?",
+   "a": [
+    "run",
+    "runs faster",
+    "He",
+    "than"
+   ],
+   "x": "than I do = than I run."
+  },
+  {
+   "id": "s10",
+   "c": "S:Some students=어떤 학생들은|V:prefer=선호한다|O:studying alone=혼자 공부하는 것을|M:, while others prefer studying in groups=반면에 다른 학생들은 모여서 공부하는 것을 선호한다",
+   "t": "어떤 학생들은 혼자 공부하는 것을 좋아하는 반면, 다른 학생들은 모여서 공부하는 것을 좋아한다.",
+   "q": "이 문장에서 while의 뜻은?",
+   "a": [
+    "반면에",
+    "~하는 동안",
+    "~할 때까지",
+    "~ 때문에"
+   ],
+   "x": "while은 '~하는 동안' 외에 대조(반면에)의 뜻도 있어요."
+  },
+  {
+   "id": "s11",
+   "c": "S:The internet=인터넷은|V:has enabled=가능하게 했다|O:people=사람들이|OC:to work from anywhere=어디서든 일하는 것을",
+   "t": "인터넷 덕분에 사람들은 어디서든 일할 수 있게 되었다.",
+   "q": "가장 자연스러운 해석은?",
+   "a": [
+    "인터넷 덕분에 사람들은 어디서든 일할 수 있게 되었다.",
+    "인터넷은 어디서든 사람들과 일한다.",
+    "사람들은 인터넷을 어디서든 가능하게 했다.",
+    "인터넷은 일을 어렵게 만들었다."
+   ],
+   "x": "enable A to-v = A가 ~할 수 있게 하다. 주어를 '~ 덕분에'로 풀어요."
+  },
+  {
+   "id": "s12",
+   "c": "M:With his eyes closed=눈을 감은 채|S:he=그는|V:listened=들었다|M:to the music=음악을",
+   "t": "그는 눈을 감은 채 음악을 들었다.",
+   "q": "With his eyes closed의 의미는?",
+   "a": [
+    "눈을 감은 채로",
+    "눈을 감기 위해",
+    "눈을 감았기 때문에",
+    "눈을 감으면"
+   ],
+   "x": "with + 명사 + p.p. = ~한 채로 (부대상황)."
+  },
+  {
+   "id": "s13",
+   "c": "M:With the price of food rising=식료품 가격이 오르면서|S:many families=많은 가정이|V:are spending=쓰고 있다|O:less=더 적게|M:on eating out=외식에",
+   "t": "식료품 가격이 오르면서 많은 가정이 외식에 돈을 덜 쓰고 있다.",
+   "q": "rising(현재분사)을 쓴 이유는?",
+   "a": [
+    "가격이 스스로 '오르는' 능동 관계이므로",
+    "가격이 '올려지는' 수동 관계이므로",
+    "진행형 동사이므로",
+    "과거의 일이므로"
+   ],
+   "x": "with + 명사 + -ing: 명사가 동작을 하는 관계예요."
+  },
+  {
+   "id": "s14",
+   "c": "S:The discovery of the new species=새로운 종의 발견은|V:surprised=놀라게 했다|O:scientists=과학자들을",
+   "t": "새로운 종이 발견되어 과학자들이 놀랐다.",
+   "q": "The discovery of the new species를 절로 바르게 푼 것은?",
+   "a": [
+    "새로운 종이 발견된 것",
+    "새로운 종이 무언가를 발견한 것",
+    "새로운 종을 발견할 것",
+    "새로운 종의 과학자"
+   ],
+   "x": "the discovery of A = A가 발견된 것 (A를 발견한 것)."
+  },
+  {
+   "id": "s15",
+   "c": "S:We=우리는|V:can go=갈 수 있다|M:either by bus or by subway=버스나 지하철 중 하나로",
+   "t": "우리는 버스나 지하철로 갈 수 있다.",
+   "q": "either A or B의 의미는?",
+   "a": [
+    "A나 B 중 하나",
+    "A와 B 둘 다",
+    "A도 B도 아닌",
+    "A가 아니라 B"
+   ],
+   "x": "either A or B = A나 B 중 하나."
+  },
+  {
+   "id": "s16",
+   "c": "S:Neither the teacher nor the students=선생님도 학생들도|V:knew=알지 못했다|O:the answer=정답을",
+   "t": "선생님도 학생들도 정답을 몰랐다.",
+   "q": "이 문장의 의미로 알맞은 것은?",
+   "a": [
+    "아무도 정답을 몰랐다.",
+    "선생님만 정답을 알았다.",
+    "학생들만 정답을 알았다.",
+    "모두가 정답을 알았다."
+   ],
+   "x": "neither A nor B = A도 B도 아닌."
+  },
+  {
+   "id": "s17",
+   "c": "S:Her kindness=그녀의 친절함은|V:reminded=떠올리게 했다|O:me=나에게|M:of my mother=어머니를",
+   "t": "그녀의 친절함을 보니 어머니가 생각났다.",
+   "q": "remind A of B의 의미는?",
+   "a": [
+    "A에게 B를 떠올리게 하다",
+    "A를 B에게 상기시키다",
+    "A에게 B를 알려 주지 않다",
+    "A가 B를 잊게 하다"
+   ],
+   "x": "remind A of B = A에게 B를 생각나게 하다."
+  },
+  {
+   "id": "s18",
+   "c": "S:The rain=비는|V:kept=막았다|O:the players=선수들이|M:from practicing outside=밖에서 연습하는 것을",
+   "t": "비 때문에 선수들은 밖에서 연습하지 못했다.",
+   "q": "keep A from -ing의 의미는?",
+   "a": [
+    "A가 ~하지 못하게 하다",
+    "A가 계속 ~하게 하다",
+    "A를 ~에서 지키다",
+    "A가 ~하도록 돕다"
+   ],
+   "x": "keep A from -ing = prevent A from -ing."
+  },
+  {
+   "id": "s19",
+   "c": "S:My brother=내 형은|V:wanted=원했다|O:to go to the beach=해변에 가기를|M:, but I didn't=하지만 나는 그러지 않았다",
+   "t": "형은 해변에 가고 싶어 했지만 나는 그렇지 않았다.",
+   "q": "didn't 뒤에 생략된 말은?",
+   "a": [
+    "want to go to the beach",
+    "go",
+    "wanted",
+    "the beach"
+   ],
+   "x": "반복을 피하려고 want to go to the beach가 생략되었어요."
+  },
+  {
+   "id": "s20",
+   "c": "S:Ten minutes of stretching every morning=매일 아침 10분의 스트레칭이|V:can make=만들 수 있다|O:a big difference=큰 차이를",
+   "t": "매일 아침 10분만 스트레칭해도 큰 차이가 생길 수 있다.",
+   "q": "가장 자연스러운 해석은?",
+   "a": [
+    "매일 아침 10분만 스트레칭해도 큰 차이가 생길 수 있다.",
+    "10분의 스트레칭은 아침을 만든다.",
+    "매일 아침 스트레칭은 차이가 없다.",
+    "큰 차이가 스트레칭을 만든다."
+   ],
+   "x": "무생물 주어를 조건(~해도, ~하면)으로 풀어요."
+  },
+  {
+   "id": "s21",
+   "c": "S:The project=그 프로젝트는|V:requires=필요로 한다|O:time, money, and careful planning=시간, 돈, 그리고 신중한 계획을",
+   "t": "그 프로젝트에는 시간과 돈, 그리고 신중한 계획이 필요하다.",
+   "q": "목적어의 구조는?",
+   "a": [
+    "명사 세 개가 A, B, and C로 병렬",
+    "형용사 세 개의 병렬",
+    "동사 세 개의 병렬",
+    "절 세 개의 병렬"
+   ],
+   "x": "time, money, careful planning 모두 명사(구)예요."
+  },
+  {
+   "id": "s22",
+   "c": "S:I=나는|V:would rather stay=차라리 머물겠다|M:home=집에|M:than go out in this weather=이런 날씨에 나가느니",
+   "t": "이런 날씨에 나가느니 차라리 집에 있겠다.",
+   "q": "would rather A than B의 의미는?",
+   "a": [
+    "B하느니 차라리 A하겠다",
+    "A보다 B를 더 좋아한다",
+    "A도 B도 하지 않겠다",
+    "A와 B를 모두 하겠다"
+   ],
+   "x": "would rather + 동사원형 + than + 동사원형."
+  },
+  {
+   "id": "s23",
+   "c": "S:The festival=그 축제는|V:attracts=끌어들인다|O:thousands of visitors=수천 명의 방문객을|M:each year=매년",
+   "t": "매년 수천 명의 방문객이 그 축제를 찾는다.",
+   "q": "가장 자연스러운 해석은?",
+   "a": [
+    "매년 수천 명의 방문객이 그 축제를 찾는다.",
+    "그 축제는 매년 방문객을 거절한다.",
+    "방문객들이 매년 축제를 연다.",
+    "축제는 수천 년 동안 열렸다."
+   ],
+   "x": "목적어(방문객)를 우리말 주어로 바꿔 해석하면 자연스러워요."
+  },
+  {
+   "id": "s24",
+   "c": "S:Lack of sleep=수면 부족은|V:can cause=일으킬 수 있다|O:headaches and poor concentration=두통과 집중력 저하를",
+   "t": "잠이 부족하면 머리가 아프고 집중이 잘 안 될 수 있다.",
+   "q": "가장 자연스러운 해석은?",
+   "a": [
+    "잠이 부족하면 머리가 아프고 집중이 잘 안 될 수 있다.",
+    "수면은 두통을 없애 준다.",
+    "두통 때문에 잠이 부족해진다.",
+    "집중하면 잠이 부족해진다."
+   ],
+   "x": "Lack of sleep을 조건(~하면)으로 풀어요."
+  },
+  {
+   "id": "s25",
+   "c": "M:When asked about the accident=사고에 대해 질문을 받았을 때|S:he=그는|V:said=말했다|O:nothing=아무것도 (~않았다)",
+   "t": "사고에 대해 질문을 받았을 때 그는 아무 말도 하지 않았다.",
+   "q": "When asked에서 생략된 말은?",
+   "a": [
+    "he was",
+    "he has",
+    "it is",
+    "they were"
+   ],
+   "x": "When he was asked ~: 부사절에서 '주어 + be동사'가 생략되었어요."
+  },
+  {
+   "id": "s26",
+   "c": "M:If necessary=필요하다면|S:you=너는|V:can use=사용할 수 있다|O:my computer=내 컴퓨터를",
+   "t": "필요하면 내 컴퓨터를 써도 돼.",
+   "q": "If necessary에서 생략된 말은?",
+   "a": [
+    "it is",
+    "you are",
+    "I am",
+    "they were"
+   ],
+   "x": "If it is necessary: 관용적으로 it is가 생략돼요."
+  },
+  {
+   "id": "s27",
+   "c": "S:She=그녀는|V:sat=앉아 있었다|M:with her arms folded=팔짱을 낀 채",
+   "t": "그녀는 팔짱을 낀 채 앉아 있었다.",
+   "q": "folded를 쓴 이유는?",
+   "a": [
+    "팔이 '접힌' 수동 상태이므로",
+    "과거 시제이므로",
+    "팔이 스스로 접는 동작이므로",
+    "형용사가 필요 없으므로"
+   ],
+   "x": "with + 명사 + p.p.: 명사가 동작을 받는 상태."
+  },
+  {
+   "id": "s28",
+   "c": "S:His failure to submit the report on time=그가 보고서를 제때 내지 못한 것은|V:cost=잃게 했다|IO:him=그에게|DO:the job=그 일자리를",
+   "t": "그는 보고서를 제때 내지 못해 일자리를 잃었다.",
+   "q": "가장 자연스러운 해석은?",
+   "a": [
+    "그는 보고서를 제때 내지 못해 일자리를 잃었다.",
+    "그는 일자리를 얻기 위해 보고서를 냈다.",
+    "보고서가 그에게 일자리를 주었다.",
+    "그는 보고서 비용을 냈다."
+   ],
+   "x": "cost A B = A에게 B를 잃게 하다. 주어를 원인으로 풀어요."
+  },
+  {
+   "id": "s29",
+   "c": "S:Smartphones=스마트폰은|V:allow=가능하게 한다|O:us=우리가|OC:to stay connected=계속 연결되어 있도록|M:but also make it hard to rest=하지만 쉬기 어렵게도 만든다",
+   "t": "스마트폰 덕분에 우리는 늘 연결되어 있지만, 그 때문에 쉬기도 어렵다.",
+   "q": "but also 뒤의 make와 병렬을 이루는 말은?",
+   "a": [
+    "allow",
+    "stay",
+    "connected",
+    "rest"
+   ],
+   "x": "Smartphones allow ~ but also make ~: 두 동사가 병렬로 연결되었어요."
+  },
+  {
+   "id": "s30",
+   "c": "S:Not everyone=모든 사람이 ~한 것은 아니다|V:can afford=여유가 있다|O:to buy a house in the city=도시에 집을 살",
+   "t": "모든 사람이 도시에 집을 살 여유가 있는 것은 아니다.",
+   "q": "이 문장의 의미는?",
+   "a": [
+    "도시에 집을 살 여유가 없는 사람도 있다.",
+    "아무도 도시에 집을 살 수 없다.",
+    "모든 사람이 도시에 집을 살 수 있다.",
+    "도시의 집은 모두 저렴하다."
+   ],
+   "x": "Not everyone = 부분 부정 (모두 ~인 것은 아니다)."
+  }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "Car-Free City Centers",
+   "text": "Imagine a city center where you can walk, cycle, or sit in a café without hearing a single car horn. Several European cities have turned this idea into reality by limiting cars in their downtown areas. {{The change has not only reduced air pollution but also made streets safer for children and older people.}} Some shop owners worried that fewer cars would mean fewer customers, but in many cases the opposite happened. With more people walking, local businesses actually became busier. Such examples suggest that cities designed for people, rather than cars, can benefit everyone.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "자동차보다 사람을 중심으로 설계한 도시는 모두에게 이익이 될 수 있다.",
+      "도심에서는 자전거 이용을 금지해야 한다.",
+      "자동차가 줄면 지역 상점은 반드시 손해를 본다.",
+      "유럽 도시는 모두 자동차를 없앴다."
+     ],
+     "x": "마지막 문장이 요지예요."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "일부 상점 주인들은 차가 줄면 손님도 줄까 봐 걱정했다.",
+      "차량 제한 이후 지역 상점들이 대부분 문을 닫았다.",
+      "차량 제한으로 대기 오염이 더 심해졌다.",
+      "이 정책은 아시아 도시에서만 시행되었다."
+     ],
+     "x": "Some shop owners worried that fewer cars would mean fewer customers."
+    },
+    {
+     "q": "밑줄 친 문장의 구조로 알맞은 것은?",
+     "a": [
+      "not only A but also B로 reduced와 made가 병렬을 이룬다",
+      "either A or B로 두 주어가 연결된다",
+      "neither A nor B로 두 동사가 부정된다",
+      "not A but B로 두 목적어가 대조된다"
+     ],
+     "x": "has not only reduced ~ but also (has) made ~: 두 동사구가 병렬이에요."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "The Power of a Handwritten Note",
+   "text": "In an age of instant messages, a handwritten note can feel surprisingly special. Writing by hand takes more time and effort, and the receiver knows it. {{This extra effort makes a simple thank-you card feel more sincere than a quick text.}} Research on learning also suggests that students who take notes by hand often understand the material better than those who type, perhaps because writing by hand forces them to summarize rather than copy word for word. So whether you want to show gratitude or study better, picking up a pen may be worth the trouble.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "손으로 쓰는 것은 진심을 전하고 학습에도 도움이 될 수 있다.",
+      "문자 메시지는 감사를 전하기에 가장 좋은 방법이다.",
+      "손으로 필기하면 내용을 그대로 옮겨 적게 된다.",
+      "타이핑은 손 글씨보다 항상 효과적이다."
+     ],
+     "x": "마지막 문장이 요지예요."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "손으로 필기하는 학생은 내용을 요약하게 되는 경향이 있다.",
+      "손 편지는 문자보다 덜 진심으로 느껴진다.",
+      "손으로 쓰는 것은 타이핑보다 시간이 덜 걸린다.",
+      "연구에 따르면 타이핑하는 학생이 항상 더 잘 이해한다."
+     ],
+     "x": "writing by hand forces them to summarize rather than copy word for word."
+    },
+    {
+     "q": "밑줄 친 문장의 가장 자연스러운 해석은?",
+     "a": [
+      "이렇게 더 들인 노력 덕분에 간단한 감사 카드가 빠른 문자보다 더 진심으로 느껴진다.",
+      "이 노력은 감사 카드를 문자로 바꾼다.",
+      "감사 카드는 빠른 문자보다 더 많은 노력을 만든다.",
+      "빠른 문자는 감사 카드보다 더 진심이다."
+     ],
+     "x": "무생물 주어 This extra effort를 원인(~ 덕분에)으로 풀어요."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "How Dolphins Sleep",
+   "text": "Dolphins face an unusual problem: they must breathe air, yet they live in water. If they fell completely asleep, they could drown. Their solution is remarkable. {{Instead of shutting down the whole brain, a dolphin rests one half at a time, with one eye closed and the other open.}} This allows it to keep swimming, come up for air, and watch for danger while still getting the rest it needs. Scientists have found that some birds may use a similar strategy during long flights.",
+   "qs": [
+    {
+     "q": "이 글의 주제로 가장 알맞은 것은?",
+     "a": [
+      "돌고래가 잠을 자는 독특한 방식",
+      "돌고래가 물고기를 사냥하는 방법",
+      "바다 오염이 돌고래에게 주는 영향",
+      "새들의 장거리 비행 경로"
+     ],
+     "x": "뇌의 절반씩 쉬는 돌고래의 잠에 관한 글이에요."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "돌고래는 뇌의 절반씩 번갈아 쉰다.",
+      "돌고래는 물속에서 숨을 쉴 수 있다.",
+      "돌고래는 잘 때 두 눈을 모두 감는다.",
+      "새들은 비행 중에 전혀 쉬지 못한다."
+     ],
+     "x": "a dolphin rests one half at a time."
+    },
+    {
+     "q": "밑줄 친 with one eye closed and the other open의 의미는?",
+     "a": [
+      "한쪽 눈은 감고 다른 쪽 눈은 뜬 채로",
+      "두 눈을 모두 감기 위해",
+      "한쪽 눈을 감았기 때문에",
+      "눈을 감으면 뜰 수 없으므로"
+     ],
+     "x": "with + 명사 + p.p./형용사 = ~한 채로 (부대상황)."
+    }
+   ]
+  }
+ ]
+}

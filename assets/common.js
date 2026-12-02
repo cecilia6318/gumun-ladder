@@ -21,9 +21,11 @@ function parseWord(s){const k=String(s).indexOf('=');return k<0?null:{w:s.slice(
 
 function prepLevel(d,n){d.n=n;d.items=(d.items||[]).filter(it=>it&&it.c).map(it=>{it.ch=parseChunks(it.c);it.en=sentence(it.ch);it.a=(it.a||[]).slice(0,4);return it});
   d.W=(d.words||[]).map(parseWord).filter(w=>w&&w.w&&w.m);return d}
-async function loadLevels(){const n=+CFG.LEVELS||10,v=Math.floor(Date.now()/60000);
-  const res=await Promise.all(Array.from({length:n},(_,i)=>fetch(`data/level${pad(i+1)}.json?v=${v}`).then(r=>{if(!r.ok)throw new Error('level'+pad(i+1));return r.json()})));
-  return res.map((d,i)=>prepLevel(d,i+1))}
+async function loadLevels(){const n=Math.max(+CFG.LEVELS||0,20),v=Math.floor(Date.now()/60000);
+  const res=await Promise.allSettled(Array.from({length:n},(_,i)=>fetch(`data/level${pad(i+1)}.json?v=${v}`).then(r=>{if(!r.ok)throw new Error('level'+pad(i+1));return r.json()})));
+  const out=[];for(const r of res){if(r.status!=='fulfilled')break;out.push(r.value)}
+  if(!out.length)throw new Error('data/level01.json');
+  return out.map((d,i)=>prepLevel(d,i+1))}
 
 /* 구글 Apps Script 통신 */
 async function apiGet(params){const u=API+(API.includes('?')?'&':'?')+new URLSearchParams(params);const r=await fetch(u,{redirect:'follow'});if(!r.ok)throw new Error('http '+r.status);return r.json()}
@@ -32,7 +34,7 @@ async function apiPost(body){const r=await fetch(API,{method:'POST',redirect:'fo
 /* 학생 기록 요약 (시트의 열로 저장) */
 function summary(P,L){const prac=Object.values(P.prac||{}).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0),ts=P.tests||[],lt=ts[ts.length-1];
   const voc=Object.keys(P.voc||{}).filter(k=>P.voc[k]&&P.voc[k].quiz).length;
-  return{cur:(+P.cur||0)+1,passed:Object.keys(P.passed||{}).length,vocab:voc,prac,acc:P.ans?Math.round(P.cor/P.ans*100):0,
+  return{cur:(+P.cur||0)+1,passed:Object.values(P.passed||{}).filter(x=>x==='test'||x==='place').length,vocab:voc,prac,acc:P.ans?Math.round(P.cor/P.ans*100):0,
     last_test:lt?`${lt.lv+1}단계 ${lt.s}/${lt.n}${lt.ok?' 통과':''}`:'',wrong:(P.wrong||[]).length,last:P.last||0}}
 
 function ann(ch,o={}){return '<div class="sent">'+ch.map((c,k)=>{const r=o.hide?'x':(ROLES[c.r]?c.r:'M');

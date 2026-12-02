@@ -118,3 +118,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .exbox{background:var(--bg);border-radius:12px;padding:12px 14px;margin:8px 0}
 .tipbox{margin-top:14px;border-left:4px solid var(--red);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;font-size:15px}.tipbox b{color:var(--red);margin-right:6px}
 .progbox{background:var(--bg);border-radius:12px;padding:12px 14px;margin:12px 0}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.pk{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column}
+.pk.now{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.pk .no{font-family:Newsreader,serif;font-size:34px;line-height:1;color:var(--blue)}
+.pk h3{margin:6px 0 0;font-size:17px}
+.pkl{margin:0;padding-left:1.1em;font-size:14px;line-height:1.5}
+.pkex{font-family:Newsreader,serif;font-size:16px;margin:0;color:var(--ink)}
+.pk .btn{margin-top:auto;align-self:flex-start}

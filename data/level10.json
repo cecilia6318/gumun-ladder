@@ -165,7 +165,18 @@
   "modern=현대의",
   "average=평균, 평균의",
   "surprise party=깜짝 파티",
-  "Spanish=스페인어"
+  "Spanish=스페인어",
+  "perhaps=아마",
+  "complain=불평하다",
+  "repeat=반복하다",
+  "form=형성하다",
+  "add up to=합계 ~이 되다",
+  "depend on=~에 의지하다",
+  "frustrating=좌절감을 주는",
+  "patience=인내심",
+  "gratitude=감사",
+  "kindness=친절",
+  "stairs=계단"
  ],
  "items": [
   {
@@ -600,7 +611,7 @@
   {
    "id": "r2",
    "title": "The Power of Habits",
-   "text": "The more often you repeat an action, the easier it becomes. This is how habits are formed. Not all habits are bad, of course. Reading ten pages a day may seem small, but it adds up to about twelve books a year. {{Had I started this habit earlier, I would have read twice as many books by now.}} What really matters is not the size of a habit but how long you keep it.",
+   "text": "The more often you repeat an action, the easier it becomes. This is how habits are formed. Not all habits are bad, of course. Reading ten pages a day may seem small, but if a book has about 300 pages, it adds up to about twelve books a year. {{Had I started this habit earlier, I would have read twice as many books by now.}} What really matters is not the size of a habit but how long you keep it.",
    "qs": [
     {
      "q": "이 글의 요지로 가장 알맞은 것은?",
@@ -616,8 +627,8 @@
      "q": "글의 내용과 일치하는 것은?",
      "a": [
       "하루 10쪽씩 읽으면 1년에 약 12권이 된다.",
-      "모든 습관은 나쁘다.",
-      "습관의 크기가 가장 중요하다.",
+      "하루 10쪽 읽기는 너무 적어서 의미가 없다.",
+      "필자는 어릴 때부터 이 독서 습관을 지켜 왔다.",
       "행동을 반복할수록 더 어려워진다."
      ],
      "x": "it adds up to about twelve books a year."

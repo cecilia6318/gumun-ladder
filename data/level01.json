@@ -175,7 +175,21 @@
   "calm=차분한",
   "bright=밝은",
   "grow=자라다, 늘어나다",
-  "stay=머무르다, 계속 ~이다"
+  "stay=머무르다, 계속 ~이다",
+  "pond=연못",
+  "grandfather=할아버지",
+  "bench=벤치",
+  "worth=~할 가치가 있는",
+  "empty=텅 빈",
+  "disappear=사라지다",
+  "poster=포스터",
+  "neighborhood=동네, 이웃",
+  "thin=마른",
+  "strangely=이상하게",
+  "cloud=구름",
+  "complain=불평하다",
+  "jacket=재킷",
+  "surprising=놀라운"
  ],
  "items": [
   {
@@ -664,7 +678,7 @@
      "a": [
       "저녁이 되면 날씨가 다시 잠잠해진다.",
       "아침에는 바람이 차갑게 느껴진다.",
-      "필자는 봄 날씨를 싫어한다.",
+      "정오쯤에는 하늘이 더 맑아진다.",
       "학생들은 우산을 가지고 다니지 않는다."
      ],
      "x": "in the evening, everything turns calm again."

@@ -173,7 +173,20 @@
   "predict=예측하다",
   "free time=여가 시간",
   "tooth=이, 치아",
-  "earth=지구"
+  "earth=지구",
+  "teenager=십 대",
+  "scientist=과학자",
+  "opposite=반대(의)",
+  "stay up late=늦게까지 깨어 있다",
+  "focus=집중하다",
+  "recipe=조리법",
+  "dish=요리",
+  "compliment=칭찬",
+  "librarian=사서",
+  "shelf=선반",
+  "recommend=추천하다",
+  "note=쪽지, 메모",
+  "solve=풀다, 해결하다"
  ],
  "items": [
   {
@@ -663,7 +676,7 @@
       "추천 책 안에는 작은 메모가 들어 있다.",
       "새 책은 매주 금요일에 나타난다.",
       "사서가 자신이 책을 놓았다고 밝혔다.",
-      "학생들은 범인을 꼭 찾아야 한다고 생각한다."
+      "학생들은 책을 놓는 사람을 꼭 찾아야 한다고 생각한다."
      ],
      "x": "Each book has a small note inside."
     },

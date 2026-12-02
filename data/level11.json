@@ -1,0 +1,689 @@
+{
+ "title": "긴 명사 덩어리와 삽입",
+ "goal": "수식어가 겹친 긴 주어·목적어를 한 덩어리로 묶고, 삽입구와 동격을 정확히 읽는다.",
+ "tip": "동사를 먼저 찾고 그 앞 전체를 주어로 묶으세요. 콤마 사이에 끼어든 말은 괄호로 생각하고 건너뛰어 읽은 뒤 다시 붙여 해석하세요.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "긴 주어에서 핵심어 찾기",
+   "body": "수능 문장의 주어는 **핵심 명사 + 전치사구 + 분사구 + 관계절**이 겹쳐 길어지는 경우가 많아요.\n1. 먼저 **문장의 동사**를 찾아요.\n2. 동사 앞 전체를 주어 덩어리로 묶어요.\n3. 꾸밈을 받는 **첫 명사**가 핵심어예요. 동사의 수도 핵심어에 맞춰요.",
+   "ex": [
+    {
+     "c": "S:The students in the class who failed the test=그 반에서 시험에 떨어진 학생들은|V:have to take=치러야 한다|O:it=그것을|M:again=다시",
+     "t": "그 반에서 시험에 떨어진 학생들은 시험을 다시 봐야 한다."
+    }
+   ],
+   "tip": "class나 test를 주어로 착각하면 동사의 수를 틀리게 돼요.",
+   "check": {
+    "q": "The students in the class who failed the test have to take it again.에서 주어의 핵심어는?",
+    "a": [
+     "students",
+     "class",
+     "test",
+     "who"
+    ],
+    "x": "in the class와 who failed the test가 모두 students를 꾸며요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "진짜 동사 구별하기",
+   "body": "긴 문장에는 동사처럼 보이는 단어가 여러 개 있어요.\n- 명사 뒤에서 꾸미는 **-ing / p.p.**는 분사예요.\n- **관계절 안의 동사**는 문장 전체의 동사가 아니에요.\n- 진짜 동사는 **주어 덩어리가 끝난 바로 뒤**에 와요.",
+   "ex": [
+    {
+     "c": "S:The letters written by soldiers during the war=전쟁 중 군인들이 쓴 편지들이|V:were found=발견되었다|M:in an old box=낡은 상자 속에서",
+     "t": "전쟁 중 군인들이 쓴 편지들이 낡은 상자 속에서 발견되었다."
+    }
+   ],
+   "tip": "written을 과거 동사로 읽으면 '편지들이 썼다'라는 이상한 뜻이 돼요.",
+   "check": {
+    "q": "The letters written by soldiers during the war were found in an old box.의 동사는?",
+    "a": [
+     "were found",
+     "written",
+     "found만"
+    ],
+    "x": "written by soldiers during the war는 letters를 꾸미는 분사구예요."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "삽입구·삽입절은 괄호로",
+   "body": "콤마 두 개 사이에 끼어든 말은 **덧붙인 정보**예요.\n- **, however, / , therefore,** : 연결어\n- **, I believe, / , it seems,** : 말하는 사람의 생각\n- **, according to ~, / , for example,** : 출처나 예시\n먼저 빼고 뼈대를 읽은 뒤, 다시 넣어 해석하세요.",
+   "ex": [
+    {
+     "c": "S:This method=이 방법은|M:, I believe,=내 생각에|V:will work=효과가 있을 것이다",
+     "t": "내 생각에 이 방법은 효과가 있을 것이다."
+    },
+    {
+     "c": "S:The result=그 결과는|M:, however,=그러나|V:was=~였다|C:disappointing=실망스러운",
+     "t": "그러나 그 결과는 실망스러웠다."
+    }
+   ],
+   "tip": "삽입된 I believe의 I를 문장의 주어로 착각하지 마세요.",
+   "check": {
+    "q": "This method, I believe, will work.에서 문장의 주어는?",
+    "a": [
+     "This method",
+     "I"
+    ],
+    "x": ", I believe,는 삽입절이에요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "동격: 같은 대상을 다시 설명하기",
+   "body": "- **명사, 명사,** : 콤마 뒤 명사가 앞 명사를 다시 설명해요. (A = B)\n- **the fact/idea/belief/news that + 완전한 문장** : ~라는 사실/생각/믿음/소식\n- **the question of whether ~** : ~인지의 문제",
+   "ex": [
+    {
+     "c": "S:Jeonju, a city famous for bibimbap,=비빔밥으로 유명한 도시인 전주는|V:attracts=끌어들인다|O:many tourists=많은 관광객을",
+     "t": "비빔밥으로 유명한 도시 전주에는 많은 관광객이 찾아온다."
+    }
+   ],
+   "tip": "동격 덩어리는 따로 떼어 목적어나 보어로 보지 말고, 앞 명사와 한 덩어리로 보세요.",
+   "check": {
+    "q": "Jeonju, a city famous for bibimbap, attracts many tourists.에서 a city famous for bibimbap의 역할은?",
+    "a": [
+     "Jeonju를 다시 설명하는 동격",
+     "attracts의 목적어",
+     "문장의 동사",
+     "장소를 나타내는 수식어"
+    ],
+    "x": "Jeonju = a city famous for bibimbap 관계예요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "명사절이 겹친 문장",
+   "body": "명사절(what/that/whether/의문사절) 안에 또 다른 절이 들어가면 문장이 길어져요.\n- 바깥 문장의 **주어·동사·보어**를 먼저 잡고,\n- 그다음 각 절 안의 **주어·동사**를 따로 찾아요.",
+   "ex": [
+    {
+     "c": "S:What I want to know=내가 알고 싶은 것은|V:is=~이다|C:whether he knew that the store was closed=그가 가게가 문을 닫았다는 것을 알았는지",
+     "t": "내가 알고 싶은 것은 그가 가게가 문을 닫은 것을 알았는지이다."
+    }
+   ],
+   "tip": "절이 여러 개면 동사도 여러 개예요. 각 동사의 주어를 짝지어 보세요.",
+   "check": {
+    "q": "What I want to know is whether he knew that the store was closed.에서 문장 전체의 동사는?",
+    "a": [
+     "is",
+     "want",
+     "knew",
+     "was"
+    ],
+    "x": "What I want to know가 주어, is가 동사, whether절이 보어예요."
+   }
+  }
+ ],
+ "words": [
+  "steadily=꾸준히",
+  "public transportation=대중교통",
+  "tend to=~하는 경향이 있다",
+  "vocabulary=어휘",
+  "researcher=연구자",
+  "recover=회복하다",
+  "widely=널리",
+  "accept=받아들이다",
+  "prove=증명하다",
+  "policy=정책",
+  "traffic=교통(량)",
+  "wealth=부, 재산",
+  "fluent=유창한",
+  "impressive=인상적인",
+  "communicate=의사소통하다",
+  "dramatically=극적으로",
+  "invention=발명",
+  "according to=~에 따르면",
+  "outdated=시대에 뒤떨어진",
+  "award=상",
+  "international=국제적인",
+  "debate=논쟁하다, 토론",
+  "donate=기증하다",
+  "resident=주민",
+  "decline=감소, 쇠퇴",
+  "lack=부족",
+  "experiment=실험",
+  "likely=~할 것 같은",
+  "release=발표하다, 공개하다",
+  "staff=직원",
+  "require=요구하다, 필요로 하다",
+  "affect=영향을 미치다",
+  "mood=기분",
+  "motivate=동기를 부여하다",
+  "issue=문제, 쟁점",
+  "capital=수도",
+  "embarrassing=당황스러운",
+  "psychologist=심리학자",
+  "attention=주의, 주목",
+  "impression=인상",
+  "properly=제대로",
+  "strategy=전략",
+  "aloud=소리 내어",
+  "recall=기억해 내다",
+  "entertainment=오락",
+  "rare=드문",
+  "argue=주장하다",
+  "boredom=지루함",
+  "creativity=창의성",
+  "wander=헤매다, (생각이) 떠돌다",
+  "unrelated=관련 없는",
+  "resist=참다, 저항하다",
+  "urge=충동",
+  "bacteria=세균",
+  "mold=곰팡이",
+  "laboratory=실험실",
+  "observation=관찰",
+  "breakthrough=돌파구, 획기적 발견",
+  "ruin=망치다",
+  "penicillin=페니실린",
+  "stressful=스트레스가 많은",
+  "medicine=약",
+  "hiking=하이킹",
+  "problem-solving=문제 해결"
+ ],
+ "items": [
+  {
+   "id": "s01",
+   "c": "S:The number of people who use public transportation in this city=이 도시에서 대중교통을 이용하는 사람들의 수가|V:has increased=증가했다|M:steadily=꾸준히",
+   "t": "이 도시에서 대중교통을 이용하는 사람들의 수가 꾸준히 증가했다.",
+   "q": "주어의 핵심어는?",
+   "a": [
+    "number",
+    "people",
+    "transportation",
+    "city"
+   ],
+   "x": "The number of ~(~의 수)의 핵심어는 number이고, 그래서 동사도 has(단수)예요."
+  },
+  {
+   "id": "s02",
+   "c": "S:Students who regularly read books written in English=영어로 쓰인 책을 꾸준히 읽는 학생들은|V:tend to develop=발달시키는 경향이 있다|O:a richer vocabulary=더 풍부한 어휘를",
+   "t": "영어로 쓰인 책을 꾸준히 읽는 학생들은 어휘가 더 풍부해지는 경향이 있다.",
+   "q": "문장 전체의 동사는?",
+   "a": [
+    "tend to develop",
+    "read",
+    "written",
+    "regularly"
+   ],
+   "x": "read는 관계절 안의 동사, written은 books를 꾸미는 분사예요."
+  },
+  {
+   "id": "s03",
+   "c": "S:What surprised the researchers most=연구자들을 가장 놀라게 한 것은|V:was=~였다|C:how quickly the plants recovered=식물들이 얼마나 빨리 회복했는지",
+   "t": "연구자들을 가장 놀라게 한 것은 식물들이 얼마나 빨리 회복했는지였다.",
+   "q": "보어(C)의 형태는?",
+   "a": [
+    "의문사절(간접의문문)",
+    "관계대명사절",
+    "동명사구",
+    "to부정사구"
+   ],
+   "x": "how quickly + 주어 + 동사 = 얼마나 빨리 ~하는지. 명사절로 보어 자리에 쓰였어요."
+  },
+  {
+   "id": "s04",
+   "c": "S:The idea that money can buy happiness=돈으로 행복을 살 수 있다는 생각은|V:is=~이다|C:widely accepted but rarely proven=널리 받아들여지지만 거의 증명되지 않은",
+   "t": "돈으로 행복을 살 수 있다는 생각은 널리 받아들여지지만 거의 증명되지 않았다.",
+   "q": "that의 역할은?",
+   "a": [
+    "동격 접속사",
+    "관계대명사",
+    "지시대명사",
+    "강조 구문"
+   ],
+   "x": "that 뒤가 완전한 문장이고 idea의 내용을 설명해요."
+  },
+  {
+   "id": "s05",
+   "c": "S:Her decision, however,=그러나 그녀의 결정은|V:surprised=놀라게 했다|O:everyone in the office=사무실의 모든 사람을",
+   "t": "그러나 그녀의 결정은 사무실의 모든 사람을 놀라게 했다.",
+   "q": "however의 역할은?",
+   "a": [
+    "삽입된 연결어 (그러나)",
+    "아무리 ~해도",
+    "문장의 주어",
+    "목적어"
+   ],
+   "x": "콤마 사이의 however는 앞 내용과 대조를 나타내는 연결어예요."
+  },
+  {
+   "id": "s06",
+   "c": "S:Seoul, the capital of Korea,=한국의 수도인 서울은|V:has=가지고 있다|O:a history of over 600 years=600년이 넘는 역사를",
+   "t": "한국의 수도 서울은 600년이 넘는 역사를 가지고 있다.",
+   "q": "the capital of Korea의 역할은?",
+   "a": [
+    "Seoul과 같은 대상을 설명하는 동격",
+    "문장의 목적어",
+    "문장의 동사",
+    "장소를 나타내는 수식어"
+   ],
+   "x": "Seoul = the capital of Korea 관계예요."
+  },
+  {
+   "id": "s07",
+   "c": "S:The fact that he had never studied abroad=그가 한 번도 유학한 적이 없다는 사실이|V:made=만들었다|O:his fluent English=그의 유창한 영어를|OC:even more impressive=훨씬 더 인상적으로",
+   "t": "그가 한 번도 유학한 적이 없다는 사실 때문에 그의 유창한 영어가 훨씬 더 인상적이었다.",
+   "q": "이 문장은 몇 형식인가요?",
+   "a": [
+    "5형식",
+    "4형식",
+    "3형식",
+    "2형식"
+   ],
+   "x": "his fluent English = even more impressive 관계이므로 5형식이에요."
+  },
+  {
+   "id": "s08",
+   "c": "S:Whether the new policy will reduce traffic=새 정책이 교통량을 줄일지는|V:remains=남아 있다|C:to be seen=두고 볼 일로",
+   "t": "새 정책이 교통량을 줄일지는 두고 볼 일이다.",
+   "q": "Whether 대신 If를 쓸 수 있을까요?",
+   "a": [
+    "쓸 수 없다 (주어 자리이므로)",
+    "쓸 수 있다",
+    "That으로 바꿀 수 있다",
+    "What으로 바꿀 수 있다"
+   ],
+   "x": "'~인지 아닌지'의 if는 주어 자리에 쓰지 않아요."
+  },
+  {
+   "id": "s09",
+   "c": "S:I=나는|V:believe=믿는다|O:that what matters most in life is not wealth but health=인생에서 가장 중요한 것은 부가 아니라 건강이라고",
+   "t": "나는 인생에서 가장 중요한 것은 부가 아니라 건강이라고 믿는다.",
+   "q": "that절 안의 주어는?",
+   "a": [
+    "what matters most in life",
+    "life",
+    "wealth",
+    "health"
+   ],
+   "x": "that절 안에서 what matters most in life가 주어, is가 동사예요."
+  },
+  {
+   "id": "s10",
+   "c": "S:Anyone interested in joining the volunteer program=봉사 프로그램 참여에 관심 있는 사람은 누구나|V:should contact=연락해야 한다|O:Ms. Choi=최 선생님께|M:by Friday=금요일까지",
+   "t": "봉사 프로그램 참여에 관심 있는 사람은 누구나 금요일까지 최 선생님께 연락해야 한다.",
+   "q": "interested의 역할은?",
+   "a": [
+    "Anyone을 꾸미는 과거분사",
+    "문장의 동사",
+    "목적격보어",
+    "부사"
+   ],
+   "x": "interested in joining ~이 Anyone을 뒤에서 꾸며요. 동사는 should contact예요."
+  },
+  {
+   "id": "s11",
+   "c": "S:The way people communicate=사람들이 의사소통하는 방식은|V:has changed=변해 왔다|M:dramatically=극적으로|M:since the invention of smartphones=스마트폰이 발명된 이후",
+   "t": "스마트폰이 발명된 이후 사람들이 의사소통하는 방식은 극적으로 변해 왔다.",
+   "q": "The way people communicate에 대한 설명으로 옳은 것은?",
+   "a": [
+    "the way 뒤에 how(in which)가 생략되었다",
+    "communicate가 문장의 동사이다",
+    "people이 문장의 주어이다",
+    "the way how로 써야 한다"
+   ],
+   "x": "the way + 주어 + 동사 = ~하는 방식. 문장의 동사는 has changed예요."
+  },
+  {
+   "id": "s12",
+   "c": "S:Learning a foreign language, according to many experts,=많은 전문가들에 따르면, 외국어를 배우는 것은|V:improves=향상시킨다|O:memory and problem-solving skills=기억력과 문제 해결 능력을",
+   "t": "많은 전문가들에 따르면 외국어를 배우면 기억력과 문제 해결 능력이 향상된다.",
+   "q": "according to many experts의 역할은?",
+   "a": [
+    "출처를 밝히는 삽입구",
+    "문장의 주어",
+    "목적어",
+    "동사"
+   ],
+   "x": "콤마 사이에 들어간 삽입구로, 정보의 출처를 나타내요."
+  },
+  {
+   "id": "s13",
+   "c": "S:The books on the top shelf of the library=도서관 맨 위 선반에 있는 책들은|V:are=~이다|C:rarely borrowed=거의 대출되지 않는",
+   "t": "도서관 맨 위 선반에 있는 책들은 거의 대출되지 않는다.",
+   "q": "동사로 are를 쓴 이유는?",
+   "a": [
+    "핵심어 books가 복수이므로",
+    "library가 단수이므로",
+    "shelf가 복수이므로",
+    "수동태이므로"
+   ],
+   "x": "on the top shelf of the library는 books를 꾸미는 전치사구예요."
+  },
+  {
+   "id": "s14",
+   "c": "S:The belief that hard work always leads to success=노력이 항상 성공으로 이어진다는 믿음은|V:can be=~일 수 있다|C:both motivating and stressful=동기를 주기도 하고 스트레스를 주기도 하는",
+   "t": "노력이 항상 성공으로 이어진다는 믿음은 동기를 주기도 하지만 스트레스가 되기도 한다.",
+   "q": "that의 역할은?",
+   "a": [
+    "동격 접속사",
+    "관계대명사",
+    "강조 구문의 that",
+    "지시형용사"
+   ],
+   "x": "that 뒤가 완전한 문장이고 belief의 내용을 설명해요."
+  },
+  {
+   "id": "s15",
+   "c": "S:Most of the information=그 정보의 대부분은|V:was=~였다|C:outdated=시대에 뒤떨어진",
+   "t": "그 정보의 대부분은 오래된 것이었다.",
+   "q": "동사로 was를 쓴 이유는?",
+   "a": [
+    "of 뒤 information이 셀 수 없는 명사(단수)이므로",
+    "Most는 항상 단수이므로",
+    "과거완료이므로",
+    "outdated가 형용사이므로"
+   ],
+   "x": "Most of + 명사는 of 뒤 명사에 수를 맞춰요."
+  },
+  {
+   "id": "s16",
+   "c": "S:A person=사람은|V:is=~이다|C:known=알려진|M:by the company he keeps=그가 사귀는 친구들에 의해",
+   "t": "사람은 그가 사귀는 친구를 보면 알 수 있다.",
+   "q": "company와 he keeps 사이에 생략된 말은?",
+   "a": [
+    "목적격 관계대명사 (that/which)",
+    "주격 관계대명사 who",
+    "접속사 because",
+    "what"
+   ],
+   "x": "he keeps the company에서 목적어가 빠져 있으므로 목적격 관계대명사가 생략되었어요. 여기서 company는 '함께 어울리는 사람들'이에요."
+  },
+  {
+   "id": "s17",
+   "c": "S:The scientist, whose research focused on ocean plastic,=해양 플라스틱을 중점적으로 연구한 그 과학자는|V:received=받았다|O:an international award=국제적인 상을",
+   "t": "해양 플라스틱을 중점적으로 연구한 그 과학자는 국제적인 상을 받았다.",
+   "q": "콤마 사이의 whose절의 역할은?",
+   "a": [
+    "scientist에 대한 보충 설명 (계속적 용법)",
+    "문장의 동사",
+    "received의 목적어",
+    "조건을 나타내는 부사절"
+   ],
+   "x": "콤마로 둘러싼 관계절은 선행사에 정보를 덧붙여요."
+  },
+  {
+   "id": "s18",
+   "c": "S:It=(가주어)|V:is=~이다|C:no wonder=놀랄 일이 아닌|RS:that she was chosen as the leader=그녀가 대표로 뽑힌 것은",
+   "t": "그녀가 대표로 뽑힌 것은 당연하다.",
+   "q": "It is no wonder that ~의 의미는?",
+   "a": [
+    "~은 당연하다",
+    "~은 놀라운 일이다",
+    "~인지 궁금하다",
+    "~은 불가능하다"
+   ],
+   "x": "no wonder = 놀랄 일이 아닌, 즉 '당연한'이에요."
+  },
+  {
+   "id": "s19",
+   "c": "S:What we eat and how we sleep=우리가 무엇을 먹고 어떻게 자는지가|V:affect=영향을 미친다|O:our mood=우리의 기분에",
+   "t": "우리가 무엇을 먹고 어떻게 자는지가 기분에 영향을 미친다.",
+   "q": "동사로 affect(복수형)를 쓴 이유는?",
+   "a": [
+    "두 개의 명사절이 and로 연결되어 복수 주어가 되었으므로",
+    "what이 복수이므로",
+    "mood가 단수이므로",
+    "과거 시제이므로"
+   ],
+   "x": "명사절 하나는 단수지만, 두 개를 and로 연결하면 복수 취급해요."
+  },
+  {
+   "id": "s20",
+   "c": "S:The man standing by the door with a large box=큰 상자를 들고 문 옆에 서 있는 남자는|V:seems=~인 것 같다|C:to be lost=길을 잃은",
+   "t": "큰 상자를 들고 문 옆에 서 있는 남자는 길을 잃은 것 같다.",
+   "q": "문장 전체의 동사는?",
+   "a": [
+    "seems",
+    "standing",
+    "be lost",
+    "box"
+   ],
+   "x": "standing by the door with a large box는 man을 꾸며요."
+  },
+  {
+   "id": "s21",
+   "c": "S:The question of how we should use AI in schools=학교에서 AI를 어떻게 활용해야 하는가의 문제는|V:is=~이다|C:still being debated=여전히 논의되고 있는",
+   "t": "학교에서 AI를 어떻게 활용해야 하는가의 문제는 여전히 논의되고 있다.",
+   "q": "of how ~의 역할은?",
+   "a": [
+    "question의 내용을 나타낸다 (동격)",
+    "문장의 동사이다",
+    "목적어이다",
+    "조건을 나타낸다"
+   ],
+   "x": "the question of + 의문사절 = ~하는가의 문제."
+  },
+  {
+   "id": "s22",
+   "c": "S:Few people=~하는 사람은 거의 없다|V:realize=깨닫는다|O:how much water is wasted every day=매일 얼마나 많은 물이 낭비되는지",
+   "t": "매일 얼마나 많은 물이 낭비되는지 깨닫는 사람은 거의 없다.",
+   "q": "Few people의 의미는?",
+   "a": [
+    "거의 없는 사람들 (부정의 뜻)",
+    "몇몇 사람들",
+    "많은 사람들",
+    "모든 사람들"
+   ],
+   "x": "a few는 '몇몇', few는 '거의 없는'이라는 부정의 뜻이에요."
+  },
+  {
+   "id": "s23",
+   "c": "S:My grandfather, who is over eighty,=여든이 넘으신 우리 할아버지는|V:still goes=여전히 가신다|M:hiking=하이킹을|M:every weekend=주말마다",
+   "t": "여든이 넘으신 우리 할아버지는 여전히 주말마다 하이킹을 가신다.",
+   "q": "문장의 동사는?",
+   "a": [
+    "goes",
+    "is",
+    "hiking",
+    "over"
+   ],
+   "x": "who is over eighty는 콤마 사이 보충 설명이고, 동사는 goes예요."
+  },
+  {
+   "id": "s24",
+   "c": "S:The students=학생들은|V:discussed=토론했다|O:the issue of whether school uniforms should be required=교복을 의무화해야 하는지의 문제를",
+   "t": "학생들은 교복을 의무화해야 하는지의 문제를 토론했다.",
+   "q": "whether절의 역할은?",
+   "a": [
+    "issue의 내용을 설명한다",
+    "문장의 주어이다",
+    "문장의 동사이다",
+    "이유를 나타낸다"
+   ],
+   "x": "the issue of whether ~ = ~인지 아닌지의 문제."
+  },
+  {
+   "id": "s25",
+   "c": "S:Everything you see in this museum=이 박물관에서 보는 모든 것은|V:was donated=기증되었다|M:by local residents=지역 주민들에 의해",
+   "t": "이 박물관에 있는 모든 것은 지역 주민들이 기증한 것이다.",
+   "q": "Everything 뒤에 생략된 말은?",
+   "a": [
+    "목적격 관계대명사 that",
+    "주격 관계대명사 which",
+    "what",
+    "접속사 because"
+   ],
+   "x": "you see everything에서 목적어가 빠져 있으므로 목적격 관계대명사 that이 생략되었어요."
+  },
+  {
+   "id": "s26",
+   "c": "S:One of the main reasons for the decline=감소의 주된 이유 중 하나는|V:is=~이다|C:the lack of clean water=깨끗한 물의 부족",
+   "t": "감소의 주된 이유 중 하나는 깨끗한 물이 부족하다는 것이다.",
+   "q": "동사로 is를 쓴 이유는?",
+   "a": [
+    "주어의 핵심어가 One이므로",
+    "reasons가 복수이므로",
+    "decline이 단수이므로",
+    "lack이 단수이므로"
+   ],
+   "x": "One of + 복수명사(~ 중 하나)는 단수 취급해요."
+  },
+  {
+   "id": "s27",
+   "c": "S:The children=아이들은|V:found=알게 되었다|O:it=(가목적어)|OC:difficult=어려운|RO:to understand why the experiment had failed=실험이 왜 실패했는지 이해하는 것이",
+   "t": "아이들은 실험이 왜 실패했는지 이해하기 어렵다는 것을 알게 되었다.",
+   "q": "it의 역할은?",
+   "a": [
+    "가목적어",
+    "가주어",
+    "대명사 '그것'",
+    "비인칭 주어"
+   ],
+   "x": "진목적어 to understand ~를 대신하는 가목적어예요."
+  },
+  {
+   "id": "s28",
+   "c": "S:Those who exercise regularly=규칙적으로 운동하는 사람들은|V:are=~이다|C:less likely to get sick=병에 걸릴 가능성이 더 낮은",
+   "t": "규칙적으로 운동하는 사람들은 병에 걸릴 가능성이 더 낮다.",
+   "q": "Those who ~의 의미는?",
+   "a": [
+    "~하는 사람들",
+    "그것들은 누구인가",
+    "저 사람들은 ~이다",
+    "~하는 것들"
+   ],
+   "x": "those who + 동사 = ~하는 사람들."
+  },
+  {
+   "id": "s29",
+   "c": "S:The report, released last week,=지난주에 발표된 그 보고서는|V:shows=보여 준다|O:that teenagers spend more time online than ever=청소년들이 그 어느 때보다 온라인에서 더 많은 시간을 보낸다는 것을",
+   "t": "지난주에 발표된 그 보고서에 따르면 청소년들은 그 어느 때보다 온라인에서 더 많은 시간을 보낸다.",
+   "q": "released의 역할은?",
+   "a": [
+    "report를 보충 설명하는 과거분사 (수동)",
+    "문장의 동사",
+    "목적어",
+    "가주어"
+   ],
+   "x": "보고서가 '발표된' 수동 관계예요. 동사는 shows예요."
+  },
+  {
+   "id": "s30",
+   "c": "S:What makes this café special=이 카페를 특별하게 만드는 것은|V:is=~이다|C:not its coffee but its friendly staff=커피가 아니라 친절한 직원들",
+   "t": "이 카페를 특별하게 만드는 것은 커피가 아니라 친절한 직원들이다.",
+   "q": "not A but B의 의미는?",
+   "a": [
+    "A가 아니라 B",
+    "A뿐만 아니라 B도",
+    "A도 B도 아닌",
+    "A 또는 B"
+   ],
+   "x": "not A but B = A가 아니라 B."
+  }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "Why We Forget Names",
+   "text": "Most people have had the embarrassing experience of forgetting the name of someone they met only minutes earlier. The reason, according to psychologists, is not poor memory but a lack of attention. {{What we usually focus on when meeting someone new is not their name but the impression we are making.}} As a result, the name never gets stored properly. One simple strategy that many experts suggest is repeating the name aloud during the conversation. Doing so forces the brain to pay attention, which makes the name far easier to recall later.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "이름을 잊는 것은 주의 부족 때문이며, 이름을 소리 내어 반복하면 도움이 된다.",
+      "이름을 잘 잊는 사람은 기억력이 나쁘다.",
+      "처음 만난 사람에게는 좋은 인상을 주는 것이 가장 중요하다.",
+      "대화 중에 상대의 이름을 부르는 것은 예의가 아니다."
+     ],
+     "x": "두 번째 문장과 마지막 두 문장이 요지예요."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "전문가들은 대화 중 상대의 이름을 소리 내어 반복하라고 제안한다.",
+      "심리학자들은 이름을 잊는 주된 이유가 나쁜 기억력이라고 본다.",
+      "처음 만난 사람의 이름은 오래 기억에 남는다.",
+      "이름을 반복하면 뇌가 주의를 덜 기울이게 된다."
+     ],
+     "x": "One simple strategy that many experts suggest is repeating the name aloud."
+    },
+    {
+     "q": "밑줄 친 문장의 주어는?",
+     "a": [
+      "What we usually focus on when meeting someone new",
+      "What we usually focus on",
+      "someone new",
+      "the impression"
+     ],
+     "x": "주어는 what절(when meeting someone new 포함)이고, 동사는 is, 보어는 not A but B예요."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "The Value of Boredom",
+   "text": "In a world where entertainment is always a click away, being bored has become rare. Yet some researchers argue that boredom, which most of us try to avoid, plays an important role in creativity. When the mind has nothing to do, it begins to wander, connecting ideas that seem unrelated. {{The moments that we consider wasted, in other words, may be the ones in which our best ideas are born.}} So the next time you feel bored, try resisting the urge to reach for your phone.",
+   "qs": [
+    {
+     "q": "이 글의 주제로 가장 알맞은 것은?",
+     "a": [
+      "창의성에 도움이 되는 지루함의 가치",
+      "휴대전화 사용 시간을 줄이는 방법",
+      "오락 산업의 빠른 성장",
+      "집중력을 높이는 공부법"
+     ],
+     "x": "지루함이 창의성에 중요한 역할을 한다는 내용이에요."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "마음이 할 일이 없으면 관련 없어 보이는 생각들을 연결하기 시작한다.",
+      "연구자들은 지루함을 반드시 피해야 한다고 주장한다.",
+      "오늘날 사람들은 예전보다 자주 지루함을 느낀다.",
+      "필자는 지루할 때 휴대전화를 보라고 권한다."
+     ],
+     "x": "When the mind has nothing to do, it begins to wander, connecting ideas that seem unrelated."
+    },
+    {
+     "q": "밑줄 친 문장에서 the ones가 가리키는 것은?",
+     "a": [
+      "the moments",
+      "our best ideas",
+      "researchers",
+      "other words"
+     ],
+     "x": "the ones = the moments. 우리가 낭비라고 여기는 순간들이 최고의 생각이 태어나는 순간일 수 있다는 뜻이에요."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "A Mold That Changed Medicine",
+   "text": "In 1928, the scientist Alexander Fleming returned from a vacation to find that one of his dishes of bacteria had been ruined by mold. Many researchers would simply have thrown it away. Fleming, however, noticed that the bacteria near the mold had been killed. {{It was this careful observation that led to the discovery of penicillin, one of the most important medicines in history.}} His story shows that what looks like a failure can become a breakthrough for those who pay close attention.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "실패처럼 보이는 일도 주의 깊게 관찰하면 큰 발견이 될 수 있다.",
+      "실험실은 항상 깨끗하게 관리해야 한다.",
+      "과학자에게도 휴가가 꼭 필요하다.",
+      "곰팡이는 사람의 건강에 해롭다."
+     ],
+     "x": "마지막 문장이 요지예요."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "플레밍은 곰팡이 근처의 세균이 죽어 있는 것을 발견했다.",
+      "플레밍은 곰팡이가 생긴 접시를 바로 버렸다.",
+      "플레밍은 휴가를 떠나기 직전에 곰팡이를 발견했다.",
+      "곰팡이는 세균을 더 빨리 자라게 했다."
+     ],
+     "x": "Fleming noticed that the bacteria near the mold had been killed."
+    },
+    {
+     "q": "밑줄 친 문장의 구문은?",
+     "a": [
+      "It ~ that 강조 구문",
+      "가주어-진주어 구문",
+      "관계부사 구문",
+      "가정법"
+     ],
+     "x": "It was와 that을 빼면 This careful observation led to ~라는 완전한 문장이 돼요. penicillin 뒤의 one of ~는 동격이에요."
+    }
+   ]
+  }
+ ]
+}

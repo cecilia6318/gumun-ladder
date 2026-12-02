@@ -177,7 +177,20 @@
   "noon=정오",
   "plan=계획",
   "mountain=산",
-  "dinner=저녁 식사"
+  "dinner=저녁 식사",
+  "notebook=공책",
+  "cover=표지",
+  "plant=심다",
+  "vegetable=채소",
+  "lettuce=상추",
+  "soil=흙",
+  "cafeteria=구내식당",
+  "lesson=교훈, 수업",
+  "snowy=눈이 오는",
+  "icy=얼음으로 덮인",
+  "ambulance=구급차",
+  "coat=외투",
+  "local=지역의"
  ],
  "items": [
   {

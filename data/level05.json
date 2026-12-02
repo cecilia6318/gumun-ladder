@@ -166,7 +166,19 @@
   "cancel=취소하다",
   "deliver=배달하다",
   "damage=손상을 입히다",
-  "injure=부상을 입히다"
+  "injure=부상을 입히다",
+  "hometown=고향",
+  "villager=마을 사람",
+  "flood=홍수",
+  "generation=세대",
+  "carefully=조심스럽게",
+  "terrible=끔찍한",
+  "item=물건",
+  "subway=지하철",
+  "instrument=악기",
+  "charity=자선 단체",
+  "period=기간",
+  "contact=연락하다"
  ],
  "items": [
   {
@@ -638,7 +650,7 @@
   {
    "id": "r3",
    "title": "Lost on the Subway",
-   "text": "Every day, many items are left behind on subway trains in big cities. Umbrellas are lost most often, but phones, bags, and even musical instruments are also found. The items are kept at a lost-and-found center for a certain period. If they are not picked up, they may be given to charities. {{Some of the lost items must have been very important to their owners.}} So if you lose something on the subway, you had better contact the center right away.",
+   "text": "Every day, many items are left behind on subway trains in big cities. Umbrellas, phones, and bags are common, and even musical instruments are sometimes found. The items are kept at a lost-and-found center for a certain period. If they are not picked up, they may be given to charities. {{Some of the lost items must have been very important to their owners.}} So if you lose something on the subway, you had better contact the center right away.",
    "qs": [
     {
      "q": "이 글의 요지로 가장 알맞은 것은?",
@@ -654,9 +666,9 @@
      "q": "글의 내용과 일치하는 것은?",
      "a": [
       "찾아가지 않은 물건은 자선 단체에 기부될 수 있다.",
-      "가장 자주 잃어버리는 물건은 휴대전화이다.",
+      "분실물 센터는 악기를 받지 않는다.",
       "분실물은 기한 없이 영원히 보관된다.",
-      "악기는 분실물 센터에 보관되지 않는다."
+      "분실물은 바로 버려진다."
      ],
      "x": "If they are not picked up, they may be given to charities."
     },

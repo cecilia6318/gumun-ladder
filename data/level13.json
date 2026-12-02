@@ -1,0 +1,701 @@
+{
+ "title": "수능형 고난도 구문",
+ "goal": "부정·도치·가정·비교의 응용 구문과 that의 여러 쓰임을 구별해 수능 수준의 문장을 정확히 해석한다.",
+ "tip": "문장 맨 앞이 not until, no sooner, only, so처럼 시작하면 어순이 바뀐 것을 의심하세요. 부정어가 두 번 나오면 강한 긍정이 되는지 확인하세요.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "부정 구문 ①: ~하고 나서야, ~하자마자",
+   "body": "- **It was not until A that B** = **Not until A did B** : A하고 나서야 비로소 B했다\n- **No sooner had A p.p. than B** : A하자마자 B했다\n- **Hardly(Scarcely) had A p.p. when(before) B** : A하자마자 B했다\n순서대로 'A → B'로 해석하면 쉬워요.",
+   "ex": [
+    {
+     "c": "S:It=(강조 구문)|V:was=~였다|M:not until midnight=자정이 되어서야|M:that she finished her homework=그녀가 숙제를 끝낸 것은",
+     "t": "그녀는 자정이 되어서야 숙제를 끝냈다."
+    }
+   ],
+   "tip": "not until을 '~까지 ~하지 않았다'로만 해석하면 어색해요. '~하고 나서야 비로소'로 해석하세요.",
+   "check": {
+    "q": "No sooner had she arrived than it started to rain.의 뜻은?",
+    "a": [
+     "그녀가 도착하자마자 비가 오기 시작했다.",
+     "비가 그친 뒤에 그녀가 도착했다.",
+     "그녀는 비가 와서 도착하지 못했다."
+    ],
+    "x": "No sooner A than B = A하자마자 B."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "부정 구문 ②: 이중 부정과 관용 표현",
+   "body": "- **never A without B** : A하면 반드시 B한다\n- **cannot ~ too** : 아무리 ~해도 지나치지 않다\n- **cannot help -ing** : ~하지 않을 수 없다\n- **anything but** : 결코 ~이 아닌 / **the last person to** : 결코 ~하지 않을 사람\n- **no more than** = only / **not more than** = at most",
+   "ex": [
+    {
+     "c": "S:I=나는|V:never see=볼 때마다|O:this photo=이 사진을|M:without thinking of my grandmother=꼭 할머니를 떠올린다",
+     "t": "나는 이 사진을 볼 때마다 할머니가 생각난다."
+    }
+   ],
+   "tip": "부정어가 두 번 나오면(never ~ without) 강한 긍정이 돼요.",
+   "check": {
+    "q": "You cannot be too careful when driving at night.의 뜻은?",
+    "a": [
+     "밤에 운전할 때는 아무리 조심해도 지나치지 않다.",
+     "밤에 운전할 때는 너무 조심하면 안 된다.",
+     "밤에는 조심해서 운전할 수 없다."
+    ],
+    "x": "cannot ~ too = 아무리 ~해도 지나치지 않다."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "가정법 응용",
+   "body": "- **Were it not for ~** = If it were not for ~ : (지금) ~이 없다면\n- **Had it not been for ~** = If it had not been for ~ : (그때) ~이 없었더라면\n- **Should + 주어 + 동사원형** : 혹시 ~하면\n- **It is time + 주어 + 과거동사** : 이제 ~해야 할 때다\n- **as if + 과거 / had p.p.** : 마치 ~인 / ~였던 것처럼",
+   "ex": [
+    {
+     "c": "M:Were it not for music=음악이 없다면|S:life=삶은|V:would be=~일 것이다|C:boring=지루한",
+     "t": "음악이 없다면 삶은 지루할 것이다."
+    },
+    {
+     "c": "S:It=(비인칭)|V:is=~이다|C:time=때|M:we took action on climate change=우리가 기후 변화에 대해 행동을 취할",
+     "t": "이제 우리는 기후 변화에 대해 행동에 나서야 할 때다."
+    }
+   ],
+   "tip": "It is time we took ~의 took은 과거 일이 아니라 '진작 했어야 할 일'을 나타내요.",
+   "check": {
+    "q": "Should you have any questions, please contact us.의 Should you have와 뜻이 같은 것은?",
+    "a": [
+     "If you should have",
+     "Because you have",
+     "Although you have"
+    ],
+    "x": "If를 생략하면 should가 주어 앞으로 나와요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "비교 구문 응용",
+   "body": "- **A is no more B than C is D** : A가 B가 아닌 것은 C가 D가 아닌 것과 같다 (둘 다 아니다)\n- **not so much A as B** : A라기보다는 B\n- **would rather A than B** : B하느니 차라리 A하겠다\n- **as ~ as possible** : 가능한 한 ~하게\n- **the + 최상급 + (that) S have ever p.p.** : 지금까지 ~한 것 중 가장 …한",
+   "ex": [
+    {
+     "c": "S:A whale=고래는|V:is=~이다|C:no more a fish than a horse is=말이 물고기가 아닌 것처럼 물고기가 아닌",
+     "t": "말이 물고기가 아니듯 고래도 물고기가 아니다."
+    }
+   ],
+   "tip": "no more than(=only)과 'no more A than B' 구문을 구별하세요.",
+   "check": {
+    "q": "She has no more than ten dollars.의 뜻은?",
+    "a": [
+     "그녀는 단지 10달러만 가지고 있다.",
+     "그녀는 10달러보다 더 많이 가지고 있다.",
+     "그녀는 10달러가 전혀 없다."
+    ],
+    "x": "no more than = only (겨우, 단지)."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "that의 여러 얼굴 구별하기",
+   "body": "- **관계대명사**: 명사 + that + **불완전한 문장**\n- **접속사(명사절)**: 동사 + that + **완전한 문장** (~라는 것)\n- **동격**: the fact/news/idea + that + **완전한 문장**\n- **강조 구문**: It is ~ that … (It is와 that을 빼도 문장이 완전)\n- **so ~ that** : 너무 ~해서 …하다",
+   "ex": [
+    {
+     "c": "S:It=(강조 구문)|V:was=바로 ~였다|C:the noise=그 소음|M:that woke me up=나를 깨운 것은",
+     "t": "나를 깨운 것은 바로 그 소음이었다."
+    },
+    {
+     "c": "S:The rumor that he quit=그가 그만두었다는 소문은|V:turned out=드러났다|C:false=거짓으로",
+     "t": "그가 그만두었다는 소문은 거짓으로 드러났다."
+    }
+   ],
+   "tip": "that 뒤 문장이 완전한지 불완전한지부터 확인하면 대부분 구별돼요.",
+   "check": {
+    "q": "The rumor that he quit turned out false.에서 that의 역할은?",
+    "a": [
+     "동격 접속사",
+     "관계대명사",
+     "강조 구문",
+     "지시대명사"
+    ],
+    "x": "that 뒤 he quit이 완전한 문장이고 rumor의 내용을 설명해요."
+   }
+  },
+  {
+   "id": "c6",
+   "title": "어순이 바뀌는 문장 정리",
+   "body": "- **부정어/Only + 부사(구)** 가 앞으로: 조동사 + 주어 + 동사 (Never have I seen ~, Only then did he ~)\n- **So + 형용사** 가 앞으로: So important **is sleep** that ~\n- **장소 부사구** 가 앞으로: On the hill **stands an old castle**.\n원래 어순으로 되돌려 보면 해석이 쉬워져요.",
+   "ex": [
+    {
+     "c": "M:On the top of the hill=언덕 꼭대기에|V:stands=서 있다|S:an old castle=오래된 성이",
+     "t": "언덕 꼭대기에 오래된 성이 서 있다."
+    }
+   ],
+   "tip": "장소 부사구 도치에서는 동사 뒤의 명사가 주어예요. stands의 주어는 hill이 아니라 castle이에요.",
+   "check": {
+    "q": "On the top of the hill stands an old castle.의 주어는?",
+    "a": [
+     "an old castle",
+     "the hill",
+     "the top",
+     "stands"
+    ],
+    "x": "장소 부사구가 앞으로 나와 '동사 + 주어' 순서가 되었어요."
+   }
+  }
+ ],
+ "words": [
+  "take action=행동을 취하다",
+  "climate change=기후 변화",
+  "argue=논쟁하다",
+  "politics=정치",
+  "genius=천재",
+  "complex=복잡한",
+  "disagree=의견이 다르다",
+  "on condition that=~라는 조건으로",
+  "contest=대회",
+  "deny=부인하다",
+  "ill=아픈",
+  "native speaker=원어민",
+  "precious=소중한",
+  "anything but=결코 ~이 아닌",
+  "cannot help -ing=~하지 않을 수 없다",
+  "no sooner A than B=A하자마자 B",
+  "not until=~하고 나서야",
+  "value=가치",
+  "pride=자부심",
+  "take pride in=~을 자랑스러워하다",
+  "multitask=여러 일을 동시에 하다",
+  "simultaneously=동시에",
+  "switch=전환하다",
+  "rapidly=빠르게",
+  "efficiently=효율적으로",
+  "in short=요컨대",
+  "regard=여기다",
+  "at all costs=무슨 수를 써서라도",
+  "prediction=예측",
+  "update=갱신하다",
+  "error=오류, 실수",
+  "current=현재의",
+  "beyond=~을 넘어서",
+  "garment=옷, 의류",
+  "cotton=면",
+  "checkout=계산대",
+  "out of date=유행이 지난",
+  "consumer=소비자",
+  "sustainable=지속 가능한",
+  "closet=옷장",
+  "price tag=가격표",
+  "hide=숨기다",
+  "nervous=긴장한",
+  "lie=거짓말",
+  "fold=접다",
+  "castle=성",
+  "rumor=소문",
+  "quit=그만두다",
+  "observe=관찰하다",
+  "eventually=결국",
+  "liter=리터"
+ ],
+ "items": [
+  {
+   "id": "s01",
+   "c": "S:It=(강조 구문)|V:was=~였다|M:not until he lost his health=그가 건강을 잃고 나서였다|M:that he realized its value=그가 그 가치를 깨달은 것은",
+   "t": "그는 건강을 잃고 나서야 비로소 그 가치를 깨달았다.",
+   "q": "이 문장의 의미로 알맞은 것은?",
+   "a": [
+    "건강을 잃고 나서야 비로소 건강의 가치를 깨달았다.",
+    "건강을 잃기 전에 그 가치를 깨달았다.",
+    "건강의 가치를 깨닫지 못해 건강을 잃었다.",
+    "건강을 잃은 적이 없다."
+   ],
+   "x": "It was not until A that B = A하고 나서야 비로소 B했다."
+  },
+  {
+   "id": "s02",
+   "c": "M:No sooner=~하자마자|V:had=(완료 조동사)|S:she=그녀가|V:arrived=도착했다|M:than it started to rain=비가 오기 시작했다",
+   "t": "그녀가 도착하자마자 비가 오기 시작했다.",
+   "q": "이 문장의 의미는?",
+   "a": [
+    "그녀가 도착하자마자 비가 오기 시작했다.",
+    "비가 오기 시작하자 그녀가 떠났다.",
+    "그녀는 비가 그친 뒤에 도착했다.",
+    "그녀는 비 때문에 늦게 도착했다."
+   ],
+   "x": "No sooner had A p.p. than B = A하자마자 B."
+  },
+  {
+   "id": "s03",
+   "c": "S:You=너는|V:cannot be=~일 수 없다|C:too careful=너무 조심하는|M:when driving at night=밤에 운전할 때는",
+   "t": "밤에 운전할 때는 아무리 조심해도 지나치지 않다.",
+   "q": "cannot ~ too의 의미는?",
+   "a": [
+    "아무리 ~해도 지나치지 않다",
+    "너무 ~해서는 안 된다",
+    "~할 수 없을 만큼 …하다",
+    "~하지 않을 수 없다"
+   ],
+   "x": "cannot be too careful = 아무리 조심해도 지나치지 않다."
+  },
+  {
+   "id": "s04",
+   "c": "S:They=그들은|V:never meet=만나기만 하면|M:without arguing about politics=정치에 대해 반드시 논쟁한다",
+   "t": "그들은 만나기만 하면 정치에 대해 논쟁한다.",
+   "q": "never A without B의 의미는?",
+   "a": [
+    "A하면 반드시 B한다",
+    "A도 B도 하지 않는다",
+    "A하지 않고 B한다",
+    "B 없이 A한다"
+   ],
+   "x": "부정이 두 번(never, without) 겹쳐 강한 긍정이 돼요."
+  },
+  {
+   "id": "s05",
+   "c": "M:Were it not for your help=네 도움이 없다면|S:I=나는|V:could not finish=끝낼 수 없을 텐데|O:this work=이 일을",
+   "t": "네 도움이 없다면 나는 이 일을 끝낼 수 없을 것이다.",
+   "q": "Were it not for와 같은 뜻은?",
+   "a": [
+    "If it were not for",
+    "If it had not been for",
+    "Because of",
+    "In spite of"
+   ],
+   "x": "가정법 과거에서 If가 생략되어 were가 앞으로 나왔어요."
+  },
+  {
+   "id": "s06",
+   "c": "M:Should you have any questions=혹시 질문이 있으시면|V:please contact=연락해 주세요|O:our office=저희 사무실로",
+   "t": "혹시 질문이 있으시면 저희 사무실로 연락해 주세요.",
+   "q": "Should you have의 의미는?",
+   "a": [
+    "혹시 ~이 있다면",
+    "~이 있어야 한다",
+    "~을 가졌어야 했다",
+    "~이 있기 때문에"
+   ],
+   "x": "Should + 주어 + 동사원형 = If + 주어 + should ~ (혹시 ~하면)."
+  },
+  {
+   "id": "s07",
+   "c": "S:It=(비인칭)|V:is=~이다|C:time=때|M:we took action on climate change=우리가 기후 변화에 대해 행동을 취할",
+   "t": "이제 우리는 기후 변화에 대해 행동에 나서야 할 때다.",
+   "q": "took(과거형)을 쓴 이유는?",
+   "a": [
+    "It is time + 과거: 이미 했어야 할 일을 나타내므로",
+    "과거에 이미 행동했으므로",
+    "미래 시제를 대신하므로",
+    "수동태이므로"
+   ],
+   "x": "It is time + 주어 + 과거동사 = 이제 ~해야 할 때다."
+  },
+  {
+   "id": "s08",
+   "c": "S:A whale=고래는|V:is=~이다|C:no more a fish than a horse is=말이 물고기가 아닌 것처럼 물고기가 아닌",
+   "t": "말이 물고기가 아니듯 고래도 물고기가 아니다.",
+   "q": "이 문장의 의미는?",
+   "a": [
+    "고래도 말도 물고기가 아니다.",
+    "고래는 말보다 물고기에 가깝다.",
+    "고래와 말은 모두 물고기다.",
+    "고래는 말보다 크다."
+   ],
+   "x": "A is no more B than C is (B) = A가 B가 아닌 것은 C가 B가 아닌 것과 같다."
+  },
+  {
+   "id": "s09",
+   "c": "S:She=그녀는|V:has=가지고 있다|O:no more than ten dollars=겨우 10달러를",
+   "t": "그녀는 겨우 10달러밖에 없다.",
+   "q": "no more than의 의미는?",
+   "a": [
+    "겨우, 단지 (only)",
+    "적어도 (at least)",
+    "기껏해야 (at most)",
+    "~보다 많이"
+   ],
+   "x": "no more than = only."
+  },
+  {
+   "id": "s10",
+   "c": "S:This=이것은|V:is=~이다|C:the most beautiful sunset I have ever seen=내가 지금까지 본 것 중 가장 아름다운 노을",
+   "t": "이것은 내가 지금까지 본 노을 중 가장 아름다운 노을이다.",
+   "q": "I have ever seen이 꾸미는 말은?",
+   "a": [
+    "the most beautiful sunset",
+    "This",
+    "is",
+    "I"
+   ],
+   "x": "최상급 + (that) S have ever p.p. = 지금까지 ~한 것 중 가장 …한."
+  },
+  {
+   "id": "s11",
+   "c": "S:You=너는|V:should finish=끝내야 한다|O:the work=그 일을|M:as soon as possible=가능한 한 빨리",
+   "t": "너는 그 일을 가능한 한 빨리 끝내야 한다.",
+   "q": "as soon as possible과 같은 뜻은?",
+   "a": [
+    "as soon as you can",
+    "as soon as you finish",
+    "sooner or later",
+    "no sooner than"
+   ],
+   "x": "as ~ as possible = as ~ as + 주어 + can."
+  },
+  {
+   "id": "s12",
+   "c": "S:What you do=네가 하는 일이|V:matters=중요하다|M:more than what you say=네가 하는 말보다 더",
+   "t": "네가 무엇을 말하는지보다 무엇을 하는지가 더 중요하다.",
+   "q": "동사 matters의 주어는?",
+   "a": [
+    "What you do",
+    "you",
+    "what you say",
+    "more"
+   ],
+   "x": "what you do가 주어인 명사절, matters가 동사예요."
+  },
+  {
+   "id": "s13",
+   "c": "S:The problem=그 문제는|V:is=~이다|C:so complex=너무 복잡한|M:that even experts disagree about it=그래서 전문가들조차 그것에 대해 의견이 다르다",
+   "t": "그 문제는 너무 복잡해서 전문가들조차 의견이 다르다.",
+   "q": "so ~ that의 의미는?",
+   "a": [
+    "너무 ~해서 …하다 (결과)",
+    "~하기 위해 (목적)",
+    "~라는 사실",
+    "~만큼 …한"
+   ],
+   "x": "so + 형용사 + that + S + V = 너무 ~해서 …하다."
+  },
+  {
+   "id": "s14",
+   "c": "S:I=나는|V:will lend=빌려줄 것이다|IO:you=너에게|DO:the book=그 책을|M:on condition that you return it by Friday=금요일까지 돌려준다는 조건으로",
+   "t": "금요일까지 돌려준다면 그 책을 빌려줄게.",
+   "q": "on condition that의 의미는?",
+   "a": [
+    "~라는 조건으로 (만약 ~한다면)",
+    "~에도 불구하고",
+    "~하기 위해서",
+    "~ 때문에"
+   ],
+   "x": "on condition that = provided that = if."
+  },
+  {
+   "id": "s15",
+   "c": "M:Little=전혀 ~않다|V:did=(조동사)|S:I=나는|V:dream=꿈꾸었다|O:that I would win the contest=내가 대회에서 우승하리라고",
+   "t": "나는 대회에서 우승하리라고는 꿈에도 생각하지 못했다.",
+   "q": "이 문장의 의미는?",
+   "a": [
+    "우승하리라고는 전혀 생각하지 못했다.",
+    "우승하는 꿈을 자주 꾸었다.",
+    "우승할 것을 확신했다.",
+    "작은 대회에서 우승했다."
+   ],
+   "x": "부정어 Little이 앞으로 나와 도치된 문장이에요. Little = 전혀 ~않다."
+  },
+  {
+   "id": "s16",
+   "c": "C:So important=매우 중요한|V:is=~이다|S:sleep=수면은|M:that we spend about a third of our lives doing it=그래서 우리는 인생의 약 3분의 1을 잠자는 데 쓴다",
+   "t": "수면은 매우 중요해서 우리는 인생의 약 3분의 1을 잠자며 보낸다.",
+   "q": "원래 어순으로 바르게 바꾼 것은?",
+   "a": [
+    "Sleep is so important that we spend about a third of our lives doing it.",
+    "So sleep is important that we spend about a third of our lives doing it.",
+    "Sleep so is important that we spend about a third of our lives doing it.",
+    "Is sleep so important that we spend about a third of our lives doing it?"
+   ],
+   "x": "So + 형용사가 문장 앞으로 나오면서 주어와 동사의 순서가 바뀌었어요."
+  },
+  {
+   "id": "s17",
+   "c": "M:Only by working together=함께 일해야만|V:can=(조동사)|S:we=우리는|V:solve=해결할 수 있다|O:this problem=이 문제를",
+   "t": "우리는 함께 일해야만 이 문제를 해결할 수 있다.",
+   "q": "can we로 어순이 바뀐 이유는?",
+   "a": [
+    "Only + 부사구가 문장 앞에 와서 도치되었으므로",
+    "의문문이므로",
+    "가정법이므로",
+    "강조 구문이므로"
+   ],
+   "x": "Only가 이끄는 부사구가 앞으로 나오면 조동사 + 주어 어순이 돼요."
+  },
+  {
+   "id": "s18",
+   "c": "S:The reason=그 이유는|V:was=~였다|C:that he was too nervous to speak=그가 너무 긴장해서 말을 할 수 없었다는 것",
+   "t": "그 이유는 그가 너무 긴장해서 말을 할 수 없었기 때문이었다.",
+   "q": "that의 역할은?",
+   "a": [
+    "보어 자리의 명사절 접속사",
+    "관계대명사",
+    "동격 접속사",
+    "강조 구문"
+   ],
+   "x": "be동사 뒤에서 '~라는 것'으로 보어 역할을 해요. that 뒤가 완전한 문장이에요."
+  },
+  {
+   "id": "s19",
+   "c": "S:He=그는|V:denied=부인했다|O:having taken the money=그 돈을 가져간 것을",
+   "t": "그는 그 돈을 가져간 것을 부인했다.",
+   "q": "having taken(완료 동명사)을 쓴 이유는?",
+   "a": [
+    "돈을 가져간 일이 부인한 시점보다 앞서므로",
+    "미래의 일이므로",
+    "수동의 의미이므로",
+    "진행 중인 일이므로"
+   ],
+   "x": "having p.p.는 주절의 시점보다 이전의 일을 나타내요."
+  },
+  {
+   "id": "s20",
+   "c": "S:She=그녀는|V:seems=~인 것 같다|C:to have been ill=아팠던|M:for a long time=오랫동안",
+   "t": "그녀는 오랫동안 아팠던 것 같다.",
+   "q": "to have been의 의미는?",
+   "a": [
+    "(과거에) ~였던",
+    "(지금) ~인",
+    "(앞으로) ~일",
+    "~하기 위해"
+   ],
+   "x": "seem to have p.p. = (예전에) ~했던 것 같다."
+  },
+  {
+   "id": "s21",
+   "c": "S:It=(강조 구문)|V:is=바로 ~이다|C:not what you say but how you say it=무엇을 말하느냐가 아니라 어떻게 말하느냐|M:that matters=중요한 것은",
+   "t": "중요한 것은 무엇을 말하느냐가 아니라 어떻게 말하느냐이다.",
+   "q": "이 문장의 구문으로 알맞은 것은?",
+   "a": [
+    "It ~ that 강조 구문 + not A but B",
+    "가주어-진주어 구문",
+    "가정법 과거",
+    "관계부사 구문"
+   ],
+   "x": "It is와 that을 빼면 Not what you say but how you say it matters가 돼요."
+  },
+  {
+   "id": "s22",
+   "c": "S:Hardly anyone=거의 아무도 (~않다)|V:noticed=알아차렸다|O:the change=그 변화를",
+   "t": "그 변화를 알아차린 사람은 거의 없었다.",
+   "q": "Hardly anyone의 의미는?",
+   "a": [
+    "거의 아무도 ~않다",
+    "어렵게 누군가가",
+    "누구든지 열심히",
+    "모든 사람이"
+   ],
+   "x": "hardly = 거의 ~않다. hardly anyone = 거의 아무도 ~않다."
+  },
+  {
+   "id": "s23",
+   "c": "M:Had it not been for the map=그 지도가 없었더라면|S:we=우리는|V:would have gotten lost=길을 잃었을 것이다",
+   "t": "그 지도가 없었더라면 우리는 길을 잃었을 것이다.",
+   "q": "Had it not been for와 같은 뜻은?",
+   "a": [
+    "If it had not been for",
+    "If it were not for",
+    "Thanks to",
+    "Because of"
+   ],
+   "x": "가정법 과거완료에서 If가 생략되어 had가 앞으로 나왔어요."
+  },
+  {
+   "id": "s24",
+   "c": "S:She=그녀는|V:speaks=말한다|O:English=영어를|M:as fluently as if she were a native speaker=마치 원어민인 것처럼 유창하게",
+   "t": "그녀는 마치 원어민처럼 유창하게 영어를 한다.",
+   "q": "as if she were의 의미는?",
+   "a": [
+    "마치 ~인 것처럼 (실제로는 아님)",
+    "~이기 때문에",
+    "~였을 때",
+    "~인지 아닌지"
+   ],
+   "x": "as if + 가정법 과거 = 현재 사실과 반대."
+  },
+  {
+   "id": "s25",
+   "c": "S:Nothing=어떤 것도 (~않다)|V:is=~이다|C:so precious as time=시간만큼 소중한",
+   "t": "시간만큼 소중한 것은 없다.",
+   "q": "이 문장의 의미는?",
+   "a": [
+    "시간이 가장 소중하다.",
+    "시간은 소중하지 않다.",
+    "모든 것이 시간만큼 소중하다.",
+    "시간보다 소중한 것이 많다."
+   ],
+   "x": "Nothing is so(as) ~ as A = A가 가장 ~하다."
+  },
+  {
+   "id": "s26",
+   "c": "S:He=그는|V:is=~이다|C:the last person to tell a lie=거짓말을 할 마지막 사람",
+   "t": "그는 결코 거짓말을 할 사람이 아니다.",
+   "q": "the last person to의 의미는?",
+   "a": [
+    "결코 ~하지 않을 사람",
+    "마지막으로 ~한 사람",
+    "~할 가능성이 가장 높은 사람",
+    "~을 처음 한 사람"
+   ],
+   "x": "the last person to-v = 결코 ~하지 않을 사람."
+  },
+  {
+   "id": "s27",
+   "c": "S:Not a single student=단 한 명의 학생도 (~않다)|V:was=~였다|C:absent=결석한|M:today=오늘",
+   "t": "오늘은 결석한 학생이 한 명도 없었다.",
+   "q": "이 문장의 의미는?",
+   "a": [
+    "모든 학생이 출석했다.",
+    "한 학생만 결석했다.",
+    "학생들 대부분이 결석했다.",
+    "혼자 있는 학생이 없었다."
+   ],
+   "x": "not a single = 단 하나도 ~않다."
+  },
+  {
+   "id": "s28",
+   "c": "S:All you have to do=네가 해야 할 일은|V:is=~이다|C:keep trying=계속 노력하는 것",
+   "t": "너는 계속 노력하기만 하면 된다.",
+   "q": "All you have to do is ~의 의미는?",
+   "a": [
+    "~하기만 하면 된다",
+    "~하는 것은 모두 해야 한다",
+    "~할 필요가 없다",
+    "~을 모두 했다"
+   ],
+   "x": "All you have to do is (to) + 동사원형 = ~하기만 하면 된다."
+  },
+  {
+   "id": "s29",
+   "c": "S:He=그는|V:was=~였다|C:anything but honest=결코 정직하지 않은",
+   "t": "그는 결코 정직한 사람이 아니었다.",
+   "q": "anything but의 의미는?",
+   "a": [
+    "결코 ~이 아닌",
+    "~ 외에는 무엇이든",
+    "오직 ~만",
+    "~을 포함한 모든 것"
+   ],
+   "x": "anything but = 결코 ~이 아닌 (never). nothing but(오직 ~만)과 구별하세요."
+  },
+  {
+   "id": "s30",
+   "c": "S:She=그녀는|V:cannot help=~하지 않을 수 없다|O:laughing at his jokes=그의 농담에 웃는 것을",
+   "t": "그녀는 그의 농담에 웃지 않을 수 없다.",
+   "q": "cannot help -ing의 의미는?",
+   "a": [
+    "~하지 않을 수 없다",
+    "~하는 것을 도울 수 없다",
+    "~하는 것을 멈출 수 있다",
+    "~하는 것을 싫어한다"
+   ],
+   "x": "cannot help -ing = cannot but + 동사원형."
+  }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "The Myth of Multitasking",
+   "text": "Many people take pride in their ability to multitask, believing that doing several things at once saves time. Research, however, tells a different story. {{What we call multitasking is, in most cases, not doing things simultaneously but switching rapidly between them.}} Each switch costs the brain a small amount of time and energy, and these costs add up. Not until we focus on a single task do we realize how much more efficiently we can work. In short, doing one thing at a time is often the fastest way to get many things done.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "여러 일을 동시에 하기보다 한 번에 하나씩 하는 것이 더 효율적이다.",
+      "멀티태스킹 능력은 연습하면 누구나 기를 수 있다.",
+      "뇌는 여러 일을 동시에 처리하도록 만들어졌다.",
+      "많은 일을 끝내려면 빨리 전환하는 연습이 필요하다."
+     ],
+     "x": "마지막 문장이 요지예요."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "작업을 전환할 때마다 뇌는 시간과 에너지를 쓴다.",
+      "연구에 따르면 멀티태스킹은 시간을 절약해 준다.",
+      "우리의 뇌는 대부분 여러 일을 정확히 동시에 처리한다.",
+      "작업 전환의 비용은 매우 작아서 쌓이지 않는다."
+     ],
+     "x": "Each switch costs the brain a small amount of time and energy, and these costs add up."
+    },
+    {
+     "q": "밑줄 친 문장의 의미로 알맞은 것은?",
+     "a": [
+      "멀티태스킹은 대개 일을 동시에 하는 것이 아니라 여러 일 사이를 빠르게 오가는 것이다.",
+      "멀티태스킹은 여러 일을 정확히 동시에 하는 것이다.",
+      "멀티태스킹은 일을 천천히 하나씩 끝내는 것이다.",
+      "멀티태스킹은 일을 전환하지 않는 것이다."
+     ],
+     "x": "not A but B = A가 아니라 B. in most cases는 삽입구예요."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "The Right Kind of Mistakes",
+   "text": "Students often regard mistakes as something to be avoided at all costs. Yet were it not for mistakes, real learning would hardly be possible. {{It is only when our predictions turn out to be wrong that the brain is forced to update what it knows.}} A student who never makes errors may simply be working on tasks that are too easy. Therefore, the goal should be not to avoid mistakes but to make the right kind of mistakes: those that come from trying something slightly beyond our current ability.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "능력보다 조금 어려운 과제에 도전하며 생기는 실수는 학습에 꼭 필요하다.",
+      "실수는 무슨 수를 써서라도 피해야 한다.",
+      "쉬운 과제만 반복하는 것이 가장 효과적인 공부법이다.",
+      "예측이 맞을 때 뇌가 가장 많이 배운다."
+     ],
+     "x": "마지막 문장이 요지예요."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "실수를 전혀 하지 않는 학생은 너무 쉬운 과제를 하고 있을 수 있다.",
+      "필자는 실수를 반드시 피해야 한다고 주장한다.",
+      "실수가 없어도 진정한 학습은 충분히 가능하다.",
+      "능력을 훨씬 넘는 과제가 가장 좋은 실수를 만든다."
+     ],
+     "x": "A student who never makes errors may simply be working on tasks that are too easy."
+    },
+    {
+     "q": "밑줄 친 문장의 구문으로 알맞은 것은?",
+     "a": [
+      "It ~ that 강조 구문으로 only when ~을 강조한다",
+      "가주어-진주어 구문이다",
+      "관계대명사 that이 쓰인 문장이다",
+      "가정법 과거 문장이다"
+     ],
+     "x": "It is와 that을 빼면 Only when ~, the brain is forced ~라는 문장이 돼요. '예측이 틀렸을 때에만 비로소'를 강조해요."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "The Hidden Cost of Cheap Clothes",
+   "text": "Clothes have never been cheaper or easier to buy. But the low price tag hides costs that we do not pay at the checkout. Producing a single cotton T-shirt can require thousands of liters of water, and many garments are worn only a few times before being thrown away. {{No sooner do new styles appear in stores than older ones are considered out of date.}} Rather than buying more, consumers could choose fewer, better-made items and wear them longer. After all, the most sustainable piece of clothing is the one already in your closet.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "값싼 옷의 숨은 비용을 생각해 적게 사고 오래 입어야 한다.",
+      "옷은 유행에 맞춰 자주 바꿔 입는 것이 좋다.",
+      "면 티셔츠는 물을 전혀 쓰지 않고 만든다.",
+      "옷값이 비쌀수록 환경에 해롭다."
+     ],
+     "x": "Rather than buying more ~ 이후가 필자의 주장이에요."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "면 티셔츠 한 장을 만드는 데 수천 리터의 물이 필요할 수 있다.",
+      "많은 옷이 버려지기 전에 수십 년 동안 입힌다.",
+      "필자는 새 옷을 자주 사라고 권한다.",
+      "오늘날 옷은 예전보다 비싸고 사기 어렵다."
+     ],
+     "x": "Producing a single cotton T-shirt can require thousands of liters of water."
+    },
+    {
+     "q": "밑줄 친 문장의 의미로 알맞은 것은?",
+     "a": [
+      "새로운 스타일이 매장에 나오자마자 예전 스타일은 유행이 지난 것으로 여겨진다.",
+      "새로운 스타일은 예전 스타일보다 늦게 나온다.",
+      "예전 스타일이 사라진 뒤에야 새로운 스타일이 나온다.",
+      "새로운 스타일은 매장에 나오지 않는다."
+     ],
+     "x": "No sooner A than B = A하자마자 B. 부정어 No sooner가 앞으로 나와 do new styles appear로 도치되었어요."
+    }
+   ]
+  }
+ ]
+}
