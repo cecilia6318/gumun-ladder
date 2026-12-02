@@ -440,5 +440,118 @@
    ],
    "x": "지각동사 + O + -ing: 목적어가 ~하고 있는 것을 느끼다."
   }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "My First Volunteer Work",
+   "text": "Last winter, I decided to volunteer at a community center. My job was to teach children basic English. At first, I didn't know how to explain grammar simply. So I asked my teacher what I should do. She advised me to use games and pictures. {{I saw the children laugh and enjoy the lessons.}} Now I want to become a teacher in the future. Volunteering showed me what I really like.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "봉사 활동을 통해 자신이 좋아하는 일을 발견했다.",
+      "아이들에게 영어를 가르치는 것은 불가능하다.",
+      "봉사 활동은 시간 낭비이다.",
+      "문법은 게임으로 가르칠 수 없다."
+     ],
+     "x": "마지막 문장 Volunteering showed me what I really like가 요지입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "선생님은 게임과 그림을 활용하라고 조언했다.",
+      "필자는 여름에 봉사 활동을 했다.",
+      "필자는 아이들에게 수학을 가르쳤다.",
+      "필자는 처음부터 문법을 쉽게 설명했다."
+     ],
+     "x": "She advised me to use games and pictures."
+    },
+    {
+     "q": "밑줄 친 문장에서 laugh 앞에 to가 없는 이유는?",
+     "a": [
+      "지각동사 see의 목적격보어는 동사원형을 쓰므로",
+      "명령문이므로",
+      "laugh가 명사이므로",
+      "과거 시제이므로"
+     ],
+     "x": "see/hear/watch + O + 동사원형(또는 -ing): 목적어가 ~하는 것을 보다."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "No Phones at Dinner",
+   "text": "My parents made a new rule last month: no phones at the dinner table. At first, my brother and I hated the idea. We kept checking our phones under the table. But my mom had us put them in a basket before dinner. Soon, we started talking about our day. {{I found it easier to share my worries.}} Now I look forward to dinner time. I didn't know that a simple rule could change our family so much.",
+   "qs": [
+    {
+     "q": "이 글의 제목으로 가장 알맞은 것은?",
+     "a": [
+      "식탁에서 휴대전화를 내려놓자 생긴 변화",
+      "휴대전화를 싸게 사는 방법",
+      "형제끼리 다툰 이유",
+      "저녁 메뉴 고르기"
+     ],
+     "x": "식사 중 휴대전화 금지 규칙이 가족 대화를 늘린 이야기입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "엄마는 저녁 식사 전에 휴대전화를 바구니에 넣게 했다.",
+      "규칙은 작년에 생겼다.",
+      "필자와 형은 처음부터 규칙을 좋아했다.",
+      "지금도 식사 중에 휴대전화를 확인한다."
+     ],
+     "x": "my mom had us put them in a basket before dinner."
+    },
+    {
+     "q": "밑줄 친 문장에서 it의 역할은?",
+     "a": [
+      "가목적어",
+      "가주어",
+      "대명사 '그것'",
+      "비인칭 주어"
+     ],
+     "x": "find + it + 형용사 + to-v: it은 진목적어 to share my worries를 대신하는 가목적어입니다."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "Remember to Stretch",
+   "text": "Do you remember feeling stiff after a long day of sitting? Many students sit for more than eight hours a day. Experts recommend standing up and stretching every hour. You don't need special equipment. Just let your arms reach up and feel your back become longer. {{The question is whether we can make this a habit.}} Try setting an alarm on your phone. A few minutes of stretching can help you stay healthy and focused.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "오래 앉아 있는 학생들은 자주 스트레칭하는 습관을 들여야 한다.",
+      "스트레칭에는 비싼 도구가 필요하다.",
+      "학생들은 너무 적게 앉아 있다.",
+      "알람은 공부에 방해가 된다."
+     ],
+     "x": "매시간 일어나 스트레칭하고 그것을 습관으로 만들자는 글입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "스트레칭에는 특별한 도구가 필요하지 않다.",
+      "전문가들은 하루에 한 번만 스트레칭하라고 한다.",
+      "학생들은 하루 4시간 정도 앉아 있다.",
+      "알람을 맞추면 습관이 되기 어렵다."
+     ],
+     "x": "You don't need special equipment."
+    },
+    {
+     "q": "밑줄 친 문장에서 whether절의 문장 성분은?",
+     "a": [
+      "주격보어",
+      "목적어",
+      "주어",
+      "수식어"
+     ],
+     "x": "be동사 뒤에서 주어(The question)를 설명하는 명사절, 즉 주격보어입니다."
+    }
+   ]
+  }
  ]
 }

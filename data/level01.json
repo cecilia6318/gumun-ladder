@@ -440,5 +440,118 @@
    ],
    "x": "become + 형용사 보어. 2형식입니다."
   }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "A Quiet Saturday Morning",
+   "text": "Every Saturday morning, my town becomes very quiet. The shops stay closed until ten, and the streets look empty. My grandfather walks to the park at seven. He sits on the same bench near the pond. The air feels cool and fresh, and the birds sound happy. {{After an hour, he comes home with a smile.}} He says the park is the best place for a peaceful start. Now I sometimes go with him. The walk seems long at first, but it is always worth it.",
+   "qs": [
+    {
+     "q": "이 글의 주제로 가장 알맞은 것은?",
+     "a": [
+      "할아버지와 함께하는 토요일 아침 공원 산책",
+      "도시의 시끄러운 주말 풍경",
+      "공원에 새 벤치를 설치한 이야기",
+      "할아버지의 건강 관리 비법"
+     ],
+     "x": "토요일 아침 할아버지의 공원 산책과 필자가 함께 가게 된 이야기입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "상점들은 토요일 10시까지 문을 열지 않는다.",
+      "할아버지는 저녁 7시에 공원에 간다.",
+      "필자는 매주 혼자 공원에 간다.",
+      "공원의 공기는 덥고 답답하다."
+     ],
+     "x": "The shops stay closed until ten. 할아버지는 아침 7시에 가고, 공기는 시원하고 상쾌하다고 했습니다."
+    },
+    {
+     "q": "밑줄 친 문장은 몇 형식인가요?",
+     "a": [
+      "1형식",
+      "2형식",
+      "3형식",
+      "5형식"
+     ],
+     "x": "After an hour와 home, with a smile은 모두 수식어입니다. 뼈대는 he comes(S+V), 1형식입니다."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "The Lost Cat",
+   "text": "Last week, our cat Momo disappeared. My little sister became very sad, and the house felt strangely empty. We looked for Momo everywhere. There were posters on every wall in our neighborhood. Three days later, a neighbor called us. Momo was in her garden! {{The cat looked thin but healthy.}} My sister laughed and cried at the same time. Now Momo stays inside most of the time, and everyone in my family seems much happier.",
+   "qs": [
+    {
+     "q": "이 글의 제목으로 가장 알맞은 것은?",
+     "a": [
+      "돌아온 고양이 모모",
+      "고양이를 잘 키우는 방법",
+      "이웃집 정원 가꾸기",
+      "여동생의 새 친구"
+     ],
+     "x": "사라졌던 고양이 모모를 3일 만에 찾은 이야기입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "이웃이 전화로 모모가 자기 정원에 있다고 알려 주었다.",
+      "모모는 일주일 만에 돌아왔다.",
+      "모모는 지금 대부분 밖에서 지낸다.",
+      "여동생은 모모가 없어도 슬퍼하지 않았다."
+     ],
+     "x": "Three days later, a neighbor called us. Momo was in her garden!"
+    },
+    {
+     "q": "밑줄 친 문장에서 thin but healthy의 문장 성분은?",
+     "a": [
+      "주격보어",
+      "목적어",
+      "수식어",
+      "주어"
+     ],
+     "x": "look + 형용사: ~해 보이다. 주어(The cat)의 상태를 설명하는 주격보어입니다."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "Spring Weather",
+   "text": "In my city, the weather changes quickly in spring. In the morning, the sky is clear and the wind feels warm. {{By noon, the clouds grow dark.}} Sometimes rain falls suddenly, and the roads become slippery. Then, in the evening, everything turns calm again. Because of this, most students carry an umbrella and a light jacket. My friends complain about it, but I like spring weather. Each day feels a little different and surprising.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "이 도시의 봄 날씨는 하루에도 빠르게 변한다.",
+      "봄에는 비가 거의 오지 않는다.",
+      "학생들은 봄에 우산을 잃어버리기 쉽다.",
+      "필자는 봄 날씨를 가장 싫어한다."
+     ],
+     "x": "아침, 정오, 저녁에 따라 날씨가 계속 바뀌는 봄 날씨를 설명합니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "저녁이 되면 날씨가 다시 잠잠해진다.",
+      "아침에는 바람이 차갑게 느껴진다.",
+      "필자는 봄 날씨를 싫어한다.",
+      "학생들은 우산을 가지고 다니지 않는다."
+     ],
+     "x": "in the evening, everything turns calm again."
+    },
+    {
+     "q": "밑줄 친 문장에서 grow의 뜻은?",
+     "a": [
+      "~하게 되다",
+      "기르다",
+      "자라다",
+      "재배하다"
+     ],
+     "x": "grow 뒤에 형용사 보어(dark)가 오면 '~하게 되다'라는 2형식 동사입니다. 구름이 어두워진다는 뜻이에요."
+    }
+   ]
+  }
  ]
 }

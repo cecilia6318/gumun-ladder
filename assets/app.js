@@ -9,8 +9,8 @@ const STAGES=[
  {k:'match',t:'짝 맞추기',d:'4판 · 실수 8번 이하',rounds:4,size:6,maxMiss:8},
  {k:'quiz',t:'최종 퀴즈',d:'25문제 중 20개 이상',n:25,pass:20,mix:{m:10,w:10,s:5}}];
 const $=s=>document.querySelector(s);
-const def=()=>({id:'',name:'',placed:false,cur:0,passed:{},voc:{},prac:{},wrong:[],tests:[],need:{},ans:0,cor:0,last:0});
-let L=[],P=null,V='login',lvSel=0,C=null,Q=null,VQ=null,VM=null,VS=null,VR=null,warn='',syncState='',loginErr='',busy=false;
+const def=()=>({id:'',name:'',placed:false,cur:0,passed:{},voc:{},prac:{},wrong:[],tests:[],need:{},syn:{},rd:{},ans:0,cor:0,last:0});
+let L=[],P=null,V='login',lvSel=0,C=null,Q=null,VQ=null,VM=null,VS=null,VR=null,RQ=null,warn='',syncState='',loginErr='',busy=false;
 let saving=Promise.resolve(),pendingSave=false;
 
 /* ---------- 저장 ---------- */
@@ -34,6 +34,13 @@ const itemById=(lv,id)=>L[lv]&&L[lv].items.find(it=>it.id===id);
 const vocabDone=lv=>P.passed[lv]==='place'||!!(P.voc[lv]&&P.voc[lv].quiz);
 const stageDone=(lv,s)=>!!(P.voc[lv]&&P.voc[lv][STAGES[s].k]);
 const stageOpen=(lv,s)=>P.passed[lv]==='place'||s===0||stageDone(lv,s-1);
+const RD=lv=>L[lv].readings||[];
+const rdRec=(lv,id)=>(P.rd[lv]||{})[id];
+const rdOk=(lv,id)=>!!(rdRec(lv,id)&&rdRec(lv,id).ok);
+const readingDone=lv=>RD(lv).every(r=>rdOk(lv,r.id));
+const synDone=lv=>!!P.syn[lv]||!!P.passed[lv];
+function tryPass(lv){if(!P.passed[lv]&&P.syn[lv]&&readingDone(lv)){P.passed[lv]='test';if(lv+1<L.length)P.cur=Math.max(P.cur,lv+1);return true}return false}
+const RD_PASS=n=>Math.ceil(n*2/3);
 const nextStage=lv=>{for(let s=0;s<STAGES.length;s++)if(!stageDone(lv,s))return s;return -1};
 
 function nav(){const n=$('#nav');if(!P){n.innerHTML='';return}
@@ -43,7 +50,7 @@ function nav(){const n=$('#nav');if(!P){n.innerHTML='';return}
    `<span class="who">${esc(P.name)} · ${esc(P.id)}</span><button class="nb" data-act="logout">나가기</button>`+(API?`<span id="sync" class="sync">${esc(syncState)}</span>`:'')}
 const VIEWS={};
 function render(keep){nav();const y=window.scrollY;const f=VIEWS[V]||VIEWS.home;
-  $('#app').innerHTML=(warn&&!['card','test','vq','match','slides'].includes(V)?`<div class="note">${esc(warn)}</div>`:'')+f();
+  $('#app').innerHTML=(warn&&!['card','test','vq','match','slides','read'].includes(V)?`<div class="note">${esc(warn)}</div>`:'')+f();
   window.scrollTo({top:keep?y:0})}
 const rr=()=>render(true);
 
@@ -64,7 +71,7 @@ async function doLogin(name,id){loginErr='';busy=true;render();
       else throw new Error(r&&r.error)}
     catch(e){warn='기록 저장 서버에 연결하지 못했어요. 지금은 이 기기에 저장하고, 연결되면 다시 저장합니다.'}}
   let p=remote&&(!local||(+remote.last||0)>=(+local.last||0))?remote:local;
-  P=Object.assign(def(),p||{});P.id=id;P.name=name;busy=false;
+  P=Object.assign(def(),p||{});P.id=id;P.name=name;busy=false;P.syn=P.syn||{};P.rd=P.rd||{};(P.tests||[]).forEach(t=>{if(t.ok)P.syn[t.lv]=1});
   if(!p){P.last=Date.now();save();V='placeIntro'}else{saveLocal();if(API&&ok&&local&&(!remote||(+local.last||0)>(+remote.last||0)))save();V='home'}
   render()}
 
@@ -77,19 +84,20 @@ VIEWS.placeIntro=()=>`<div class="card pop"><h1>${esc(P.name)}님, 어디서부�
 VIEWS.home=()=>{const passed=Object.keys(P.passed).length,acc=P.ans?Math.round(P.cor/P.ans*100):0,cur=Math.min(P.cur,L.length-1),vd=vocabDone(cur),ns=nextStage(cur);
   const nx=L[cur].items.find(it=>it.id===nextId(cur))||L[cur].items[0];
   return `<h1>${esc(P.name)}님의 구문 사다리</h1><p class="sub">학번 ${esc(P.id)} · 지금 단계: ${cur+1}. ${esc(L[cur].title)}</p>
-<div class="card pop">${vd?`<p class="lab">다음에 읽을 문장 · ${cur+1}단계</p>${ann(nx.ch,{hide:true})}
+<div class="card pop">${vd&&synDone(cur)&&!P.passed[cur]&&!readingDone(cur)?`<p class="lab">${cur+1}단계 독해 · 지문 ${RD(cur).filter(r=>rdOk(cur,r.id)).length}/${RD(cur).length} 통과</p><p class="qm" style="margin:4px 0 12px;font-family:Newsreader,serif">${esc((RD(cur).find(r=>!rdOk(cur,r.id))||RD(cur)[0]).title)}</p>
+<div class="row"><button class="btn pri" data-act="readNext" data-lv="${cur}">독해 이어 하기</button><button class="btn" data-act="level" data-lv="${cur}">단계 보기</button></div>`:vd?`<p class="lab">다음에 읽을 문장 · ${cur+1}단계</p>${ann(nx.ch,{hide:true})}
 <div class="row" style="margin-top:12px"><button class="btn pri" data-act="practice" data-lv="${cur}">구문 학습 이어 하기</button><button class="btn" data-act="level" data-lv="${cur}">단계 보기</button></div>`:
 `<p class="lab">${cur+1}단계 어휘부터 익혀요</p><p class="qm" style="margin:4px 0 12px">${esc(STAGES[ns<0?0:ns].t)} <span class="sub" style="font-size:15px;font-weight:400">· 어휘 ${L[cur].W.length}개</span></p>
 <div class="row"><button class="btn pri" data-act="stage" data-lv="${cur}" data-s="${ns<0?0:ns}">어휘 학습 이어 하기</button><button class="btn" data-act="level" data-lv="${cur}">단계 보기</button></div>`}</div>
 <div class="stats"><div class="st"><b>${cur+1}<small style="font-size:14px"> / ${L.length}</small></b><span>현재 단계</span></div><div class="st"><b>${passed}</b><span>통과한 단계</span></div><div class="st"><b>${acc}%</b><span>구문 연습 정답률</span></div><div class="st"><b>${P.wrong.length}</b><span>오답노트 문장</span></div></div>
 ${!P.placed?`<div class="note">아직 진단 테스트를 보지 않았어요. <button class="btn sm" style="margin-left:6px" data-act="placeIntro">진단 테스트 보기</button></div>`:''}
 <h2>단계</h2><div class="ladder">${L.map((l,i)=>{const lock=i>P.cur,done=!!P.passed[i],n=pracIds(i).length,vs=STAGES.filter((_,s)=>stageDone(i,s)).length,best=Math.max(0,...P.tests.filter(t=>t.lv===i).map(t=>t.s));
-  const pill=done?`<span class="pill g">${P.passed[i]==='place'?'진단 통과':'통과 ✓'}</span>`:lock?'<span class="pill">잠김</span>':`<span class="pill b">${vocabDone(i)?'구문 학습 중':`어휘 ${vs}/5`}${best?` · 최고 ${best}/${NQ}`:''}</span>`;
+  const pill=done?`<span class="pill g">${P.passed[i]==='place'?'진단 통과':'통과 ✓'}</span>`:lock?'<span class="pill">잠김</span>':`<span class="pill b">${!vocabDone(i)?`어휘 ${vs}/5`:!synDone(i)?`구문 학습 중${best?` · 최고 ${best}/${NQ}`:''}`:`독해 ${RD(i).filter(r=>rdOk(i,r.id)).length}/${RD(i).length}`}</span>`;
   return `<button class="lv${lock?' lock':''}${done?' done':''}${i===P.cur&&!done?' now':''}" ${lock?'disabled':`data-act="level" data-lv="${i}"`}><span class="no">${i+1}</span><span><h3>${esc(l.title)}</h3><p>${esc(l.goal)}</p><span class="bar" title="어휘 ${vs}/5 · 문장 ${n}/${l.items.length}"><i style="width:${(vs/5*0.3+Math.min(1,n/l.items.length)*0.7)*100}%"></i></span></span>${pill}</button>`}).join('')}</div>`};
 
 /* ---------- 단계 화면 ---------- */
 VIEWS.level=()=>{const lv=lvSel,l=L[lv],n=pracIds(lv).length,need=P.need[lv]||0,done=!!P.passed[lv],vd=vocabDone(lv);
-  const can=vd&&n>=PRAC_MIN&&!need,why=!vd?'어휘 최종 퀴즈를 통과하면 구문 학습이 열려요.':n<PRAC_MIN?`문장을 ${PRAC_MIN}개 이상 학습하면 통과 테스트를 볼 수 있어요 (지금 ${n}개).`:need?`지난 테스트를 통과하지 못했어요. 문장 ${need}개를 더 학습하면 다시 도전할 수 있어요.`:`${NQ}문제 중 ${PASS}문제 이상 맞히면 통과, 다음 단계가 열려요.`;
+  const can=vd&&n>=PRAC_MIN&&!need,why=!vd?'어휘 최종 퀴즈를 통과하면 구문 학습이 열려요.':synDone(lv)?'구문 테스트를 통과했어요. 아래 독해 지문을 모두 통과하면 다음 단계가 열려요.':n<PRAC_MIN?`문장을 ${PRAC_MIN}개 이상 학습하면 통과 테스트를 볼 수 있어요 (지금 ${n}개).`:need?`지난 테스트를 통과하지 못했어요. 문장 ${need}개를 더 학습하면 다시 도전할 수 있어요.`:`${NQ}문제 중 ${PASS}문제 이상 맞히면 통과, 다음 단계가 열려요.`;
   const tests=P.tests.filter(t=>t.lv===lv).slice(-5).reverse();
   return `<p class="lab">${lv+1}단계</p><h1>${esc(l.title)}</h1><p class="sub">${esc(l.goal)}</p>
 <div class="sec"><span class="num">1</span><h2>어휘 익히기 <span class="sub" style="font-size:15px;font-weight:400">· ${l.W.length}개</span></h2></div>
@@ -99,11 +107,15 @@ VIEWS.level=()=>{const lv=lvSel,l=L[lv],n=pracIds(lv).length,need=P.need[lv]||0,
 <div class="sec"><span class="num">2</span><h2>구문 학습</h2></div>
 <div class="${vd?'':'locked'}"><div class="card" style="margin-top:8px"><p class="lab">읽기 요령</p><p style="margin:0">${esc(l.tip)}</p>${legend(roleSet(lv))}</div>
 <div class="row" style="margin:18px 0"><button class="btn pri" data-act="practice" data-lv="${lv}" ${vd?'':'disabled'}>${n<l.items.length?'다음 문장 학습':'복습하기 (무작위)'}</button>
-<button class="btn" data-act="testStart" data-lv="${lv}" ${can?'':'disabled'}>${done&&P.passed[lv]==='test'?'테스트 다시 보기':'통과 테스트'}</button></div>
+<button class="btn" data-act="testStart" data-lv="${lv}" ${can?'':'disabled'}>${synDone(lv)?'구문 테스트 다시 보기':'구문 통과 테스트'}</button></div>
 <p class="sub">${esc(why)}</p>
 ${tests.length?`<p class="lab">최근 테스트</p><p class="sub">${tests.map(t=>`${t.s}/${t.n}${t.ok?' 통과':''}`).join(' · ')}</p>`:''}
 <h2>이 단계의 문장 ${n}/${l.items.length}</h2><div class="list">${l.items.map(it=>{const did=pracIds(lv).includes(it.id),w=P.wrong.includes(wkey(lv,it.id));
-  return `<button class="li" data-act="practice" data-lv="${lv}" data-id="${esc(it.id)}" ${vd?'':'disabled'}><span class="ck2">${did?'✓':''}</span><span class="en2">${esc(it.en)}</span>${w?'<span class="pill r">오답</span>':''}</button>`}).join('')}</div></div>`};
+  return `<button class="li" data-act="practice" data-lv="${lv}" data-id="${esc(it.id)}" ${vd?'':'disabled'}><span class="ck2">${did?'✓':''}</span><span class="en2">${esc(it.en)}</span>${w?'<span class="pill r">오답</span>':''}</button>`}).join('')}</div></div>
+${RD(lv).length?`<div class="sec"><span class="num">3</span><h2>독해 <span class="sub" style="font-size:15px;font-weight:400">· 지문 ${RD(lv).length}개</span></h2></div>
+<p class="sub" style="margin:4px 0 0">${synDone(lv)?`지문마다 ${RD_PASS(3)}문제 이상 맞히면 통과예요. ${P.passed[lv]?'':'모든 지문을 통과하면 다음 단계가 열려요.'}`:'구문 통과 테스트를 통과하면 독해가 열려요.'}</p>
+<div class="list" style="margin-top:12px">${RD(lv).map((r,i)=>{const rec=rdRec(lv,r.id),open=synDone(lv);
+  return `<button class="li" data-act="readStart" data-lv="${lv}" data-r="${i}" ${open?'':'disabled'} style="${open?'':'opacity:.55'}"><span class="ck2">${rec&&rec.ok?'✓':''}</span><span class="en2">${i+1}. ${esc(r.title)}</span>${rec?`<span class="pill ${rec.ok?'g':'r'}">${rec.ok?'통과':'다시 도전'} · 최고 ${rec.best}/${rec.n}</span>`:open?'<span class="pill b">시작</span>':'<span class="pill">잠김</span>'}</button>`}).join('')}</div>`:''}`};
 function nextId(lv){const p=pracIds(lv),items=L[lv].items;const f=items.find(it=>!p.includes(it.id));if(f)return f.id;
   const w=items.filter(it=>P.wrong.includes(wkey(lv,it.id)));const pool=w.length?w:items;return pool[Math.random()*pool.length|0].id}
 
@@ -219,7 +231,7 @@ function endTest(){const res={kind:Q.kind};
     P.placed=true;for(const k in P.passed)if(P.passed[k]==='place')delete P.passed[k];for(let j=0;j<start;j++)if(!P.passed[j])P.passed[j]='place';P.cur=Math.max(P.cur,start);res.per=per;res.start=start}
   else{const ok=Q.score>=PASS;P.tests.push({lv:Q.lv,s:Q.score,n:Q.list.length,ok,at:Date.now()});if(P.tests.length>60)P.tests=P.tests.slice(-60);
     Q.list.filter(q=>!q.ok).forEach(q=>{const k=wkey(q.lv,q.id);if(!P.wrong.includes(k))P.wrong.push(k)});
-    if(ok){P.passed[Q.lv]='test';P.need[Q.lv]=0;if(Q.lv+1<L.length)P.cur=Math.max(P.cur,Q.lv+1)}else P.need[Q.lv]=RETRY;
+    if(ok){P.syn[Q.lv]=1;P.need[Q.lv]=0;res.lvPass=tryPass(Q.lv)||!!P.passed[Q.lv];res.rdLeft=RD(Q.lv).filter(r=>!rdOk(Q.lv,r.id)).length}else P.need[Q.lv]=RETRY;
     Object.assign(res,{lv:Q.lv,s:Q.score,n:Q.list.length,ok,wrong:Q.list.filter(q=>!q.ok).length})}
   save();Q.res=res;V='result';render()}
 VIEWS.result=()=>{const r=Q.res;
@@ -228,9 +240,29 @@ VIEWS.result=()=>{const r=Q.res;
 <div class="row" style="margin-top:18px"><button class="btn pri" data-act="level" data-lv="${r.start}">${r.start+1}단계로 가기</button></div></div>`;
   const last=r.lv+1>=L.length;
   return `<div class="card pop" style="text-align:center"><p class="lab">${r.lv+1}단계 통과 테스트</p><div class="big" style="color:var(${r.ok?'--ok':'--red'})">${r.s}<span style="font-size:.45em;color:var(--mute)"> / ${r.n}</span></div>
-<h1 style="margin-top:12px">${r.ok?(last?'마지막 단계까지 통과했어요!':'통과! 다음 단계가 열렸어요'):'조금만 더 연습해요'}</h1>
+<h1 style="margin-top:12px">${r.ok?(!r.lvPass?`구문 통과! 이제 독해 ${r.rdLeft}개가 남았어요`:last?'마지막 단계까지 통과했어요!':'통과! 다음 단계가 열렸어요'):'조금만 더 연습해요'}</h1>
 <p class="sub">${r.ok?(r.wrong?`틀린 ${r.wrong}문장은 오답노트에 담았어요.`:'한 문제도 틀리지 않았어요.'):`통과 기준은 ${PASS}문제예요. 틀린 ${r.wrong}문장을 오답노트에 담았어요. 이 단계 문장을 ${RETRY}개 더 학습하면 다시 도전할 수 있어요.`}</p>
-<div class="row" style="justify-content:center">${r.ok&&!last?`<button class="btn pri" data-act="level" data-lv="${r.lv+1}">${r.lv+2}단계로 (어휘부터)</button>`:''}${!r.ok?`<button class="btn pri" data-act="review">오답 복습하기</button><button class="btn" data-act="practice" data-lv="${r.lv}">이 단계 더 학습</button>`:''}<button class="btn" data-act="home">사다리로</button></div></div>`};
+<div class="row" style="justify-content:center">${r.ok&&!r.lvPass?`<button class="btn pri" data-act="readNext" data-lv="${r.lv}">독해 하러 가기</button>`:''}${r.ok&&r.lvPass&&!last?`<button class="btn pri" data-act="level" data-lv="${r.lv+1}">${r.lv+2}단계로 (어휘부터)</button>`:''}${!r.ok?`<button class="btn pri" data-act="review">오답 복습하기</button><button class="btn" data-act="practice" data-lv="${r.lv}">이 단계 더 학습</button>`:''}<button class="btn" data-act="home">사다리로</button></div></div>`};
+
+/* ---------- 독해 ---------- */
+const passageHtml=t=>esc(t).replace(/\{\{([\s\S]*?)\}\}/g,'<u class="ul">$1</u>');
+function startRead(lv,i){const r=RD(lv)[i];if(!r)return;RQ={lv,i,pos:0,score:0,done:false,list:r.qs.map(q=>({o:shuf([0,1,2,3]),ans:null}))};V='read';render()}
+VIEWS.read=()=>{const r=RD(RQ.lv)[RQ.i],n=r.qs.length,need=RD_PASS(n);
+  const head=`<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${RQ.lv+1}단계 독해 · 지문 ${RQ.i+1}/${RD(RQ.lv).length} · ${need}/${n} 이상 통과</p><button class="btn sm" data-act="level" data-lv="${RQ.lv}">나가기</button></div>
+<div class="card" style="margin-top:10px"><p class="lab">${esc(r.title)}</p><p class="passage">${passageHtml(r.text)}</p></div>`;
+  if(RQ.done){const ok=RQ.score>=need,nx=RD(RQ.lv).findIndex(x=>!rdOk(RQ.lv,x.id));
+    return head+`<div class="card pop" style="margin-top:12px;text-align:center"><div class="big" style="color:var(${ok?'--ok':'--red'})">${RQ.score}<span style="font-size:.45em;color:var(--mute)"> / ${n}</span></div>
+<h1 style="margin-top:10px">${ok?(RQ.lvPass?(RQ.lv+1>=L.length?'모든 단계를 통과했어요!':'독해 통과! 다음 단계가 열렸어요'):'통과!'):'한 번 더 읽고 도전해요'}</h1>
+<p class="sub">${ok?(RQ.lvPass?'':nx>=0?`남은 지문 ${RD(RQ.lv).filter(x=>!rdOk(RQ.lv,x.id)).length}개를 마저 통과해요.`:''):`${need}문제 이상 맞히면 통과예요. 밑줄 친 문장의 구조를 다시 살펴보세요.`}</p>
+<div class="row" style="justify-content:center">${!ok?`<button class="btn pri" data-act="readStart" data-lv="${RQ.lv}" data-r="${RQ.i}">다시 풀기</button>`:''}${ok&&!RQ.lvPass&&nx>=0?`<button class="btn pri" data-act="readStart" data-lv="${RQ.lv}" data-r="${nx}">다음 지문</button>`:''}${ok&&RQ.lvPass&&RQ.lv+1<L.length?`<button class="btn pri" data-act="level" data-lv="${RQ.lv+1}">${RQ.lv+2}단계로 (어휘부터)</button>`:''}<button class="btn" data-act="level" data-lv="${RQ.lv}">단계로</button></div></div>`}
+  const q=r.qs[RQ.pos],st=RQ.list[RQ.pos],done=st.ans!==null;
+  return head+`<div class="steps" style="margin-top:14px" aria-hidden="true">${RQ.list.map(x=>`<span class="${x.ans!==null?(x.ans===0?'on':'x'):''}"></span>`).join('')}</div>
+<div class="card"><p class="lab">문제 ${RQ.pos+1}/${n}</p><p class="qq" style="margin-top:0">${esc(q.q)}</p>
+<div class="opts">${st.o.map(o=>`<button class="opt${done?(o===0?' ok':o===st.ans?' no':''):''}" data-act="rAns" data-o="${o}" ${done?'disabled':''}>${esc(q.a[o])}</button>`).join('')}</div>
+${done?`<div class="ex"><b class="${st.ans===0?'o':'x'}">${st.ans===0?'정답!':'아쉬워요.'}</b> ${esc(q.x)}</div><button class="btn pri" data-act="rNext">${RQ.pos+1<n?'다음 문제':'결과 보기'}</button>`:''}</div>`};
+function endRead(){const r=RD(RQ.lv)[RQ.i],n=r.qs.length,ok=RQ.score>=RD_PASS(n);P.rd[RQ.lv]=P.rd[RQ.lv]||{};const prev=P.rd[RQ.lv][r.id]||{};
+  P.rd[RQ.lv][r.id]={ok:!!prev.ok||ok,best:Math.max(prev.best||0,RQ.score),n,tries:(prev.tries||0)+1,at:Date.now()};
+  RQ.lvPass=ok&&tryPass(RQ.lv);RQ.done=true;save();render()}
 
 /* ---------- 오답노트 ---------- */
 const wrongList=()=>P.wrong.map(k=>{const [lv,id]=k.split(':');return[+lv,id]}).filter(([lv,id])=>itemById(lv,id));
@@ -277,6 +309,10 @@ const A={
  tOrder(){const q=Q.list[Q.pos],ch=itemById(q.lv,q.id).ch;q.ans=q.pick.slice();grade(q,q.pick.every((k,j)=>ch[k].en===ch[j].en))},
  tNext(){if(Q.pos+1<Q.list.length){Q.pos++;render()}else endTest()},
  review(){V='review';render()},
+ readStart(d){const lv=Math.min(+d.lv,P.cur);if(!synDone(lv))return;startRead(lv,+d.r)},
+ readNext(d){const lv=Math.min(+d.lv,P.cur);const i=RD(lv).findIndex(r=>!rdOk(lv,r.id));if(i<0){lvSel=lv;V='level';render()}else startRead(lv,i)},
+ rAns(d){const st=RQ.list[RQ.pos];if(st.ans!==null)return;st.ans=+d.o;if(st.ans===0)RQ.score++;rr()},
+ rNext(){if(RQ.pos+1<RQ.list.length){RQ.pos++;rr()}else endRead()},
  reviewStart(){const ws=shuf(wrongList());if(ws.length)startCard(ws[0][0],ws[0][1],'review',ws.slice(1))},
  reviewOne(d){startCard(+d.lv,d.id,'review',[])}
 };

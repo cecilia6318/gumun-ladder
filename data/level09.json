@@ -440,5 +440,118 @@
    ],
    "x": "only to-v: 결과를 나타내며 주로 실망스러운 결과에 씁니다."
   }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "A Small Act of Kindness",
+   "text": "Walking home in the rain, I saw an old man standing at the bus stop without an umbrella. Although I was in a hurry, I gave him mine. He looked surprised to receive it. {{Having no umbrella myself, I ran all the way home.}} When I got home, I was wet but happy. The next week, the man came to my school to return the umbrella, only to find that I was absent that day. He left it with a thank-you note.",
+   "qs": [
+    {
+     "q": "이 글의 주제로 가장 알맞은 것은?",
+     "a": [
+      "우산을 건넨 작은 친절과 그에 대한 감사",
+      "비 오는 날 감기 예방법",
+      "버스 정류장의 문제점",
+      "학교에 결석한 이유"
+     ],
+     "x": "노인에게 우산을 준 친절과 노인의 감사 쪽지 이야기입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "노인은 우산을 돌려주러 학교에 왔다.",
+      "필자는 노인과 함께 버스를 탔다.",
+      "노인은 필자에게 직접 우산을 돌려주었다.",
+      "필자는 집에 도착했을 때 기분이 나빴다."
+     ],
+     "x": "the man came to my school to return the umbrella, only to find that I was absent."
+    },
+    {
+     "q": "밑줄 친 Having no umbrella myself와 뜻이 가장 가까운 것은?",
+     "a": [
+      "Because I had no umbrella myself",
+      "Although I had an umbrella",
+      "If I have no umbrella",
+      "Before I had an umbrella"
+     ],
+     "x": "분사구문이 이유를 나타냅니다. 우산을 노인에게 줘서 자신은 우산이 없었기 때문에 뛰어갔습니다."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "How to Remember Words",
+   "text": "Many students try to memorize new words by writing them again and again. Although this method works, it is not the most effective. To remember words longer, you should use them in sentences. If you learn a word in context, your brain connects it with meaning. {{Reviewed a few days later, the words stay in your memory much longer.}} So study new words in sentences, and review them before you forget them completely.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "단어는 문장 속에서 익히고 며칠 뒤 복습해야 오래 기억된다.",
+      "단어는 반복해서 쓰는 것만이 최선이다.",
+      "복습은 완전히 잊은 뒤에 해야 한다.",
+      "단어는 따로 외울 필요가 없다."
+     ],
+     "x": "마지막 문장이 요지입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "여러 번 쓰는 방법도 효과는 있다.",
+      "문맥 속 학습은 기억에 도움이 되지 않는다.",
+      "단어는 하나씩 따로 외워야 한다.",
+      "복습은 필요 없다."
+     ],
+     "x": "Although this method works, it is not the most effective."
+    },
+    {
+     "q": "밑줄 친 문장이 Reviewed(과거분사)로 시작한 이유는?",
+     "a": [
+      "단어가 '복습되는' 수동 관계이므로",
+      "과거 시제이므로",
+      "완료형이므로",
+      "명령문이므로"
+     ],
+     "x": "= When they are reviewed a few days later. 주어 the words와 수동 관계인 분사구문입니다."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "The Marathon",
+   "text": "Minsu had trained for months to run in the school marathon. On race day, he started too fast so that he could lead the group. Halfway through, he felt so tired that he almost stopped. Then he saw his friends cheering at the side of the road. {{Encouraged by their voices, he kept running until he reached the finish line.}} He did not win, but he was proud to finish the race. He learned that pacing is as important as speed.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "끝까지 달리며 속도 조절의 중요성을 배웠다.",
+      "마라톤은 빨리 출발해야 이긴다.",
+      "친구들의 응원은 방해가 된다.",
+      "민수는 마라톤에서 우승했다."
+     ],
+     "x": "마지막 문장 pacing is as important as speed가 요지입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "민수는 경기 중간에 거의 멈출 뻔했다.",
+      "민수는 마라톤에서 우승했다.",
+      "민수는 처음에 천천히 출발했다.",
+      "민수의 가족이 길가에서 응원했다."
+     ],
+     "x": "he felt so tired that he almost stopped."
+    },
+    {
+     "q": "밑줄 친 Encouraged by their voices의 의미는?",
+     "a": [
+      "친구들의 목소리에 힘을 얻어서",
+      "친구들의 목소리를 격려하면서",
+      "친구들이 목소리를 내도록",
+      "친구들의 목소리 때문에 지쳐서"
+     ],
+     "x": "민수가 '격려를 받은' 수동 관계의 분사구문으로, 이유를 나타냅니다."
+    }
+   ]
+  }
  ]
 }

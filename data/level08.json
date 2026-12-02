@@ -440,5 +440,118 @@
    ],
    "x": "flowers bloom in the time → in which = when."
   }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "Grandmother's Kitchen",
+   "text": "I still remember the kitchen where my grandmother cooked for our family. It was the place where everyone gathered on holidays. She always made rice cakes, which were my favorite. {{Whenever I visited, she gave me the biggest piece.}} She passed away three years ago, but the smell of rice cakes brings back the days when I sat beside her. Wherever I go, I carry those warm memories with me.",
+   "qs": [
+    {
+     "q": "이 글의 주제로 가장 알맞은 것은?",
+     "a": [
+      "할머니의 부엌에 대한 따뜻한 기억",
+      "떡 만드는 방법",
+      "명절에 가족이 다투는 이유",
+      "부엌을 꾸미는 방법"
+     ],
+     "x": "할머니와 할머니의 부엌을 그리워하는 글입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "할머니는 3년 전에 돌아가셨다.",
+      "할머니는 명절마다 만두를 만드셨다.",
+      "필자는 떡을 좋아하지 않았다.",
+      "가족들은 명절에 모이지 않았다."
+     ],
+     "x": "She passed away three years ago."
+    },
+    {
+     "q": "밑줄 친 Whenever의 뜻은?",
+     "a": [
+      "~할 때마다",
+      "~하든 상관없이 어디든",
+      "~하는 동안",
+      "~하자마자"
+     ],
+     "x": "Whenever = Every time: ~할 때마다."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "Why We Need Breaks",
+   "text": "Many students study for hours without a break, which is not effective. The brain needs time when it can rest and organize information. That is why experts recommend taking a short break every fifty minutes. {{However tired you are, a five-minute walk can refresh your mind.}} Whatever method you choose, the key is to stop before you feel exhausted. A short rest is not a waste of time but a part of studying.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "효과적으로 공부하려면 짧은 휴식을 규칙적으로 가져야 한다.",
+      "쉬지 않고 오래 공부하는 것이 가장 좋다.",
+      "휴식은 시간 낭비이다.",
+      "산책은 공부에 방해가 된다."
+     ],
+     "x": "마지막 문장 A short rest is ... a part of studying이 요지입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "전문가들은 50분마다 짧은 휴식을 권한다.",
+      "쉬지 않고 공부하는 것이 효과적이다.",
+      "휴식은 완전히 지쳤을 때만 가져야 한다.",
+      "5분 산책은 머리를 더 피곤하게 한다."
+     ],
+     "x": "experts recommend taking a short break every fifty minutes."
+    },
+    {
+     "q": "밑줄 친 However tired you are의 의미는?",
+     "a": [
+      "아무리 피곤하더라도",
+      "그러나 너는 피곤하다",
+      "얼마나 피곤한지",
+      "피곤할 때마다"
+     ],
+     "x": "However + 형용사 + S + V = 아무리 ~하더라도 (No matter how)."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "A Trip to Tongyeong",
+   "text": "Last summer, my family visited Tongyeong, which is a port city in the south of Korea. We stayed at a small hotel where we could see the sea from our window. In the morning, we went to the fish market, where fishermen were selling the day's catch. {{The moment when the sun rose over the islands was unforgettable.}} Whoever visits Tongyeong should try the fresh seafood there. I want to go back someday.",
+   "qs": [
+    {
+     "q": "이 글의 제목으로 가장 알맞은 것은?",
+     "a": [
+      "남쪽 항구 도시 통영 여행",
+      "생선 손질하는 방법",
+      "호텔 예약 요령",
+      "섬에서 길을 잃은 이야기"
+     ],
+     "x": "가족과 함께한 통영 여행 이야기입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "숙소 창문으로 바다를 볼 수 있었다.",
+      "필자의 가족은 겨울에 통영에 갔다.",
+      "어시장은 저녁에만 열렸다.",
+      "필자는 다시 가고 싶지 않다."
+     ],
+     "x": "We stayed at a small hotel where we could see the sea from our window."
+    },
+    {
+     "q": "밑줄 친 문장에서 when이 꾸미는 말은?",
+     "a": [
+      "The moment",
+      "the sun",
+      "the islands",
+      "unforgettable"
+     ],
+     "x": "관계부사 when이 시간을 나타내는 선행사 The moment를 꾸밉니다. 문장의 동사는 was입니다."
+    }
+   ]
+  }
  ]
 }

@@ -440,5 +440,118 @@
    ],
    "x": "drive + O + 형용사: ~을 …한 상태로 몰아가다. me = crazy."
   }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "The Dream Book",
+   "text": "Last month, my best friend Yuna gave me a special gift. It was a small notebook. She had painted its cover blue and named it 'Dream Book.' On the first page, she wrote me a short letter. {{Her words made me really happy.}} She told me to write down one dream every day. I found the idea a little strange at first, but now I keep the notebook on my desk. It shows me what I really want in my life.",
+   "qs": [
+    {
+     "q": "이 글의 주제로 가장 알맞은 것은?",
+     "a": [
+      "친구에게 받은 '꿈 노트' 선물",
+      "노트를 예쁘게 꾸미는 방법",
+      "친구와 다툰 경험",
+      "일기를 쓰지 않는 이유"
+     ],
+     "x": "친구 유나가 준 Dream Book과 그것이 필자에게 준 의미를 다룹니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "유나는 노트 첫 장에 짧은 편지를 썼다.",
+      "노트 표지는 빨간색이었다.",
+      "필자는 노트를 가방 속에 넣어 둔다.",
+      "유나는 매주 꿈을 하나씩 쓰라고 했다."
+     ],
+     "x": "On the first page, she wrote me a short letter. 표지는 파란색, 노트는 책상 위, 꿈은 매일 쓰라고 했습니다."
+    },
+    {
+     "q": "밑줄 친 문장은 몇 형식인가요?",
+     "a": [
+      "5형식",
+      "4형식",
+      "3형식",
+      "2형식"
+     ],
+     "x": "me = happy 관계이므로 happy는 목적격보어입니다. make + O + 형용사 = 5형식."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "The School Garden",
+   "text": "Our school has a small garden behind the library. Last spring, our science teacher gave each class a corner of it. My class planted tomatoes and lettuce. We watered the plants every morning and kept the soil wet. In June, we picked the first tomatoes. {{The cafeteria cooks made us a fresh salad with our vegetables.}} Everyone found the salad delicious. The garden taught us an important lesson: good food needs time and care.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "텃밭 활동을 통해 좋은 음식에는 시간과 정성이 필요함을 배웠다.",
+      "학교 급식은 항상 맛이 없다.",
+      "토마토는 기르기 매우 어렵다.",
+      "과학 수업은 교실에서만 해야 한다."
+     ],
+     "x": "마지막 문장 good food needs time and care가 글의 요지입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "학생들은 매일 아침 식물에 물을 주었다.",
+      "텃밭은 체육관 뒤에 있다.",
+      "필자의 반은 감자를 심었다.",
+      "첫 토마토는 4월에 땄다."
+     ],
+     "x": "We watered the plants every morning. 텃밭은 도서관 뒤, 토마토와 상추를 심었고, 6월에 땄습니다."
+    },
+    {
+     "q": "밑줄 친 문장을 3형식으로 바꿀 때 빈칸에 알맞은 말은? The cafeteria cooks made a fresh salad ___ us.",
+     "a": [
+      "for",
+      "to",
+      "of",
+      "with"
+     ],
+     "x": "make(만들어 주다)는 3형식으로 바꿀 때 for를 씁니다. us는 간접목적어, a fresh salad는 직접목적어입니다."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "The Hero Driver",
+   "text": "Mr. Park works as a bus driver in our town. One snowy evening, an old woman fell on the icy road near his bus stop. Mr. Park stopped the bus and helped her. He kept her warm with his coat until the ambulance arrived. The next day, the local newspaper told his story. {{People in our town now call him 'the hero driver.'}} But Mr. Park only smiles and says, 'Anyone would do the same thing.'",
+   "qs": [
+    {
+     "q": "이 글의 제목으로 가장 알맞은 것은?",
+     "a": [
+      "버스 기사 박 씨의 따뜻한 선행",
+      "눈길 운전을 조심하는 법",
+      "신문 기자가 되는 꿈",
+      "버스 정류장을 옮긴 이유"
+     ],
+     "x": "넘어진 할머니를 도운 버스 기사 박 씨의 이야기입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "박 씨는 구급차가 올 때까지 할머니를 코트로 따뜻하게 해 주었다.",
+      "사고는 맑은 아침에 일어났다.",
+      "박 씨는 할머니를 두고 떠났다.",
+      "박 씨는 영웅이라는 말에 크게 자랑했다."
+     ],
+     "x": "He kept her warm with his coat until the ambulance arrived."
+    },
+    {
+     "q": "밑줄 친 문장에서 'the hero driver'의 문장 성분은?",
+     "a": [
+      "목적격보어",
+      "간접목적어",
+      "주격보어",
+      "수식어"
+     ],
+     "x": "him = the hero driver 관계입니다. call + O + 명사 = 5형식이며 목적격보어입니다."
+    }
+   ]
+  }
  ]
 }

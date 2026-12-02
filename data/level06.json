@@ -440,5 +440,118 @@
    ],
    "x": "감정을 일으키는 쪽은 현재분사(boring), 느끼는 쪽은 과거분사(bored)."
   }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "The Lemonade Boy",
+   "text": "On hot summer days, a boy selling lemonade sits at the corner near my house. The sign written in colorful letters says, 'Fresh lemonade, 500 won.' The money collected at his stand goes to an animal shelter. People passing by often stop to buy a cup. {{He told me that he has a plan to build a small house for stray cats.}} Seeing a young boy with such a warm heart, I always buy two cups instead of one.",
+   "qs": [
+    {
+     "q": "이 글의 주제로 가장 알맞은 것은?",
+     "a": [
+      "동물을 돕기 위해 레모네이드를 파는 소년",
+      "레모네이드 만드는 방법",
+      "여름철 건강 관리",
+      "길고양이의 위험성"
+     ],
+     "x": "판매 수익을 동물 보호소에 보내는 소년의 이야기입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "판매 수익은 동물 보호소로 간다.",
+      "레모네이드 한 잔은 1,000원이다.",
+      "소년은 겨울에만 레모네이드를 판다.",
+      "필자는 항상 한 잔만 산다."
+     ],
+     "x": "The money collected at his stand goes to an animal shelter."
+    },
+    {
+     "q": "밑줄 친 문장에서 to build ~가 꾸미는 말은?",
+     "a": [
+      "a plan",
+      "He",
+      "me",
+      "stray cats"
+     ],
+     "x": "a plan to build ~: '~을 지을 계획'으로 명사를 꾸미는 to부정사입니다."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "A Letter in a Book",
+   "text": "Last week, I borrowed an old book from the library. Inside, I found a letter written about thirty years ago. It was from a girl living in a small village to her friend in the city. She described the river running past her house and the stars shining over the fields. {{The letter, full of simple joy, made me think about my busy life.}} I put it back in the book for the next reader to find.",
+   "qs": [
+    {
+     "q": "이 글의 제목으로 가장 알맞은 것은?",
+     "a": [
+      "책 속에서 발견한 오래된 편지",
+      "도서관 이용 규칙",
+      "도시 생활의 장점",
+      "편지 쓰는 법"
+     ],
+     "x": "빌린 책에서 30년 전 편지를 발견한 경험입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "편지는 시골 소녀가 도시의 친구에게 쓴 것이다.",
+      "필자는 서점에서 책을 샀다.",
+      "편지는 약 3년 전에 쓰였다.",
+      "필자는 편지를 집에 보관했다."
+     ],
+     "x": "It was from a girl living in a small village to her friend in the city."
+    },
+    {
+     "q": "밑줄 친 문장의 동사는?",
+     "a": [
+      "made",
+      "full",
+      "think",
+      "joy"
+     ],
+     "x": "full of simple joy는 The letter를 보충 설명하는 형용사구입니다. 문장의 동사는 made입니다."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "Bored or Tired?",
+   "text": "Many students say that their classes are boring. But are the classes really boring, or are the students bored for other reasons? Think about a student sleeping only five hours a night. Even a lesson filled with fun activities can feel long and dull to him. {{The problem in such cases is not the lesson itself but the tired student sitting in the classroom.}} So before calling a class boring, check your own condition first.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "수업이 지루하다고 느껴지면 먼저 자신의 상태를 점검해야 한다.",
+      "지루한 수업은 모두 교사 책임이다.",
+      "잠을 적게 자면 집중력이 좋아진다.",
+      "재미있는 활동은 수업에 필요 없다."
+     ],
+     "x": "마지막 문장 check your own condition first가 요지입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "재미있는 활동이 많은 수업도 피곤한 학생에게는 지루할 수 있다.",
+      "필자는 수업을 바꾸라고 주장한다.",
+      "잠을 적게 자면 수업이 더 재미있다.",
+      "모든 학생이 수업을 좋아한다."
+     ],
+     "x": "Even a lesson filled with fun activities can feel long and dull to him."
+    },
+    {
+     "q": "밑줄 친 문장에서 sitting in the classroom이 꾸미는 말은?",
+     "a": [
+      "the tired student",
+      "the lesson",
+      "the problem",
+      "such cases"
+     ],
+     "x": "현재분사구 sitting in the classroom이 앞의 명사 the tired student를 꾸밉니다."
+    }
+   ]
+  }
  ]
 }

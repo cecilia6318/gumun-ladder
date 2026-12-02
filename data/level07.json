@@ -440,5 +440,118 @@
    ],
    "x": "선행사에 all이 있으면 관계대명사로 주로 that을 쓰며, 목적격이라 생략되었습니다."
   }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "The Teacher Who Changed Me",
+   "text": "The teacher who influenced me most was my middle school art teacher, Ms. Lee. She was the first person who told me that my drawings were special. Before that, drawing was something that I did only when I was bored. {{What she gave me was not just praise but confidence.}} Now I am in an art club whose members meet every Friday. I hope I can be someone who encourages others like she did.",
+   "qs": [
+    {
+     "q": "이 글의 주제로 가장 알맞은 것은?",
+     "a": [
+      "나에게 자신감을 준 중학교 미술 선생님",
+      "미술 동아리 가입 방법",
+      "그림을 잘 그리는 비법",
+      "지루할 때 할 수 있는 일"
+     ],
+     "x": "필자에게 영향을 준 이 선생님에 대한 글입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "필자는 매주 금요일에 모이는 미술 동아리에 있다.",
+      "이 선생님은 고등학교 음악 선생님이다.",
+      "필자는 원래 그림 그리기를 가장 좋아했다.",
+      "이 선생님은 필자의 그림을 비판했다."
+     ],
+     "x": "Now I am in an art club whose members meet every Friday."
+    },
+    {
+     "q": "밑줄 친 What she gave me의 의미는?",
+     "a": [
+      "그녀가 나에게 준 것",
+      "그녀가 나에게 무엇을 주었는가?",
+      "그녀가 나에게 주었다는 것",
+      "그녀에게 준 사람"
+     ],
+     "x": "관계대명사 what = the thing which, '~한 것'입니다."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "A Shop for Old Things",
+   "text": "There is a small shop in my neighborhood that sells only used things. The owner, whom everyone calls Grandpa Kim, repairs old radios and lamps that people throw away. The prices are low, and the items work perfectly. {{The customers who visit the shop say that each item has a story.}} Grandpa Kim believes that what is old is not always useless. His shop reminds us that we can reduce waste by reusing things.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "중고 물건을 고쳐 파는 가게가 재사용의 가치를 일깨운다.",
+      "새 물건을 사는 것이 더 경제적이다.",
+      "낡은 라디오는 고칠 수 없다.",
+      "동네 가게는 가격이 비싸다."
+     ],
+     "x": "마지막 문장에서 재사용으로 쓰레기를 줄일 수 있다고 말합니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "가게 주인은 버려진 라디오와 램프를 고친다.",
+      "가게는 새 물건만 판다.",
+      "물건 가격이 비싸다.",
+      "고친 물건은 잘 작동하지 않는다."
+     ],
+     "x": "repairs old radios and lamps that people throw away."
+    },
+    {
+     "q": "밑줄 친 문장 전체의 동사는?",
+     "a": [
+      "say",
+      "visit",
+      "has",
+      "who"
+     ],
+     "x": "who visit the shop은 The customers를 꾸미는 관계절이고, 문장의 동사는 say입니다."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "Sarah's Bench",
+   "text": "In the park near my school, there is a wooden bench that has a small metal sign. The sign says, 'For Sarah, who loved this view.' I don't know who Sarah was, but I often sit on the bench that her family left for her. {{The view that she loved is still beautiful, especially at sunset.}} Sometimes I think about the people who will sit here after me. Maybe they will wonder about Sarah, too.",
+   "qs": [
+    {
+     "q": "이 글의 주제로 가장 알맞은 것은?",
+     "a": [
+      "공원 벤치에 남겨진 누군가의 추억",
+      "공원 벤치를 만드는 방법",
+      "해 질 녘 사진 찍는 법",
+      "학교 근처 공원의 문제점"
+     ],
+     "x": "사라를 기리는 벤치와 그 벤치에서 필자가 느끼는 생각입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "벤치에는 작은 금속 표지판이 붙어 있다.",
+      "필자는 사라를 개인적으로 알았다.",
+      "벤치는 필자의 가족이 만들었다.",
+      "필자는 그 벤치에 거의 앉지 않는다."
+     ],
+     "x": "there is a wooden bench that has a small metal sign."
+    },
+    {
+     "q": "밑줄 친 문장의 that을 생략할 수 있을까요?",
+     "a": [
+      "생략할 수 있다 (목적격 관계대명사)",
+      "생략할 수 없다 (주격 관계대명사)",
+      "what으로 바꿔야 한다",
+      "접속사이므로 생략할 수 없다"
+     ],
+     "x": "that은 loved의 목적어 역할을 하는 목적격 관계대명사라 생략할 수 있습니다."
+    }
+   ]
+  }
  ]
 }

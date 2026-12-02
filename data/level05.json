@@ -440,5 +440,118 @@
    ],
    "x": "조동사 + be + p.p. = 조동사의 수동태."
   }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "The Old Stone Bridge",
+   "text": "The stone bridge in my hometown was built about two hundred years ago. It has been used by villagers ever since. Last year, part of the bridge was damaged by a heavy flood. Many people thought it would be replaced by a new one. However, the villagers wanted to keep it. {{The bridge has been carefully repaired, and it is still crossed by hundreds of people every day.}} It must have been loved by many generations.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "마을 사람들은 오래된 돌다리를 새로 짓는 대신 고쳐서 지켰다.",
+      "홍수로 마을이 모두 사라졌다.",
+      "새 다리가 옛 다리보다 튼튼하다.",
+      "돌다리는 아무도 사용하지 않는다."
+     ],
+     "x": "다리를 교체하지 않고 수리해 계속 쓰고 있다는 내용입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "다리는 작년 홍수로 일부가 손상되었다.",
+      "다리는 약 100년 전에 지어졌다.",
+      "다리는 새 다리로 교체되었다.",
+      "지금은 아무도 다리를 건너지 않는다."
+     ],
+     "x": "part of the bridge was damaged by a heavy flood."
+    },
+    {
+     "q": "밑줄 친 문장에서 has been repaired의 형태는?",
+     "a": [
+      "현재완료 수동태",
+      "과거 수동태",
+      "현재완료 진행",
+      "미래완료"
+     ],
+     "x": "have/has been + p.p. = 현재완료 수동태(~되었다, 그래서 지금 고쳐진 상태)."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "The Missed Concert",
+   "text": "Jiho had practiced the piano for months for the school concert. On the day of the concert, he woke up late because his alarm hadn't gone off. By the time he arrived, the concert had already started. His name had been called twice. He felt terrible. {{'I should have checked my alarm,' he said.}} His teacher told him that he could play at the next concert. Jiho has been practicing even harder since then.",
+   "qs": [
+    {
+     "q": "이 글의 제목으로 가장 알맞은 것은?",
+     "a": [
+      "알람 때문에 놓친 연주회",
+      "피아노를 빨리 배우는 법",
+      "학교 연주회의 역사",
+      "좋은 알람 시계 고르기"
+     ],
+     "x": "알람이 울리지 않아 연주회에 늦은 지호의 이야기입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "지호가 도착했을 때 연주회는 이미 시작되었다.",
+      "지호는 연습을 거의 하지 않았다.",
+      "지호의 이름은 한 번도 불리지 않았다.",
+      "선생님은 다음 연주회에 설 수 없다고 했다."
+     ],
+     "x": "By the time he arrived, the concert had already started."
+    },
+    {
+     "q": "밑줄 친 should have checked의 의미는?",
+     "a": [
+      "확인했어야 했는데 (하지 않았다)",
+      "확인했음에 틀림없다",
+      "확인했을지도 모른다",
+      "확인할 수 있었다"
+     ],
+     "x": "should have p.p. = 과거에 하지 않은 일에 대한 후회입니다."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "Lost on the Subway",
+   "text": "Every day, many items are left behind on subway trains in big cities. Umbrellas are lost most often, but phones, bags, and even musical instruments are also found. The items are kept at a lost-and-found center for a certain period. If they are not picked up, they may be given to charities. {{Some of the lost items must have been very important to their owners.}} So if you lose something on the subway, you had better contact the center right away.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "지하철에서 물건을 잃어버리면 바로 분실물 센터에 연락하는 것이 좋다.",
+      "지하철에는 우산을 가지고 타면 안 된다.",
+      "분실물은 모두 주인에게 돌아간다.",
+      "악기는 지하철에 가지고 탈 수 없다."
+     ],
+     "x": "마지막 문장 you had better contact the center right away가 요지입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "찾아가지 않은 물건은 자선 단체에 기부될 수 있다.",
+      "가장 자주 잃어버리는 물건은 휴대전화이다.",
+      "분실물은 기한 없이 영원히 보관된다.",
+      "악기는 분실물 센터에 보관되지 않는다."
+     ],
+     "x": "If they are not picked up, they may be given to charities."
+    },
+    {
+     "q": "밑줄 친 must have been의 의미는?",
+     "a": [
+      "~였음에 틀림없다 (과거에 대한 강한 추측)",
+      "~였어야 했다",
+      "~였을 리가 없다",
+      "~해야 한다"
+     ],
+     "x": "must have p.p. = 과거 일에 대한 강한 추측입니다."
+    }
+   ]
+  }
  ]
 }

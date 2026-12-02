@@ -440,5 +440,118 @@
    ],
    "x": "Nothing + 비교급 + than = 최상급의 의미."
   }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "title": "If Animals Could Talk",
+   "text": "If animals could talk, what would they tell us? Perhaps a dog would ask its owner for a longer walk. Birds might complain about the noise of the city. {{Never have humans had a better chance to understand nature than now.}} Still, we often act as if we were the only ones living on Earth. The fact that animals cannot speak does not mean that they have nothing to say. It is we who must learn to listen.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "말하지 못하는 동물의 입장에 귀 기울여야 한다.",
+      "동물은 사람에게 할 말이 없다.",
+      "도시는 새에게 가장 좋은 곳이다.",
+      "개는 산책을 싫어한다."
+     ],
+     "x": "마지막 문장 It is we who must learn to listen이 요지입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "필자는 인간이 지구에 사는 유일한 존재처럼 행동한다고 지적한다.",
+      "필자는 동물이 할 말이 없다고 생각한다.",
+      "새들은 도시의 소음을 좋아할 것이다.",
+      "인간은 자연을 이해할 기회가 전혀 없다."
+     ],
+     "x": "we often act as if we were the only ones living on Earth."
+    },
+    {
+     "q": "밑줄 친 문장에서 have humans로 어순이 바뀐 이유는?",
+     "a": [
+      "부정어 Never가 문장 맨 앞에 와서 도치되었으므로",
+      "의문문이므로",
+      "가정법이므로",
+      "강조 구문이므로"
+     ],
+     "x": "부정어가 문두에 오면 '조동사 + 주어' 어순이 됩니다."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "The Power of Habits",
+   "text": "The more often you repeat an action, the easier it becomes. This is how habits are formed. Not all habits are bad, of course. Reading ten pages a day may seem small, but it adds up to about twelve books a year. {{Had I started this habit earlier, I would have read twice as many books by now.}} What really matters is not the size of a habit but how long you keep it.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "작은 습관이라도 오래 지속하는 것이 중요하다.",
+      "모든 습관은 나쁘다.",
+      "책은 한 번에 많이 읽어야 한다.",
+      "습관은 크기가 가장 중요하다."
+     ],
+     "x": "마지막 문장 What really matters is ... how long you keep it이 요지입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "하루 10쪽씩 읽으면 1년에 약 12권이 된다.",
+      "모든 습관은 나쁘다.",
+      "습관의 크기가 가장 중요하다.",
+      "행동을 반복할수록 더 어려워진다."
+     ],
+     "x": "it adds up to about twelve books a year."
+    },
+    {
+     "q": "밑줄 친 Had I started와 같은 뜻은?",
+     "a": [
+      "If I had started",
+      "If I started",
+      "Because I had started",
+      "Although I started"
+     ],
+     "x": "가정법 과거완료에서 If를 생략하면 had가 주어 앞으로 갑니다."
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "Only After Losing It",
+   "text": "Only after I broke my leg did I realize how much I depended on walking. For six weeks, simple things like climbing stairs felt as hard as climbing a mountain. Nothing was more frustrating than waiting for others to help me. {{It was my classmates who carried my bag every day.}} Their kindness taught me not only patience but also gratitude. I wish I had thanked them more at that time.",
+   "qs": [
+    {
+     "q": "이 글의 요지로 가장 알맞은 것은?",
+     "a": [
+      "다리를 다친 경험으로 걷는 것의 소중함과 감사를 배웠다.",
+      "계단 오르기는 좋은 운동이다.",
+      "친구에게 도움을 받는 것은 부끄럽다.",
+      "산을 오르는 것은 매우 어렵다."
+     ],
+     "x": "다친 경험을 통해 인내와 감사를 배웠다는 글입니다."
+    },
+    {
+     "q": "글의 내용과 일치하는 것은?",
+     "a": [
+      "반 친구들이 매일 필자의 가방을 들어 주었다.",
+      "필자는 팔을 다쳤다.",
+      "필자는 3주 동안 불편을 겪었다.",
+      "필자는 친구들에게 충분히 고마움을 표현했다."
+     ],
+     "x": "It was my classmates who carried my bag every day. 6주 동안이었고, 더 고마워했으면 좋았겠다고 했습니다."
+    },
+    {
+     "q": "밑줄 친 문장의 구문은?",
+     "a": [
+      "It ~ who 강조 구문",
+      "가주어-진주어 구문",
+      "관계대명사 계속적 용법",
+      "가정법"
+     ],
+     "x": "It was와 who를 빼도 My classmates carried my bag every day라는 완전한 문장이 되므로 강조 구문입니다."
+    }
+   ]
+  }
  ]
 }
