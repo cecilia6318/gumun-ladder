@@ -9,7 +9,7 @@ const STAGES=[
  {k:'match',t:'짝 맞추기',d:'4판 · 실수 8번 이하',rounds:4,size:6,maxMiss:8},
  {k:'quiz',t:'최종 퀴즈',d:'25문제 중 20개 이상',n:25,pass:20,mix:{m:13,w:12}}];
 const $=s=>document.querySelector(s);
-const def=()=>({id:'',name:'',placed:false,cur:0,passed:{},voc:{},prac:{},wrong:[],tests:[],need:{},syn:{},rd:{},les:{},ans:0,cor:0,last:0});
+const def=()=>({id:'',name:'',placed:false,cur:0,passed:{},voc:{},prac:{},wrong:[],tests:[],need:{},syn:{},rd:{},les:{},gm:{},ans:0,cor:0,last:0});
 let L=[],P=null,V='login',lvSel=0,C=null,Q=null,VQ=null,VM=null,VS=null,VR=null,RQ=null,LQ=null,warn='',syncState='',loginErr='',busy=false;
 let saving=Promise.resolve(),pendingSave=false;
 
@@ -53,8 +53,8 @@ function nav(){const n=$('#nav');if(!P){n.innerHTML='';return}
   n.innerHTML=it.map(([v,t])=>`<button class="nb${on(v)?' on':''}" data-act="${v}">${esc(t)}</button>`).join('')+`<button class="nb${V==='pick'?' on':''}" data-act="pickView">단계 다시 선택</button>`+
    `<span class="who">${esc(P.name)} · ${esc(P.id)}</span><button class="nb" data-act="logout">나가기</button>`+(API?`<span id="sync" class="sync">${esc(syncState)}</span>`:'')}
 const VIEWS={};
-function render(keep){nav();const y=window.scrollY;const f=VIEWS[V]||VIEWS.home;
-  $('#app').innerHTML=(warn&&!['card','test','vq','match','slides','read','lesson'].includes(V)?`<div class="note">${esc(warn)}</div>`:'')+f();
+function render(keep){nav();if(V!=='game'&&typeof gStop==='function')gStop();const y=window.scrollY;const f=VIEWS[V]||VIEWS.home;
+  $('#app').innerHTML=(warn&&!['card','test','vq','match','slides','read','lesson','game'].includes(V)?`<div class="note">${esc(warn)}</div>`:'')+f();
   window.scrollTo({top:keep?y:0})}
 const rr=()=>render(true);
 
@@ -122,6 +122,7 @@ VIEWS.level=()=>{const lv=lvSel,l=L[lv],n=pracIds(lv).length,need=P.need[lv]||0,
 <p class="sub" style="margin:4px 0 0">다섯 활동을 차례로 통과하면 구문 학습이 열려요. 통과한 활동은 언제든 다시 할 수 있어요.</p>
 <div class="track">${STAGES.map((s,i)=>{const d=stageDone(lv,i),open=stageOpen(lv,i),nx=!d&&open;
   return `<button class="tk${d?' done':''}${nx?' next':''}" data-act="stage" data-lv="${lv}" data-s="${i}" ${open?'':'disabled'}><b>${i+1}. ${s.t}</b><span>${d?'통과 ✓':open?esc(s.d):'잠김'}</span></button>`}).join('')}</div>
+<div class="games"><p class="lab" style="margin:0 0 6px">게임으로 놀면서 익히기 · 통과 조건 없음, 언제든 자유롭게</p><div class="grow">${gamesFor(lv).map(g=>{const best=(P.gm&&P.gm[lv]&&P.gm[lv][g])||0;return `<button class="gcard g-${g}" data-act="gStart" data-lv="${lv}" data-g="${g}"><span class="gic">${GAMES[g].ic}</span><span><b>${GAMES[g].t}</b><small>${esc(GAMES[g].d)}</small>${best?`<small class="gbest">최고 ${best}점</small>`:''}</span></button>`}).join('')}</div></div>
 <div class="sec"><span class="num">2</span><h2>구문 학습</h2></div>
 <div class="${vd?'':'locked'}">${LSN(lv).length?`<div class="card" style="margin-top:8px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><p class="lab" style="margin:0">먼저 · 개념 익히기</p><p style="margin:2px 0 0;font-weight:600">${LSN(lv).map(x=>esc(x.title)).slice(0,3).join(' · ')}${LSN(lv).length>3?' …':''}</p><p class="sub" style="margin:2px 0 0;font-size:14px">설명 카드 ${LSN(lv).length}장 · 카드마다 확인 문제 1개${(P.les||{})[lv]?' · <b class="o">완료 ✓</b>':''}</p></div><button class="btn ${lessonDone(lv)?'':'pri'}" data-act="lesson" data-lv="${lv}" ${vd?'':'disabled'}>${(P.les||{})[lv]||lessonDone(lv)?'개념 다시 보기':'개념 익히기 시작'}</button></div>`:''}
 <div class="card" style="margin-top:8px"><p class="lab">읽기 요령</p><p style="margin:0">${esc(l.tip)}</p>${legend(roleSet(lv))}</div>
@@ -217,6 +218,93 @@ ${done?`<div class="ex"><b class="${ans===0?'o':'x'}">${ans===0?'정답!':'다�
 ${LQ.i<n-1?`<button class="btn pri" data-act="lMove" data-d="1" ${done?'':'disabled'}>${done?'다음 카드 →':'확인 문제를 풀면 넘어갈 수 있어요'}</button>`:`<button class="btn pri" data-act="lDone" ${done?'':'disabled'}>개념 익히기 완료</button>`}</div>`};
 VIEWS.ldone=()=>`<div class="card pop" style="text-align:center"><p class="lab">${LQ.lv+1}단계 개념 익히기</p><h1>개념 익히기를 마쳤어요</h1><p class="sub">확인 문제 ${Object.values(LQ.ans).filter(a=>a===0).length}/${LSN(LQ.lv).filter(c=>c.check).length}개 정답. 이제 문장으로 연습해 봐요.</p>
 <div class="row" style="justify-content:center"><button class="btn pri" data-act="practice" data-lv="${LQ.lv}">문장 연습 시작</button><button class="btn" data-act="lesson" data-lv="${LQ.lv}">개념 다시 보기</button><button class="btn" data-act="level" data-lv="${LQ.lv}">단계로</button></div></div>`;
+
+/* ---------- 어휘 게임 (통과 조건 없는 자유 연습) ---------- */
+const GAMES={
+ meteor:{t:'단어 별똥별',d:'뜻에 맞는 단어 별똥별을 땅에 닿기 전에 터치! 맞힐수록 빨라져요.',ic:'★'},
+ spell:{t:'철자 블록',d:'뜻을 보고 흩어진 알파벳 블록을 순서대로 눌러 단어를 완성해요. 60초!',ic:'Aa'},
+ memory:{t:'짝꿍 카드 뒤집기',d:'카드를 두 장씩 뒤집어 단어와 뜻의 짝을 모두 찾아요.',ic:'▦'},
+ ox:{t:'스피드 O/X',d:'단어와 뜻이 맞으면 O, 틀리면 X! 60초 동안 최대한 많이.',ic:'OX'}};
+const GKEYS=Object.keys(GAMES);
+const gamesFor=lv=>[GKEYS[lv%4],GKEYS[(lv+2)%4]];
+let GS=null,gTimer=null,gRaf=null,actx=null,gSound=true;
+try{gSound=localStorage.getItem('gubun:sound')!=='off'}catch(e){}
+function beep(ok){if(!gSound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sawtooth';
+  const t=actx.currentTime,f=ok?[660,990]:[220,150];o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+.12);
+  g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.24)}catch(e){}}
+function gStop(){if(gTimer){clearInterval(gTimer);gTimer=null}if(gRaf){cancelAnimationFrame(gRaf);gRaf=null}}
+const gW=()=>L[GS.lv].W;
+function gPick(n,excl){const W=gW();const pool=shuf(W.map((_,i)=>i)).filter(i=>!excl||!excl.includes(i));return pool.slice(0,n)}
+function gDistract(k,n,field){const W=gW(),used=new Set([W[k][field]]),out=[];for(const j of shuf(W.map((_,i)=>i))){if(j===k||used.has(W[j][field]))continue;used.add(W[j][field]);out.push(j);if(out.length===n)break}return out}
+function startGame(lv,type){gStop();GS={lv,type,phase:'play',score:0,combo:0,maxCombo:0,hits:0,miss:[],t0:Date.now()};
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  if(type==='meteor'){GS.lives=3;gNewWave()}
+  if(type==='spell'){GS.left=60;GS.queue=shuf(gW().map((_,i)=>i).filter(i=>/^[a-z]{3,10}$/i.test(gW()[i].w)));gNewSpell();gTick()}
+  if(type==='ox'){GS.left=60;gNewOX();gTick()}
+  if(type==='memory'){GS.moves=0;GS.round=1;gNewMemory();GS.elapsed=0;gTimer=setInterval(()=>{if(V!=='game'||GS.phase!=='play'){gStop();return}GS.elapsed++;const e=$('#gTime');if(e)e.textContent=GS.elapsed+'초'},1000)}
+  V='game';render();if(type==='meteor')gLoop()}
+function gTick(){gTimer=setInterval(()=>{if(V!=='game'||!GS||GS.phase!=='play'){gStop();return}GS.left-=.1;const e=$('#gTime');if(e)e.textContent=Math.max(0,Math.ceil(GS.left))+'초';const b=$('#gTbar');if(b)b.style.width=Math.max(0,GS.left/60*100)+'%';if(GS.left<=0)gOver()},100)}
+function gAdd(ok,k){if(ok){GS.combo++;GS.maxCombo=Math.max(GS.maxCombo,GS.combo);GS.hits++;GS.score+=10*Math.min(5,GS.combo)}else{GS.combo=0;if(k!=null&&!GS.miss.includes(k))GS.miss.push(k)}beep(ok)}
+function gOver(){gStop();if(!GS||GS.phase==='over')return;GS.phase='over';P.gm=P.gm||{};P.gm[GS.lv]=P.gm[GS.lv]||{};const prev=P.gm[GS.lv][GS.type]||0;GS.newBest=GS.score>prev;
+  if(GS.newBest)P.gm[GS.lv][GS.type]=GS.score;save();render()}
+/* 별똥별 */
+function gNewWave(){const k=gPick(1)[0],opts=shuf([k,...gDistract(k,3,'w')]);GS.wave={k,opts,start:performance.now(),dur:Math.max(2600,6500-GS.hits*160),lock:false,bad:[]}}
+function gLoop(){gRaf=requestAnimationFrame(t=>{if(V!=='game'||!GS||GS.phase!=='play'||GS.type!=='meteor'){gRaf=null;return}
+  const w=GS.wave,f=$('#gf'),g=$('#gw');if(f&&g&&!w.lock){const p=Math.min(1,(t-w.start)/w.dur);g.style.transform=`translateY(${p*(f.clientHeight-g.offsetHeight-8)}px)`;
+    if(p>=1){w.lock=true;GS.lives--;gAdd(false,w.k);f.classList.add('hurt');setTimeout(()=>{if(GS.phase!=='play')return;if(GS.lives<=0)gOver();else{gNewWave();render()}},450)}}
+  gLoop()})}
+VIEWS.game=()=>{const lv=GS.lv,G=GAMES[GS.type],W=gW();
+  const head=`<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${lv+1}단계 어휘 게임 · ${G.t}</p><div class="row" style="gap:6px"><button class="btn sm" data-act="gSound">${gSound?'소리 끄기':'소리 켜기'}</button><button class="btn sm" data-act="gQuit" data-lv="${lv}">나가기</button></div></div>`;
+  if(GS.phase==='over'){const best=(P.gm&&P.gm[lv]&&P.gm[lv][GS.type])||0,other=gamesFor(lv).find(x=>x!==GS.type);
+    return head+`<div class="card pop" style="text-align:center;margin-top:12px"><p class="lab">${G.t} 결과</p><div class="big" style="color:var(--blue)">${GS.score}<span style="font-size:.4em;color:var(--mute)"> 점</span></div>
+<h1 style="margin-top:8px">${GS.newBest?'최고 기록 달성!':'잘했어요!'}</h1><p class="sub">맞힌 수 ${GS.hits}개 · 최대 콤보 ${GS.maxCombo}${GS.type==='memory'?` · 뒤집은 횟수 ${GS.moves}번 · ${GS.elapsed}초`:''} · 이 게임 최고 점수 ${best}점</p>
+<div class="row" style="justify-content:center"><button class="btn pri" data-act="gStart" data-lv="${lv}" data-g="${GS.type}">다시 하기</button>${other?`<button class="btn" data-act="gStart" data-lv="${lv}" data-g="${other}">${GAMES[other].t}</button>`:''}<button class="btn" data-act="level" data-lv="${lv}">단계로</button></div></div>
+${GS.miss.length?`<h2>헷갈린 단어</h2><table><tbody>${GS.miss.map(k=>`<tr><td style="font-family:Newsreader,serif;font-size:18px">${esc(W[k].w)}</td><td>${esc(W[k].m)}</td></tr>`).join('')}</tbody></table>`:''}`}
+  const hud=(extra)=>`<div class="ghud">${extra}<span>점수 <b id="gScore">${GS.score}</b></span><span class="gcombo">${GS.combo>1?`콤보 ×${Math.min(5,GS.combo)}`:''}</span></div>`;
+  if(GS.type==='meteor'){const w=GS.wave;
+    return head+hud(`<span class="hearts">${'♥'.repeat(GS.lives)}<i>${'♥'.repeat(3-GS.lives)}</i></span>`)+`<div class="gtarget">${esc(W[w.k].m)}</div>
+<div class="gfield night" id="gf"><div class="gwave" id="gw">${w.opts.map(j=>`<button class="meteor${w.bad.includes(j)?' bad':''}" data-act="gHit" data-j="${j}" ${w.bad.includes(j)?'disabled':''}>${esc(W[j].w)}</button>`).join('')}</div><div class="ground"></div></div>
+<p class="sub" style="margin-top:8px">뜻에 맞는 단어를 터치하세요. 땅에 닿거나 틀리면 하트가 줄어요.</p>`}
+  if(GS.type==='spell'){const s=GS.sp,w=W[s.k].w;
+    return head+hud(`<span>남은 시간 <b id="gTime">${Math.ceil(GS.left)}초</b></span>`)+`<div class="tbar"><i id="gTbar" style="width:${GS.left/60*100}%"></i></div><div class="gtarget">${esc(W[s.k].m)}</div>
+<div class="slots">${w.split('').map((c,i)=>`<span class="slot${i<s.typed.length?' on':''}">${i<s.typed.length?esc(w[i]):''}</span>`).join('')}</div>
+<div class="tiles">${s.tiles.map((c,i)=>`<button class="tile${s.used.includes(i)?' used':''}${s.bad===i?' bad':''}" data-act="gLetter" data-i="${i}" ${s.used.includes(i)?'disabled':''}>${esc(c)}</button>`).join('')}</div>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="btn sm" data-act="gSkip">건너뛰기</button></div>`}
+  if(GS.type==='ox'){const o=GS.ox;
+    return head+hud(`<span>남은 시간 <b id="gTime">${Math.ceil(GS.left)}초</b></span>`)+`<div class="tbar"><i id="gTbar" style="width:${GS.left/60*100}%"></i></div>
+<div class="oxcard${o.flash?' '+o.flash:''}"><div class="w">${esc(W[o.k].w)}</div><div class="eq">=</div><div class="m">${esc(W[o.mk].m)}</div></div>
+<div class="oxbtns"><button class="oxb o" data-act="gOX" data-v="1">O<small>맞아요</small></button><button class="oxb x" data-act="gOX" data-v="0">X<small>틀려요</small></button></div>`}
+  if(GS.type==='memory'){const M=GS.mem;
+    return head+hud(`<span>${GS.round}판 · 시간 <b id="gTime">${GS.elapsed||0}초</b></span><span>뒤집기 ${GS.moves}</span>`)+`<div class="mem">${M.cards.map((c,i)=>{const open=M.open.includes(i)||M.done.includes(c.k);
+  return `<button class="mcard${open?' open':''}${M.done.includes(c.k)?' got':''}${c.s==='w'?' en':''}" data-act="gFlip" data-i="${i}" ${open?'disabled':''}><span>${open?esc(c.s==='w'?W[c.k].w:W[c.k].m):'?'}</span></button>`}).join('')}</div>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="btn sm" data-act="gMemEnd">그만하고 결과 보기</button></div>`}
+  return ''};
+/* 철자 블록 */
+function gNewSpell(){if(!GS.queue.length)GS.queue=shuf(gW().map((_,i)=>i).filter(i=>/^[a-z]{3,10}$/i.test(gW()[i].w)));const k=GS.queue.shift();const w=gW()[k].w.toLowerCase();
+  let tiles=shuf(w.split(''));if(tiles.join('')===w&&w.length>1)tiles=tiles.reverse();GS.sp={k,tiles,used:[],typed:[],bad:null}}
+/* O/X */
+function gNewOX(){const k=gPick(1)[0],truth=Math.random()<.5;GS.ox={k,mk:truth?k:gDistract(k,1,'m')[0],truth,flash:''}}
+/* 카드 */
+function gNewMemory(){const ks=gPick(6);GS.mem={cards:shuf([...ks.map(k=>({k,s:'w'})),...ks.map(k=>({k,s:'m'}))]),open:[],done:[],lock:false}}
+const GA={
+ gStart(d){startGame(Math.min(+d.lv,P.cur),d.g)},
+ gQuit(d){gStop();if(GS&&GS.phase==='play'&&GS.score>0){gOver();return}lvSel=+d.lv;V='level';render()},
+ gSound(){gSound=!gSound;try{localStorage.setItem('gubun:sound',gSound?'on':'off')}catch(e){}rr()},
+ gHit(d,b){const w=GS.wave;if(w.lock||GS.phase!=='play')return;const j=+d.j;
+  if(j===w.k){w.lock=true;gAdd(true);b.classList.add('boom');const s=$('#gScore');if(s)s.textContent=GS.score;setTimeout(()=>{if(GS.phase!=='play')return;gNewWave();render()},260)}
+  else{w.bad.push(j);GS.lives--;gAdd(false,w.k);b.classList.add('bad');b.disabled=true;const h=document.querySelector('.hearts');if(h)h.innerHTML='♥'.repeat(Math.max(0,GS.lives))+'<i>'+'♥'.repeat(3-Math.max(0,GS.lives))+'</i>';if(GS.lives<=0){w.lock=true;setTimeout(gOver,350)}}},
+ gLetter(d){const s=GS.sp,i=+d.i,w=gW()[s.k].w.toLowerCase(),need=w[s.typed.length];if(s.used.includes(i)||GS.phase!=='play')return;
+  if(s.tiles[i]===need){s.used.push(i);s.typed.push(i);s.bad=null;if(s.typed.length===w.length){gAdd(true);rr();setTimeout(()=>{if(GS.phase!=='play')return;gNewSpell();rr()},350);return}beep(true)}
+  else{s.bad=i;GS.combo=0;if(!GS.miss.includes(s.k))GS.miss.push(s.k);beep(false)}rr()},
+ gSkip(){if(GS.phase!=='play')return;GS.combo=0;if(!GS.miss.includes(GS.sp.k))GS.miss.push(GS.sp.k);gNewSpell();rr()},
+ gOX(d){const o=GS.ox;if(GS.phase!=='play'||o.flash)return;const ok=(d.v==='1')===o.truth;gAdd(ok,o.k);if(!ok)GS.left=Math.max(0,GS.left-3);o.flash=ok?'ok':'no';rr();setTimeout(()=>{if(GS.phase!=='play')return;gNewOX();rr()},ok?220:600)},
+ gFlip(d){const M=GS.mem,i=+d.i;if(M.lock||GS.phase!=='play'||M.open.includes(i))return;M.open.push(i);
+  if(M.open.length===2){GS.moves++;const [a,b]=M.open.map(x=>M.cards[x]);
+   if(a.k===b.k&&a.s!==b.s){M.done.push(a.k);M.open=[];gAdd(true);if(M.done.length===6){GS.score+=Math.max(10,120-GS.elapsed);rr();setTimeout(()=>{if(GS.phase!=='play')return;if(GS.round>=3){gOver()}else{GS.round++;gNewMemory();rr()}},500);return}}
+   else{M.lock=true;gAdd(false,a.k);rr();setTimeout(()=>{M.open=[];M.lock=false;rr()},750);return}}
+  rr()},
+ gMemEnd(){gOver()}
+};
 
 /* ---------- 구문 학습 카드 ---------- */
 const SPLITW=new Set(['who','whom','whose','which','that','what','where','when','why','how','to','in','on','at','for','with','of','from','by','about','near','under','after','before','during','than','as','if','because','although','while','until','so','along','across','over','into','through','around','behind','without','but','and','or','since','unless','whether','whatever','whoever','however','whenever','wherever']);
@@ -396,7 +484,8 @@ const A={
  reviewStart(){const ws=shuf(wrongList());if(ws.length)startCard(ws[0][0],ws[0][1],'review',ws.slice(1))},
  reviewOne(d){startCard(+d.lv,d.id,'review',[])}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f){e.preventDefault();f(b.dataset)}});
+Object.assign(A,GA);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f){e.preventDefault();f(b.dataset,b)}});
 document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='fl'){const nm=$('#nm').value.trim().slice(0,20),id=$('#sid').value.trim();
     if(!nm){loginErr='이름을 입력하세요.';render();return}if(!/^\d{5}$/.test(id)){loginErr='학번은 숫자 다섯 자리로 입력하세요. (예: 10101)';render();return}doLogin(nm,id)}
