@@ -2,6 +2,129 @@
  "title": "관계부사와 관계사의 확장",
  "goal": "관계부사, 콤마 뒤 관계사(계속적 용법), 복합관계사를 읽는다.",
  "tip": "where·when·why 뒤에는 완전한 문장이 옵니다. 콤마 뒤의 관계사는 '그런데 그것은/그 사람은'으로 이어서 해석하세요. -ever는 '~든지'입니다.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "관계부사: where, when, why, how",
+   "body": "선행사가 **장소·시간·이유·방법**이면 관계부사로 이어요.\n- 관계부사 뒤에는 **완전한 문장**이 와요.\n- 관계부사 = 전치사 + which: where = in/at which, when = on/in which",
+   "ex": [
+    {
+     "c": "S:This=이곳이|V:is=~이다|C:the town where I grew up=내가 자란 마을",
+     "t": "이곳이 내가 자란 마을이다."
+    },
+    {
+     "c": "S:I=나는|V:remember=기억한다|O:the day when we met=우리가 만난 날을",
+     "t": "나는 우리가 만난 날을 기억한다."
+    }
+   ],
+   "tip": "관계부사도 앞 명사를 꾸미는 말이에요. '~한 (장소/날)'로 해석하세요.",
+   "check": {
+    "q": "the town ______ I grew up에 알맞은 것은?",
+    "a": [
+     "where",
+     "which"
+    ],
+    "x": "I grew up은 완전한 문장이므로 관계부사 where예요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "관계대명사 vs 관계부사 구별하기",
+   "body": "뒤 문장을 확인하세요.\n- 빠진 성분(주어·목적어)이 있으면 → **관계대명사** (which, that)\n- 빠진 것이 없이 완전하면 → **관계부사** (where, when)",
+   "ex": [
+    {
+     "c": "S:This=이곳이|V:is=~이다|C:the town which I visited=내가 방문한 마을",
+     "t": "이곳이 내가 방문한 마을이다."
+    },
+    {
+     "c": "S:This=이곳이|V:is=~이다|C:the town where I was born=내가 태어난 마을",
+     "t": "이곳이 내가 태어난 마을이다."
+    }
+   ],
+   "tip": "visit은 목적어가 필요한 동사라서 I visited 뒤에 목적어가 빠져 있어요 → which.",
+   "check": {
+    "q": "This is the town ______ I visited last year.에 알맞은 것은?",
+    "a": [
+     "which",
+     "where"
+    ],
+    "x": "visited의 목적어가 빠져 있으므로 관계대명사예요."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "the way / how, That is why",
+   "body": "- 방법은 **the way** 또는 **how** 중 **하나만** 써요. (the way how ✗)\n- **That is why ~**: 그래서 ~하다 (결과)\n- **That is because ~**: 그것은 ~ 때문이다 (원인)",
+   "ex": [
+    {
+     "c": "S:This=이것이|V:is=~이다|C:how I learned English=내가 영어를 배운 방법",
+     "t": "이것이 내가 영어를 배운 방법이다."
+    },
+    {
+     "c": "S:That=그것이|V:is=~이다|C:why I was late=내가 늦은 이유",
+     "t": "그래서 내가 늦었어."
+    }
+   ],
+   "tip": "That is why 뒤에는 '결과', That is because 뒤에는 '원인'이 와요.",
+   "check": {
+    "q": "the way how는 맞는 표현일까요?",
+    "a": [
+     "틀렸다",
+     "맞다"
+    ],
+    "x": "the way와 how는 함께 쓰지 않아요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "콤마 + 관계사: 계속적 용법",
+   "body": "관계사 앞에 **콤마(,)**가 있으면 앞에서부터 순서대로 '**그런데 그것은/그 사람은**'으로 이어 해석해요.\n- **, which**는 앞 문장 **전체**를 받기도 해요.\n- 콤마 뒤에는 **that**을 쓸 수 없어요.",
+   "ex": [
+    {
+     "c": "S:I=나는|V:have=있다|O:an older brother, who works in Seoul=형이 한 명 있는데, 서울에서 일한다",
+     "t": "나는 형이 한 명 있는데, 서울에서 일한다."
+    },
+    {
+     "c": "S:He=그는|V:missed=놓쳤다|O:the bus=버스를|M:, which made him late=그리고 그 때문에 늦었다",
+     "t": "그는 버스를 놓쳤고, 그 때문에 늦었다."
+    }
+   ],
+   "tip": "콤마가 있는데 뒤에서부터 거꾸로 해석하면 뜻이 달라질 수 있어요.",
+   "check": {
+    "q": "콤마 뒤에 쓸 수 없는 관계사는?",
+    "a": [
+     "that",
+     "which",
+     "who"
+    ],
+    "x": "계속적 용법에는 that을 쓰지 않아요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "복합관계사: -ever",
+   "body": "- **whoever / whatever / whichever**: ~하는 누구든/무엇이든 (명사절) 또는 누가/무엇을 ~하든 (부사절)\n- **whenever**: ~할 때마다 / **wherever**: 어디에 ~하든\n- **however + 형용사/부사 + 주어 + 동사**: 아무리 ~해도",
+   "ex": [
+    {
+     "c": "M:Whatever happens=무슨 일이 일어나든|S:I=나는|V:will be=있을 것이다|M:on your side=네 편에",
+     "t": "무슨 일이 일어나든 나는 네 편이야."
+    },
+    {
+     "c": "M:However hard it is=아무리 어렵더라도|S:I=나는|V:will try=노력할 것이다",
+     "t": "아무리 어렵더라도 나는 노력할 것이다."
+    }
+   ],
+   "tip": "however가 문장 맨 앞에서 형용사와 붙어 있으면 '그러나'가 아니라 '아무리 ~해도'예요.",
+   "check": {
+    "q": "However hard it is, I will try.에서 However hard it is의 뜻은?",
+    "a": [
+     "아무리 어렵더라도",
+     "그러나 그것은 어렵다"
+    ],
+    "x": "However + 형용사 + 주어 + 동사 = 아무리 ~해도."
+   }
+  }
+ ],
  "words": [
   "place=장소",
   "accident=사고",

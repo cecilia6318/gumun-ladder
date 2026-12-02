@@ -2,6 +2,125 @@
  "title": "동사의 변신: 시제·조동사·수동태",
  "goal": "완료 시제, 조동사+have p.p., 수동태가 들어간 동사 덩어리를 한 번에 읽는다.",
  "tip": "동사 덩어리는 조동사부터 본동사까지 한 묶음입니다. be + p.p.가 보이면 '~되다/당하다'로 해석하세요.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "현재완료: have/has + p.p.",
+   "body": "과거에 일어난 일이 **지금과 연결**될 때 써요.\n- **계속**: for, since (~해 왔다)\n- **경험**: ever, never, before, ~ times (~한 적이 있다)\n- **완료**: just, already, yet (막/이미 ~했다)\n- **결과**: (~해서 지금 …하다)",
+   "ex": [
+    {
+     "c": "S:I=나는|V:have known=알아 왔다|O:him=그를|M:since I was ten=열 살 때부터",
+     "t": "나는 열 살 때부터 그를 알고 지냈다."
+    },
+    {
+     "c": "S:She=그녀는|V:has never seen=본 적이 없다|O:the ocean=바다를",
+     "t": "그녀는 바다를 본 적이 없다."
+    }
+   ],
+   "tip": "yesterday, last year, ago처럼 지나간 시점을 나타내는 말과는 현재완료를 쓰지 않아요.",
+   "check": {
+    "q": "I ______ him since I was ten.에 알맞은 것은?",
+    "a": [
+     "have known",
+     "knew"
+    ],
+    "x": "since(~부터 지금까지)는 현재완료와 함께 써요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "과거완료: had + p.p.",
+   "body": "과거의 어느 시점보다 **더 먼저** 일어난 일을 나타내요.\n- 두 사건의 **순서**를 분명히 해 줘요.",
+   "ex": [
+    {
+     "c": "M:When I arrived=내가 도착했을 때|S:the train=기차는|V:had already left=이미 떠나 버렸다",
+     "t": "내가 도착했을 때 기차는 이미 떠나 버렸다."
+    }
+   ],
+   "tip": "과거완료가 보이면 '무엇보다 먼저인가?'를 확인하세요.",
+   "check": {
+    "q": "When I arrived, the train had already left.에서 먼저 일어난 일은?",
+    "a": [
+     "기차가 떠난 일",
+     "내가 도착한 일"
+    ],
+    "x": "had left(과거완료)가 arrived(과거)보다 먼저예요."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "수동태: be + p.p.",
+   "body": "주어가 동작을 **받을 때**(~되다, ~당하다) 써요.\n- 동작을 한 사람은 **by + 행위자**로 나타내고, 중요하지 않으면 생략해요.\n- 시제는 **be동사**로 나타내요: is cleaned / was cleaned / will be cleaned",
+   "ex": [
+    {
+     "c": "S:This bridge=이 다리는|V:was built=지어졌다|M:in 1970=1970년에",
+     "t": "이 다리는 1970년에 지어졌다."
+    },
+    {
+     "c": "S:The room=그 방은|V:is cleaned=청소된다|M:every day=매일",
+     "t": "그 방은 매일 청소된다."
+    }
+   ],
+   "tip": "주어가 사물인데 동사가 능동형이면 의미가 이상하지 않은지 확인하세요. (The window broke ✓ / The bridge built ✗)",
+   "check": {
+    "q": "The window ______ by Tom yesterday.에 알맞은 것은?",
+    "a": [
+     "was broken",
+     "broke"
+    ],
+    "x": "창문이 '깨진' 것이고 by Tom(행위자)이 있으므로 수동태예요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "여러 가지 수동태",
+   "body": "- **진행**: be being p.p. (~되고 있다)\n- **완료**: have been p.p. (~되었다)\n- **조동사**: will/can/must be p.p.\n- **4형식**: She was given a prize. / **5형식**: He was elected captain.\n- **사역·지각동사**: 동사원형 → to부정사 (was made to clean)",
+   "ex": [
+    {
+     "c": "S:The road=그 도로는|V:is being repaired=수리되고 있다",
+     "t": "그 도로는 수리되고 있다."
+    },
+    {
+     "c": "S:He=그는|V:was elected=선출되었다|C:captain=주장으로",
+     "t": "그는 주장으로 선출되었다."
+    }
+   ],
+   "tip": "5형식 수동태에서 동사 뒤에 남은 말(captain)은 목적어가 아니라 주격보어예요.",
+   "check": {
+    "q": "The road is being repaired.의 뜻은?",
+    "a": [
+     "도로가 수리되고 있다.",
+     "도로가 수리되었다.",
+     "도로를 수리하고 있다."
+    ],
+    "x": "be being p.p. = 진행형 수동태예요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "조동사 + have p.p.",
+   "body": "과거 일에 대한 **추측이나 후회**를 나타내요.\n- **must have p.p.**: ~했음에 틀림없다\n- **can't have p.p.**: ~했을 리가 없다\n- **may(might) have p.p.**: ~했을지도 모른다\n- **should have p.p.**: ~했어야 했는데 (안 했다)",
+   "ex": [
+    {
+     "c": "S:She=그녀는|V:must have been=~였음에 틀림없다|C:tired=피곤한",
+     "t": "그녀는 피곤했던 게 틀림없다."
+    },
+    {
+     "c": "S:I=나는|V:should have studied=공부했어야 했다|M:harder=더 열심히",
+     "t": "나는 더 열심히 공부했어야 했다."
+    }
+   ],
+   "tip": "should have p.p.는 '했다'가 아니라 '안 해서 후회한다'는 뜻이에요.",
+   "check": {
+    "q": "I should have studied harder.가 뜻하는 것은?",
+    "a": [
+     "열심히 공부하지 않아서 후회한다.",
+     "열심히 공부해서 다행이다."
+    ],
+    "x": "should have p.p. = 과거에 하지 않은 일에 대한 후회예요."
+   }
+  }
+ ],
  "words": [
   "town=마을",
   "build=짓다",

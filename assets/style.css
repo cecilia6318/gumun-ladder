@@ -113,3 +113,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 @media print{header,nav,.btn{display:none}}
 .passage{font-family:Newsreader,Georgia,serif;font-size:clamp(19px,2.6vw,22px);line-height:1.75;margin:0}
 .passage .ul{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:4px}
+.chip.ko{font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-size:16px}
+.lesson .lbody{font-size:17px;line-height:1.7}.lesson .lbody p{margin:6px 0}.lesson .lbody ul,.lesson .lbody ol{margin:6px 0;padding-left:1.3em}.lesson .lbody li{margin:3px 0}.lesson .lbody b{color:var(--blue)}
+.exbox{background:var(--bg);border-radius:12px;padding:12px 14px;margin:8px 0}
+.tipbox{margin-top:14px;border-left:4px solid var(--red);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;font-size:15px}.tipbox b{color:var(--red);margin-right:6px}

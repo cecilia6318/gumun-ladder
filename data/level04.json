@@ -2,6 +2,150 @@
  "title": "목적어·보어 자리의 변신",
  "goal": "to부정사·동명사·명사절이 목적어나 보어로 쓰인 문장을 읽는다.",
  "tip": "동사 뒤 덩어리가 '~하는 것을', '~인지를', '~라는 것을'로 해석되면 목적어입니다. be동사 뒤에서 주어를 설명하면 보어입니다.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "to부정사 목적어 vs 동명사 목적어",
+   "body": "동사에 따라 목적어 형태가 정해져 있어요.\n- **to부정사**: want, hope, plan, decide, promise, refuse, expect (앞으로 할 일)\n- **동명사**: enjoy, finish, mind, avoid, give up, keep, practice (이미 하고 있거나 한 일)",
+   "ex": [
+    {
+     "c": "S:I=나는|V:hope=바란다|O:to visit Jeju=제주에 가 보기를",
+     "t": "나는 제주에 가 보고 싶다."
+    },
+    {
+     "c": "S:She=그녀는|V:finished=끝냈다|O:writing the report=보고서 쓰는 것을",
+     "t": "그녀는 보고서를 다 썼다."
+    }
+   ],
+   "tip": "enjoy to chat, decide going은 틀려요.",
+   "check": {
+    "q": "She enjoys ______ with her friends.에 알맞은 것은?",
+    "a": [
+     "chatting",
+     "to chat"
+    ],
+    "x": "enjoy는 동명사를 목적어로 써요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "둘 다 오지만 뜻이 다른 동사",
+   "body": "- **remember/forget + -ing**: (과거에) ~한 것을 기억하다/잊다\n- **remember/forget + to-v**: (앞으로) ~할 것을 기억하다/잊다\n- **stop + -ing**: ~하던 것을 멈추다 / **stop + to-v**: ~하려고 (하던 일을) 멈추다",
+   "ex": [
+    {
+     "c": "S:I=나는|V:remember=기억한다|O:visiting this park=이 공원에 왔던 것을",
+     "t": "나는 이 공원에 왔던 것을 기억한다."
+    },
+    {
+     "c": "S:You=너는|V:must remember=기억해야 한다|O:to lock the door=문 잠그는 것을",
+     "t": "너는 문 잠그는 것을 기억해야 한다."
+    }
+   ],
+   "tip": "stop to-v의 to부정사는 목적어가 아니라 '~하려고'라는 수식어예요.",
+   "check": {
+    "q": "He stopped to buy some water.의 뜻은?",
+    "a": [
+     "그는 물을 사려고 멈췄다.",
+     "그는 물 사는 것을 그만두었다."
+    ],
+    "x": "stop + to-v = ~하려고 멈추다."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "that절 · whether절 · 의문사절 목적어",
+   "body": "- **think/know/believe/hope + (that) 주어 + 동사**: ~라고 생각하다… (that은 생략 가능)\n- **know/wonder/ask + whether(if) ~**: ~인지 아닌지\n- **의문사절(간접의문문)**: 의문사 + **주어 + 동사** 순서",
+   "ex": [
+    {
+     "c": "S:I=나는|V:think=생각한다|O:that he is right=그가 옳다고",
+     "t": "나는 그가 옳다고 생각한다."
+    },
+    {
+     "c": "S:I=나는|V:wonder=궁금하다|O:where she bought the bag=그녀가 그 가방을 어디서 샀는지",
+     "t": "나는 그녀가 그 가방을 어디서 샀는지 궁금하다."
+    }
+   ],
+   "tip": "I wonder where did she buy the bag.처럼 의문문 어순을 쓰면 틀려요.",
+   "check": {
+    "q": "I wonder ______.에 알맞은 것은?",
+    "a": [
+     "where she bought the bag",
+     "where did she buy the bag"
+    ],
+    "x": "간접의문문은 '의문사 + 주어 + 동사' 어순이에요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "5형식: 목적어 + to부정사",
+   "body": "**want, ask, tell, advise, allow, encourage, expect + 목적어 + to-v**\n= 목적어가 **~하기를/하도록** 원하다·부탁하다·말하다…\n- 목적어가 to부정사 동작의 주인공이에요.",
+   "ex": [
+    {
+     "c": "S:My teacher=선생님은|V:told=말씀하셨다|O:us=우리에게|OC:to read more books=책을 더 읽으라고",
+     "t": "선생님은 우리에게 책을 더 읽으라고 말씀하셨다."
+    },
+    {
+     "c": "S:Mom=엄마는|V:wants=원하신다|O:me=내가|OC:to be healthy=건강하기를",
+     "t": "엄마는 내가 건강하기를 바라신다."
+    }
+   ],
+   "tip": "want me read처럼 to를 빼면 틀려요. (want는 사역동사가 아니에요)",
+   "check": {
+    "q": "My teacher told us ______ more books.에 알맞은 것은?",
+    "a": [
+     "to read",
+     "read",
+     "reading"
+    ],
+    "x": "tell + 목적어 + to-v예요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "사역동사·지각동사 + 동사원형",
+   "body": "- **사역동사 make, have, let + 목적어 + 동사원형**: ~가 …하게 하다\n- **지각동사 see, hear, watch, feel + 목적어 + 동사원형/-ing**: ~가 …하는 것을 보다/듣다\n- **help + 목적어 + (to) 동사원형**: to가 있어도 없어도 돼요.\n- 목적어가 동작을 받으면 과거분사: have my bike **fixed**",
+   "ex": [
+    {
+     "c": "S:The coach=코치는|V:made=시켰다|O:us=우리가|OC:run three laps=세 바퀴를 달리도록",
+     "t": "코치는 우리에게 세 바퀴를 달리게 했다."
+    },
+    {
+     "c": "S:I=나는|V:heard=들었다|O:someone=누군가가|OC:knocking on the door=문을 두드리는 것을",
+     "t": "나는 누군가가 문을 두드리는 소리를 들었다."
+    }
+   ],
+   "tip": "made us to run은 틀려요. 사역동사 뒤에는 to 없이 동사원형이에요.",
+   "check": {
+    "q": "The coach made us ______ three laps.에 알맞은 것은?",
+    "a": [
+     "run",
+     "to run"
+    ],
+    "x": "사역동사 make + 목적어 + 동사원형."
+   }
+  },
+  {
+   "id": "c6",
+   "title": "가목적어 it",
+   "body": "5형식에서 목적어가 to부정사구처럼 길면 그 자리에 **it(가목적어)**을 두고 진짜 목적어를 뒤로 보내요.\n- **find/make/think + it + 형용사 + to-v**: ~하는 것이 …하다고 여기다",
+   "ex": [
+    {
+     "c": "S:I=나는|V:find=생각한다|O:it=(가목적어)|OC:easy=쉽다고|RO:to make friends=친구를 사귀는 것이",
+     "t": "나는 친구를 사귀는 것이 쉽다고 생각한다."
+    }
+   ],
+   "tip": "it을 '그것'이라고 해석하면 문장이 어색해져요. 뒤의 to-v부터 해석하세요.",
+   "check": {
+    "q": "I find it easy to make friends.에서 it의 역할은?",
+    "a": [
+     "가목적어",
+     "가주어",
+     "대명사 '그것'"
+    ],
+    "x": "진짜 목적어 to make friends를 대신하는 가목적어예요."
+   }
+  }
+ ],
  "words": [
   "travel=여행하다",
   "enjoy=즐기다",

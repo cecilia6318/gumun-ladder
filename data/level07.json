@@ -2,6 +2,117 @@
  "title": "명사를 꾸미는 말 ②: 관계대명사",
  "goal": "관계대명사절이 꾸미는 명사를 찾고, 생략된 관계대명사와 what을 구별한다.",
  "tip": "명사 뒤에 '주어+동사'가 바로 이어지면 목적격 관계대명사가 생략된 것일 수 있어요. 문장 전체의 동사가 무엇인지 꼭 확인하세요.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "관계대명사: 명사 뒤에 붙는 설명 문장",
+   "body": "**관계대명사**는 앞의 명사(선행사)를 뒤에서 설명하는 문장을 이어 줘요.\n- 사람: **who** / 사물·동물: **which** / 둘 다: **that**\n- 해석은 뒤의 설명부터: '~하는 (명사)'",
+   "ex": [
+    {
+     "c": "S:I=나는|V:have=있다|O:a friend who lives in Canada=캐나다에 사는 친구가",
+     "t": "나에게는 캐나다에 사는 친구가 있다."
+    }
+   ],
+   "tip": "관계절은 하나의 덩어리로 묶어서 앞 명사와 함께 한 성분으로 보세요.",
+   "check": {
+    "q": "who lives in Canada가 꾸미는 말은?",
+    "a": [
+     "a friend",
+     "I"
+    ],
+    "x": "선행사 a friend를 뒤에서 설명해요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "주격 관계대명사: 뒤에 바로 동사",
+   "body": "관계대명사 뒤에 **바로 동사**가 오면 주격이에요.\n- 관계절의 동사는 **선행사**에 수를 맞춰요.\n- 주격 관계대명사는 혼자 생략할 수 없어요.",
+   "ex": [
+    {
+     "c": "S:The bus which goes to the airport=공항에 가는 버스는|V:leaves=출발한다|M:every hour=매시간",
+     "t": "공항에 가는 버스는 매시간 출발한다."
+    }
+   ],
+   "tip": "문장 전체의 동사(leaves)와 관계절 안의 동사(goes)를 구별하세요.",
+   "check": {
+    "q": "the students who ______ in the library에 알맞은 것은?",
+    "a": [
+     "study",
+     "studies"
+    ],
+    "x": "선행사 the students가 복수이므로 study예요."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "목적격 관계대명사: 뒤에 주어 + 동사, 생략 가능",
+   "body": "관계대명사 뒤에 **주어 + 동사**가 오고 동사의 목적어가 빠져 있으면 목적격이에요.\n- who(m), which, that을 쓰고 **생략할 수 있어요.**\n- 명사 뒤에 '주어 + 동사'가 바로 이어지면 생략된 것을 떠올리세요.",
+   "ex": [
+    {
+     "c": "S:The cake I made=내가 만든 케이크는|V:was=~였다|C:too sweet=너무 단",
+     "t": "내가 만든 케이크는 너무 달았다."
+    },
+    {
+     "c": "S:The man who(m) we met=우리가 만난 남자는|V:was=~였다|C:a doctor=의사",
+     "t": "우리가 만난 남자는 의사였다."
+    }
+   ],
+   "tip": "The cake I made 다음에 오는 was가 문장 전체의 동사예요.",
+   "check": {
+    "q": "The cake I made was too sweet.에서 cake 뒤에 생략된 말은?",
+    "a": [
+     "which 또는 that",
+     "who",
+     "what"
+    ],
+    "x": "made의 목적어 역할을 하는 목적격 관계대명사가 생략되었어요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "소유격 관계대명사 whose",
+   "body": "**whose + 명사** = 그 (선행사)의 ~\n- 사람과 사물 모두에 써요.",
+   "ex": [
+    {
+     "c": "S:I=나는|V:met=만났다|O:a girl whose dream is to be a pilot=꿈이 조종사가 되는 것인 소녀를",
+     "t": "나는 조종사가 꿈인 소녀를 만났다."
+    }
+   ],
+   "tip": "whose를 의문사 '누구의'로 해석하지 마세요. 앞 명사의 소유를 나타내요.",
+   "check": {
+    "q": "whose dream의 뜻은?",
+    "a": [
+     "그 소녀의 꿈",
+     "누구의 꿈?"
+    ],
+    "x": "선행사 a girl의 꿈이라는 뜻이에요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "관계대명사 what = ~하는 것",
+   "body": "**what**은 선행사를 품고 있어서 앞에 명사가 없어요. = the thing(s) which\n- what절은 **명사절**이라 주어·목적어·보어가 돼요.",
+   "ex": [
+    {
+     "c": "S:What she said=그녀가 말한 것은|V:was=~였다|C:true=사실인",
+     "t": "그녀가 말한 것은 사실이었다."
+    },
+    {
+     "c": "S:This=이것이|V:is=~이다|C:what I need=내가 필요한 것",
+     "t": "이것이 내가 필요한 것이다."
+    }
+   ],
+   "tip": "앞에 선행사가 있으면 what을 쓸 수 없어요. (everything what ✗ → everything that ✓)",
+   "check": {
+    "q": "This is ______ I need.에 알맞은 것은?",
+    "a": [
+     "what",
+     "which"
+    ],
+    "x": "앞에 선행사가 없으므로 선행사를 품은 what을 써요."
+   }
+  }
+ ],
  "words": [
   "next door=옆집에",
   "violin=바이올린",

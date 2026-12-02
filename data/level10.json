@@ -2,6 +2,124 @@
  "title": "특수 구문",
  "goal": "가정법, 비교 구문, 도치, 강조, 동격을 알아보고 정확히 해석한다.",
  "tip": "문장 맨 앞에 부정어나 Only가 오면 '조동사+주어' 도치를 의심하세요. 가정법은 시제를 한 칸 과거로 당겨서 '현실과 반대'를 말합니다.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "가정법 과거: 지금 사실과 반대",
+   "body": "**If + 주어 + 과거동사(were), 주어 + would/could + 동사원형**\n= (지금) ~라면 …할 텐데\n- 모양은 과거지만 뜻은 **현재**예요. 실제로는 그렇지 않다는 뜻이에요.\n- be동사는 주어와 상관없이 주로 **were**를 써요.",
+   "ex": [
+    {
+     "c": "M:If I had wings=내게 날개가 있다면|S:I=나는|V:would fly=날아갈 텐데|M:to you=너에게",
+     "t": "내게 날개가 있다면 너에게 날아갈 텐데."
+    }
+   ],
+   "tip": "가정법 과거를 '과거 이야기'로 해석하지 마세요. 지금 사실과 반대예요.",
+   "check": {
+    "q": "If I had wings, I would fly to you.의 실제 의미는?",
+    "a": [
+     "나는 날개가 없다.",
+     "나는 날개가 있다."
+    ],
+    "x": "가정법 과거는 현재 사실의 반대예요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "가정법 과거완료와 여러 가지 가정법",
+   "body": "**If + had p.p., would/could have p.p.** = (그때) ~했더라면 …했을 텐데 → 과거 사실의 반대\n- **I wish + 과거/had p.p.**: ~라면/~했더라면 좋을 텐데\n- **as if + 과거/had p.p.**: 마치 ~인/~였던 것처럼\n- **If를 생략하면 도치**: Had I known = If I had known",
+   "ex": [
+    {
+     "c": "M:If I had left earlier=내가 더 일찍 떠났더라면|S:I=나는|V:wouldn't have missed=놓치지 않았을 텐데|O:the bus=버스를",
+     "t": "내가 더 일찍 떠났더라면 버스를 놓치지 않았을 텐데."
+    },
+    {
+     "c": "S:She=그녀는|V:talks=말한다|M:as if she were my mom=마치 우리 엄마인 것처럼",
+     "t": "그녀는 마치 우리 엄마인 것처럼 말한다."
+    }
+   ],
+   "tip": "Had로 시작하는 문장이 의문문이 아니라면 If가 생략된 가정법이에요.",
+   "check": {
+    "q": "Had I known the truth와 뜻이 같은 것은?",
+    "a": [
+     "If I had known the truth",
+     "If I knew the truth"
+    ],
+    "x": "If를 생략하면 had가 주어 앞으로 나와요."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "비교 구문",
+   "body": "- **as + 원급 + as**: ~만큼 …한\n- **비교급 + than**: ~보다 더 …한 / **배수 + 비교급 than**: ~보다 몇 배 …한\n- **The 비교급 ~, the 비교급 …**: ~할수록 더 …하다\n- **Nothing(No one) + 비교급 + than**: 어떤 것도 ~보다 …하지 않다 = 최상급의 뜻",
+   "ex": [
+    {
+     "c": "M:The more you read=더 많이 읽을수록|C:the wiser=더 현명하게|S:you=너는|V:become=된다",
+     "t": "더 많이 읽을수록 너는 더 현명해진다."
+    },
+    {
+     "c": "S:Nothing=아무것도 (~않다)|V:is=~이다|C:more important than health=건강보다 더 중요한",
+     "t": "건강보다 더 중요한 것은 없다."
+    }
+   ],
+   "tip": "The 비교급 구문에서는 보어(the wiser)가 앞으로 나와서 어순이 바뀌어 있어요.",
+   "check": {
+    "q": "Nothing is more important than health.의 뜻은?",
+    "a": [
+     "건강이 가장 중요하다.",
+     "건강은 중요하지 않다."
+    ],
+    "x": "Nothing + 비교급 + than = 최상급의 의미예요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "도치: 부정어·Only가 앞으로",
+   "body": "**Never, Little, Hardly, Not only, Only + 부사(구)**가 문장 맨 앞에 오면 **조동사 + 주어** 순서로 바뀌어요.\n- 일반동사 문장은 **do/does/did + 주어 + 동사원형**\n- 완료 문장은 **have/has/had + 주어 + p.p.**",
+   "ex": [
+    {
+     "c": "M:Never=결코 ~않다|V:have=(완료 조동사)|S:I=나는|V:felt=느꼈다|C:so happy=그렇게 행복한",
+     "t": "나는 그렇게 행복했던 적이 결코 없다."
+    },
+    {
+     "c": "M:Only then=그제야 비로소|V:did=(조동사)|S:he=그는|V:understand=이해했다|O:the problem=그 문제를",
+     "t": "그제야 비로소 그는 그 문제를 이해했다."
+    }
+   ],
+   "tip": "도치된 문장은 의문문처럼 보여도 물음표가 없으면 평서문이에요. 부정어의 뜻(결코 ~않다)을 꼭 살려 해석하세요.",
+   "check": {
+    "q": "Little ______ he know about the plan.에 알맞은 것은?",
+    "a": [
+     "did",
+     "was"
+    ],
+    "x": "일반동사 know의 과거 문장이므로 did + 주어 + 동사원형이에요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "강조 구문과 동격 that",
+   "body": "- **It is/was ~ that(who)**: 바로 ~이 …하다. It is와 that을 빼도 완전한 문장이 돼요.\n- **do/does/did + 동사원형**: 정말 ~하다 (동사 강조)\n- **동격 that**: the fact/news/idea/belief **that + 완전한 문장** = ~라는 사실/소식/생각",
+   "ex": [
+    {
+     "c": "S:It=(강조 구문)|V:was=바로 ~였다|C:Minho=민호가|M:who called me=나에게 전화한 것은",
+     "t": "나에게 전화한 사람은 바로 민호였다."
+    },
+    {
+     "c": "S:The news that she passed=그녀가 합격했다는 소식은|V:made=만들었다|O:us=우리를|OC:happy=기쁘게",
+     "t": "그녀가 합격했다는 소식에 우리는 기뻤다."
+    }
+   ],
+   "tip": "동격 that 뒤에는 완전한 문장, 관계대명사 that 뒤에는 불완전한 문장이 와요.",
+   "check": {
+    "q": "the news that she passed에서 that의 역할은?",
+    "a": [
+     "동격 접속사",
+     "관계대명사"
+    ],
+    "x": "that 뒤 she passed가 완전한 문장이고 news의 내용을 설명해요."
+   }
+  }
+ ],
  "words": [
   "guitar=기타",
   "fluently=유창하게",

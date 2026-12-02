@@ -2,6 +2,120 @@
  "title": "명사를 꾸미는 말 ①",
  "goal": "전치사구·to부정사·분사가 명사를 뒤에서 꾸미는 구조를 찾는다.",
  "tip": "명사 뒤에 전치사구, to-v, -ing, p.p.가 붙으면 앞 명사를 꾸미는지 확인하세요. 꾸밈을 받는 명사가 덩어리의 핵심입니다.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "전치사구가 뒤에서 꾸미기",
+   "body": "영어는 꾸미는 말이 길면 **명사 뒤**에 와요.\n- the book **on the desk** = 책상 위의 책\n- 꾸밈을 받는 앞 명사가 **핵심어**예요. 동사의 수도 핵심어에 맞춰요.",
+   "ex": [
+    {
+     "c": "S:The flowers in the vase=꽃병 속의 꽃들은|V:are=~이다|C:fresh=싱싱한",
+     "t": "꽃병 속의 꽃들은 싱싱하다."
+    }
+   ],
+   "tip": "vase가 단수라서 is를 쓰기 쉬워요. 핵심어는 flowers예요.",
+   "check": {
+    "q": "The flowers in the vase are fresh.에서 주어의 핵심어는?",
+    "a": [
+     "flowers",
+     "vase"
+    ],
+    "x": "in the vase가 flowers를 꾸며요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "to부정사가 뒤에서 꾸미기: ~할",
+   "body": "**명사 + to-v**는 '~할 (명사)'예요.\n- something to drink(마실 것), time to go(갈 시간)\n- 원래 전치사가 필요한 동사는 전치사를 남겨요: a pen to write **with**, a friend to talk **to**",
+   "ex": [
+    {
+     "c": "S:I=나는|V:need=필요하다|O:a pen to write with=쓸 펜이",
+     "t": "나는 (가지고) 쓸 펜이 필요하다."
+    },
+    {
+     "c": "S:She=그녀는|V:has=있다|O:a lot of work to do=해야 할 일이 많이",
+     "t": "그녀는 해야 할 일이 많다."
+    }
+   ],
+   "tip": "a pen to write처럼 with를 빼면 틀려요. (write with a pen)",
+   "check": {
+    "q": "I need a pen to write ______.에 알맞은 것은?",
+    "a": [
+     "with",
+     "아무것도 넣지 않는다"
+    ],
+    "x": "write with a pen에서 온 전치사 with가 필요해요."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "현재분사(-ing)가 꾸미기: ~하는, ~하고 있는",
+   "body": "명사가 **직접 그 동작을 할 때(능동·진행)** 현재분사로 꾸며요.\n- 한 단어면 앞에서: a **sleeping** baby\n- 다른 말과 함께 길어지면 뒤에서: the baby **sleeping on the sofa**",
+   "ex": [
+    {
+     "c": "S:The man reading a newspaper=신문을 읽고 있는 남자는|V:is=~이다|C:my uncle=우리 삼촌",
+     "t": "신문을 읽고 있는 남자는 우리 삼촌이다."
+    }
+   ],
+   "tip": "reading을 문장의 동사로 착각하지 마세요. 진짜 동사는 is예요.",
+   "check": {
+    "q": "The man reading a newspaper is my uncle.의 동사는?",
+    "a": [
+     "is",
+     "reading"
+    ],
+    "x": "reading a newspaper는 man을 꾸미는 분사구예요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "과거분사(p.p.)가 꾸미기: ~된, ~한",
+   "body": "명사가 **동작을 받거나(수동)** 이미 끝난 상태(완료)일 때 과거분사로 꾸며요.\n- a car **made in Korea** = 한국에서 만들어진 차\n- **fallen** leaves = 떨어진 낙엽",
+   "ex": [
+    {
+     "c": "S:The car made in Korea=한국에서 만들어진 그 차는|V:sells=팔린다|M:well=잘",
+     "t": "한국에서 만든 그 차는 잘 팔린다."
+    },
+    {
+     "c": "S:We=우리는|V:walked=걸었다|M:on the fallen leaves=떨어진 낙엽 위를",
+     "t": "우리는 떨어진 낙엽 위를 걸었다."
+    }
+   ],
+   "tip": "명사와 분사의 관계를 따져 보세요. 편지가 '쓰는' 게 아니라 '쓰인' 거예요.",
+   "check": {
+    "q": "a letter (writing / written) in English에서 알맞은 것은?",
+    "a": [
+     "written",
+     "writing"
+    ],
+    "x": "편지는 '쓰이는' 대상이므로 과거분사예요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "감정 분사: -ing와 -ed",
+   "body": "- **-ing**: 감정을 **일으키는** 쪽 (exciting game = 흥미진진한 경기)\n- **-ed**: 감정을 **느끼는** 쪽 (excited fans = 신이 난 팬들)\n- 사람이 주어라고 항상 -ed는 아니에요. 그 사람이 감정을 '주는지, 받는지' 보세요.",
+   "ex": [
+    {
+     "c": "S:The game=그 경기는|V:was=~였다|C:exciting=흥미진진한",
+     "t": "그 경기는 흥미진진했다."
+    },
+    {
+     "c": "S:The fans=팬들은|V:were=~였다|C:excited=신이 난",
+     "t": "팬들은 신이 났다."
+    }
+   ],
+   "tip": "I was boring.은 '나는 지루한 사람이었다'라는 뜻이 돼요. 지루함을 느꼈다면 bored예요.",
+   "check": {
+    "q": "I was ______ by the news.에 알맞은 것은?",
+    "a": [
+     "surprised",
+     "surprising"
+    ],
+    "x": "내가 놀라움을 '느낀' 것이므로 -ed예요."
+   }
+  }
+ ],
  "words": [
   "desk=책상",
   "mine=나의 것",

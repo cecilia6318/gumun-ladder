@@ -2,6 +2,136 @@
  "title": "목적어와 보어",
  "goal": "목적어(O)와 목적격보어(OC)를 찾고 3·4·5형식을 구별한다.",
  "tip": "동사 뒤에 명사가 둘 오면, '~에게 ~을'이면 4형식(IO+DO)이고 '목적어 = 보어' 관계이면 5형식(O+OC)입니다.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "3형식: 동사 + 목적어(~을/를)",
+   "body": "**목적어(O)**는 동사의 동작을 받는 대상이에요. 보통 '~을/를'로 해석해요.\n- 목적어 자리에는 명사(구)가 와요.\n- discuss, reach, enter, marry, resemble은 우리말 때문에 전치사를 붙이기 쉽지만 **바로 목적어**를 써요.",
+   "ex": [
+    {
+     "c": "S:She=그녀는|V:opened=열었다|O:the window=창문을",
+     "t": "그녀는 창문을 열었다."
+    },
+    {
+     "c": "S:We=우리는|V:discussed=논의했다|O:the plan=그 계획을",
+     "t": "우리는 그 계획을 논의했다."
+    }
+   ],
+   "tip": "discuss about, reach at, marry with는 틀린 표현이에요.",
+   "check": {
+    "q": "We discussed ______ the plan.에 들어갈 말은?",
+    "a": [
+     "아무것도 넣지 않는다",
+     "about",
+     "on",
+     "with"
+    ],
+    "x": "discuss는 전치사 없이 목적어를 바로 쓰는 동사예요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "4형식: ~에게(IO) ~을(DO)",
+   "body": "동사 뒤에 **사람(~에게) + 사물(~을)**이 차례로 오면 4형식이에요.\n- 사람 = **간접목적어(IO)**, 사물 = **직접목적어(DO)**\n- 4형식 동사: give, send, show, tell, teach, lend, buy, make, cook, get, ask",
+   "ex": [
+    {
+     "c": "S:My aunt=이모가|V:sent=보내 주셨다|IO:me=나에게|DO:a birthday card=생일 카드를",
+     "t": "이모가 나에게 생일 카드를 보내 주셨다."
+    },
+    {
+     "c": "S:Dad=아빠가|V:cooked=요리해 주셨다|IO:us=우리에게|DO:spaghetti=스파게티를",
+     "t": "아빠가 우리에게 스파게티를 요리해 주셨다."
+    }
+   ],
+   "tip": "순서는 항상 '사람 → 사물'이에요. sent a card me처럼 쓰지 않아요.",
+   "check": {
+    "q": "My aunt sent me a birthday card.에서 간접목적어는?",
+    "a": [
+     "me",
+     "a birthday card",
+     "My aunt",
+     "sent"
+    ],
+    "x": "'~에게'에 해당하는 me가 간접목적어예요."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "4형식을 3형식으로 바꾸기",
+   "body": "4형식은 **사물 + 전치사 + 사람** 순서의 3형식으로 바꿀 수 있어요.\n- **to**: give, send, show, tell, teach, lend (상대에게 건네는 동작)\n- **for**: buy, make, cook, get, find (상대를 위해 해 주는 동작)\n- **of**: ask",
+   "ex": [
+    {
+     "c": "S:My aunt=이모가|V:sent=보내 주셨다|O:a birthday card=생일 카드를|M:to me=나에게",
+     "t": "이모가 나에게 생일 카드를 보내 주셨다."
+    },
+    {
+     "c": "S:Dad=아빠가|V:cooked=요리해 주셨다|O:spaghetti=스파게티를|M:for us=우리를 위해",
+     "t": "아빠가 우리를 위해 스파게티를 요리해 주셨다."
+    }
+   ],
+   "tip": "3형식으로 바꾸면 'to/for + 사람'은 수식어(M)가 돼요.",
+   "check": {
+    "q": "He bought a gift ______ his mother.에 알맞은 것은?",
+    "a": [
+     "for",
+     "to",
+     "of",
+     "at"
+    ],
+    "x": "buy는 '~을 위해 사 주다'라서 for를 써요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "5형식: 목적어 + 목적격보어",
+   "body": "동사 뒤의 두 덩어리가 **목적어 = 보어** 관계이면 5형식이에요.\n- **목적격보어(OC)**는 목적어가 무엇인지, 어떤 상태인지 설명해요.\n- 5형식 동사: make, keep, leave, find, call, name, elect, consider",
+   "ex": [
+    {
+     "c": "S:The song=그 노래는|V:made=만들었다|O:him=그를|OC:famous=유명하게",
+     "t": "그 노래가 그를 유명하게 만들었다."
+    },
+    {
+     "c": "S:We=우리는|V:named=이름 지었다|O:the puppy=강아지를|OC:Bori=보리라고",
+     "t": "우리는 강아지 이름을 보리라고 지었다."
+    }
+   ],
+   "tip": "4형식과 헷갈리면 '목적어 = 보어'를 확인하세요. him = famous ✓, me ≠ a card ✗",
+   "check": {
+    "q": "We named the puppy Bori.는 몇 형식인가요?",
+    "a": [
+     "5형식",
+     "4형식",
+     "3형식",
+     "2형식"
+    ],
+    "x": "the puppy = Bori 관계이므로 5형식이에요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "목적격보어 자리에는 형용사",
+   "body": "keep, leave, find, make + 목적어 뒤의 보어 자리에는 **형용사**가 와요.\n- '~하게'로 해석되어도 부사는 쓰지 않아요.\n- 목적어가 동작을 '받는' 관계면 과거분사(p.p.)를 써요: keep the door closed",
+   "ex": [
+    {
+     "c": "S:You=너는|V:should keep=유지해야 한다|O:your room=네 방을|OC:clean=깨끗하게",
+     "t": "너는 방을 깨끗하게 유지해야 한다."
+    },
+    {
+     "c": "S:I=나는|V:found=알게 되었다|O:the test=그 시험이|OC:easy=쉽다는 것을",
+     "t": "나는 그 시험이 쉽다는 것을 알게 되었다."
+    }
+   ],
+   "tip": "keep your room cleanly, found the test easily는 틀려요.",
+   "check": {
+    "q": "You should keep your room ______.에 알맞은 것은?",
+    "a": [
+     "clean",
+     "cleanly"
+    ],
+    "x": "목적격보어 자리에는 형용사가 와요."
+   }
+  }
+ ],
  "words": [
   "scarf=목도리",
   "warm=따뜻한",

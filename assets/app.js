@@ -5,12 +5,12 @@ const PASS=10,NQ=12,PRAC_MIN=8,RETRY=4;
 const STAGES=[
  {k:'slides',t:'단어 카드',d:'카드를 모두 넘겨 보기'},
  {k:'meaning',t:'뜻 맞추기',d:'20문제 중 16개 이상',n:20,pass:16,types:['m']},
- {k:'spelling',t:'단어 쓰기',d:'15문제 중 11개 이상',n:15,pass:11,types:['s']},
+ {k:'spelling',t:'단어 고르기',d:'15문제 중 12개 이상',n:15,pass:12,types:['w']},
  {k:'match',t:'짝 맞추기',d:'4판 · 실수 8번 이하',rounds:4,size:6,maxMiss:8},
- {k:'quiz',t:'최종 퀴즈',d:'25문제 중 20개 이상',n:25,pass:20,mix:{m:10,w:10,s:5}}];
+ {k:'quiz',t:'최종 퀴즈',d:'25문제 중 20개 이상',n:25,pass:20,mix:{m:13,w:12}}];
 const $=s=>document.querySelector(s);
-const def=()=>({id:'',name:'',placed:false,cur:0,passed:{},voc:{},prac:{},wrong:[],tests:[],need:{},syn:{},rd:{},ans:0,cor:0,last:0});
-let L=[],P=null,V='login',lvSel=0,C=null,Q=null,VQ=null,VM=null,VS=null,VR=null,RQ=null,warn='',syncState='',loginErr='',busy=false;
+const def=()=>({id:'',name:'',placed:false,cur:0,passed:{},voc:{},prac:{},wrong:[],tests:[],need:{},syn:{},rd:{},les:{},ans:0,cor:0,last:0});
+let L=[],P=null,V='login',lvSel=0,C=null,Q=null,VQ=null,VM=null,VS=null,VR=null,RQ=null,LQ=null,warn='',syncState='',loginErr='',busy=false;
 let saving=Promise.resolve(),pendingSave=false;
 
 /* ---------- 저장 ---------- */
@@ -41,6 +41,8 @@ const readingDone=lv=>RD(lv).every(r=>rdOk(lv,r.id));
 const synDone=lv=>!!P.syn[lv]||!!P.passed[lv];
 function tryPass(lv){if(!P.passed[lv]&&P.syn[lv]&&readingDone(lv)){P.passed[lv]='test';if(lv+1<L.length)P.cur=Math.max(P.cur,lv+1);return true}return false}
 const RD_PASS=n=>Math.ceil(n*2/3);
+const LSN=lv=>L[lv].lessons||[];
+const lessonDone=lv=>!LSN(lv).length||!!(P.les||{})[lv]||synDone(lv)||pracIds(lv).length>0;
 const nextStage=lv=>{for(let s=0;s<STAGES.length;s++)if(!stageDone(lv,s))return s;return -1};
 
 function nav(){const n=$('#nav');if(!P){n.innerHTML='';return}
@@ -50,7 +52,7 @@ function nav(){const n=$('#nav');if(!P){n.innerHTML='';return}
    `<span class="who">${esc(P.name)} · ${esc(P.id)}</span><button class="nb" data-act="logout">나가기</button>`+(API?`<span id="sync" class="sync">${esc(syncState)}</span>`:'')}
 const VIEWS={};
 function render(keep){nav();const y=window.scrollY;const f=VIEWS[V]||VIEWS.home;
-  $('#app').innerHTML=(warn&&!['card','test','vq','match','slides','read'].includes(V)?`<div class="note">${esc(warn)}</div>`:'')+f();
+  $('#app').innerHTML=(warn&&!['card','test','vq','match','slides','read','lesson'].includes(V)?`<div class="note">${esc(warn)}</div>`:'')+f();
   window.scrollTo({top:keep?y:0})}
 const rr=()=>render(true);
 
@@ -71,7 +73,7 @@ async function doLogin(name,id){loginErr='';busy=true;render();
       else throw new Error(r&&r.error)}
     catch(e){warn='기록 저장 서버에 연결하지 못했어요. 지금은 이 기기에 저장하고, 연결되면 다시 저장합니다.'}}
   let p=remote&&(!local||(+remote.last||0)>=(+local.last||0))?remote:local;
-  P=Object.assign(def(),p||{});P.id=id;P.name=name;busy=false;P.syn=P.syn||{};P.rd=P.rd||{};(P.tests||[]).forEach(t=>{if(t.ok)P.syn[t.lv]=1});
+  P=Object.assign(def(),p||{});P.id=id;P.name=name;busy=false;P.syn=P.syn||{};P.rd=P.rd||{};P.les=P.les||{};(P.tests||[]).forEach(t=>{if(t.ok)P.syn[t.lv]=1});
   if(!p){P.last=Date.now();save();V='placeIntro'}else{saveLocal();if(API&&ok&&local&&(!remote||(+local.last||0)>(+remote.last||0)))save();V='home'}
   render()}
 
@@ -84,7 +86,8 @@ VIEWS.placeIntro=()=>`<div class="card pop"><h1>${esc(P.name)}님, 어디서부�
 VIEWS.home=()=>{const passed=Object.keys(P.passed).length,acc=P.ans?Math.round(P.cor/P.ans*100):0,cur=Math.min(P.cur,L.length-1),vd=vocabDone(cur),ns=nextStage(cur);
   const nx=L[cur].items.find(it=>it.id===nextId(cur))||L[cur].items[0];
   return `<h1>${esc(P.name)}님의 구문 사다리</h1><p class="sub">학번 ${esc(P.id)} · 지금 단계: ${cur+1}. ${esc(L[cur].title)}</p>
-<div class="card pop">${vd&&synDone(cur)&&!P.passed[cur]&&!readingDone(cur)?`<p class="lab">${cur+1}단계 독해 · 지문 ${RD(cur).filter(r=>rdOk(cur,r.id)).length}/${RD(cur).length} 통과</p><p class="qm" style="margin:4px 0 12px;font-family:Newsreader,serif">${esc((RD(cur).find(r=>!rdOk(cur,r.id))||RD(cur)[0]).title)}</p>
+<div class="card pop">${vd&&!lessonDone(cur)?`<p class="lab">${cur+1}단계 개념 익히기 · ${LSN(cur).length}장</p><p class="qm" style="margin:4px 0 12px">${esc(L[cur].title)}</p>
+<div class="row"><button class="btn pri" data-act="lesson" data-lv="${cur}">개념 익히기 시작</button><button class="btn" data-act="level" data-lv="${cur}">단계 보기</button></div>`:vd&&synDone(cur)&&!P.passed[cur]&&!readingDone(cur)?`<p class="lab">${cur+1}단계 독해 · 지문 ${RD(cur).filter(r=>rdOk(cur,r.id)).length}/${RD(cur).length} 통과</p><p class="qm" style="margin:4px 0 12px;font-family:Newsreader,serif">${esc((RD(cur).find(r=>!rdOk(cur,r.id))||RD(cur)[0]).title)}</p>
 <div class="row"><button class="btn pri" data-act="readNext" data-lv="${cur}">독해 이어 하기</button><button class="btn" data-act="level" data-lv="${cur}">단계 보기</button></div>`:vd?`<p class="lab">다음에 읽을 문장 · ${cur+1}단계</p>${ann(nx.ch,{hide:true})}
 <div class="row" style="margin-top:12px"><button class="btn pri" data-act="practice" data-lv="${cur}">구문 학습 이어 하기</button><button class="btn" data-act="level" data-lv="${cur}">단계 보기</button></div>`:
 `<p class="lab">${cur+1}단계 어휘부터 익혀요</p><p class="qm" style="margin:4px 0 12px">${esc(STAGES[ns<0?0:ns].t)} <span class="sub" style="font-size:15px;font-weight:400">· 어휘 ${L[cur].W.length}개</span></p>
@@ -97,7 +100,7 @@ ${!P.placed?`<div class="note">아직 진단 테스트를 보지 않았어요. <
 
 /* ---------- 단계 화면 ---------- */
 VIEWS.level=()=>{const lv=lvSel,l=L[lv],n=pracIds(lv).length,need=P.need[lv]||0,done=!!P.passed[lv],vd=vocabDone(lv);
-  const can=vd&&n>=PRAC_MIN&&!need,why=!vd?'어휘 최종 퀴즈를 통과하면 구문 학습이 열려요.':synDone(lv)?'구문 테스트를 통과했어요. 아래 독해 지문을 모두 통과하면 다음 단계가 열려요.':n<PRAC_MIN?`문장을 ${PRAC_MIN}개 이상 학습하면 통과 테스트를 볼 수 있어요 (지금 ${n}개).`:need?`지난 테스트를 통과하지 못했어요. 문장 ${need}개를 더 학습하면 다시 도전할 수 있어요.`:`${NQ}문제 중 ${PASS}문제 이상 맞히면 통과, 다음 단계가 열려요.`;
+  const can=vd&&n>=PRAC_MIN&&!need,why=!vd?'어휘 최종 퀴즈를 통과하면 구문 학습이 열려요.':!lessonDone(lv)?'개념 익히기를 마치면 문장 연습이 열려요.':synDone(lv)?'구문 테스트를 통과했어요. 아래 독해 지문을 모두 통과하면 다음 단계가 열려요.':n<PRAC_MIN?`문장을 ${PRAC_MIN}개 이상 학습하면 통과 테스트를 볼 수 있어요 (지금 ${n}개).`:need?`지난 테스트를 통과하지 못했어요. 문장 ${need}개를 더 학습하면 다시 도전할 수 있어요.`:`${NQ}문제 중 ${PASS}문제 이상 맞히면 통과, 다음 단계가 열려요.`;
   const tests=P.tests.filter(t=>t.lv===lv).slice(-5).reverse();
   return `<p class="lab">${lv+1}단계</p><h1>${esc(l.title)}</h1><p class="sub">${esc(l.goal)}</p>
 <div class="sec"><span class="num">1</span><h2>어휘 익히기 <span class="sub" style="font-size:15px;font-weight:400">· ${l.W.length}개</span></h2></div>
@@ -105,13 +108,14 @@ VIEWS.level=()=>{const lv=lvSel,l=L[lv],n=pracIds(lv).length,need=P.need[lv]||0,
 <div class="track">${STAGES.map((s,i)=>{const d=stageDone(lv,i),open=stageOpen(lv,i),nx=!d&&open;
   return `<button class="tk${d?' done':''}${nx?' next':''}" data-act="stage" data-lv="${lv}" data-s="${i}" ${open?'':'disabled'}><b>${i+1}. ${s.t}</b><span>${d?'통과 ✓':open?esc(s.d):'잠김'}</span></button>`}).join('')}</div>
 <div class="sec"><span class="num">2</span><h2>구문 학습</h2></div>
-<div class="${vd?'':'locked'}"><div class="card" style="margin-top:8px"><p class="lab">읽기 요령</p><p style="margin:0">${esc(l.tip)}</p>${legend(roleSet(lv))}</div>
-<div class="row" style="margin:18px 0"><button class="btn pri" data-act="practice" data-lv="${lv}" ${vd?'':'disabled'}>${n<l.items.length?'다음 문장 학습':'복습하기 (무작위)'}</button>
+<div class="${vd?'':'locked'}">${LSN(lv).length?`<div class="card" style="margin-top:8px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><p class="lab" style="margin:0">먼저 · 개념 익히기</p><p style="margin:2px 0 0;font-weight:600">${LSN(lv).map(x=>esc(x.title)).slice(0,3).join(' · ')}${LSN(lv).length>3?' …':''}</p><p class="sub" style="margin:2px 0 0;font-size:14px">설명 카드 ${LSN(lv).length}장 · 카드마다 확인 문제 1개${(P.les||{})[lv]?' · <b class="o">완료 ✓</b>':''}</p></div><button class="btn ${lessonDone(lv)?'':'pri'}" data-act="lesson" data-lv="${lv}" ${vd?'':'disabled'}>${(P.les||{})[lv]||lessonDone(lv)?'개념 다시 보기':'개념 익히기 시작'}</button></div>`:''}
+<div class="card" style="margin-top:8px"><p class="lab">읽기 요령</p><p style="margin:0">${esc(l.tip)}</p>${legend(roleSet(lv))}</div>
+<div class="row" style="margin:18px 0"><button class="btn pri" data-act="practice" data-lv="${lv}" ${vd&&lessonDone(lv)?'':'disabled'}>${n<l.items.length?'다음 문장 학습':'복습하기 (무작위)'}</button>
 <button class="btn" data-act="testStart" data-lv="${lv}" ${can?'':'disabled'}>${synDone(lv)?'구문 테스트 다시 보기':'구문 통과 테스트'}</button></div>
 <p class="sub">${esc(why)}</p>
 ${tests.length?`<p class="lab">최근 테스트</p><p class="sub">${tests.map(t=>`${t.s}/${t.n}${t.ok?' 통과':''}`).join(' · ')}</p>`:''}
 <h2>이 단계의 문장 ${n}/${l.items.length}</h2><div class="list">${l.items.map(it=>{const did=pracIds(lv).includes(it.id),w=P.wrong.includes(wkey(lv,it.id));
-  return `<button class="li" data-act="practice" data-lv="${lv}" data-id="${esc(it.id)}" ${vd?'':'disabled'}><span class="ck2">${did?'✓':''}</span><span class="en2">${esc(it.en)}</span>${w?'<span class="pill r">오답</span>':''}</button>`}).join('')}</div></div>
+  return `<button class="li" data-act="practice" data-lv="${lv}" data-id="${esc(it.id)}" ${vd&&lessonDone(lv)?'':'disabled'}><span class="ck2">${did?'✓':''}</span><span class="en2">${esc(it.en)}</span>${w?'<span class="pill r">오답</span>':''}</button>`}).join('')}</div></div>
 ${RD(lv).length?`<div class="sec"><span class="num">3</span><h2>독해 <span class="sub" style="font-size:15px;font-weight:400">· 지문 ${RD(lv).length}개</span></h2></div>
 <p class="sub" style="margin:4px 0 0">${synDone(lv)?`지문마다 ${RD_PASS(3)}문제 이상 맞히면 통과예요. ${P.passed[lv]?'':'모든 지문을 통과하면 다음 단계가 열려요.'}`:'구문 통과 테스트를 통과하면 독해가 열려요.'}</p>
 <div class="list" style="margin-top:12px">${RD(lv).map((r,i)=>{const rec=rdRec(lv,r.id),open=synDone(lv);
@@ -130,7 +134,7 @@ VIEWS.slides=()=>{const W=L[VS.lv].W,w=W[VS.i],all=VS.seen.size>=W.length;
 function vhead(lv,s){return `<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${lv+1}단계 어휘 · ${s+1}. ${STAGES[s].t}</p><button class="btn sm" data-act="level" data-lv="${lv}">나가기</button></div>
 <div class="steps" aria-hidden="true">${STAGES.map((_,i)=>`<span class="${i<=s?'on':''}"></span>`).join('')}</div>`}
 
-/* ---------- 어휘: 문제형 (뜻 맞추기 / 단어 쓰기 / 최종 퀴즈) ---------- */
+/* ---------- 어휘: 문제형 (뜻 맞추기 / 단어 고르기 / 최종 퀴즈) ---------- */
 function distract(W,k,field){const used=new Set([W[k][field]]),out=[];for(const j of shuf(W.map((_,j)=>j))){if(j===k||used.has(W[j][field]))continue;used.add(W[j][field]);out.push(j);if(out.length===3)break}return shuf([k,...out])}
 function startVQ(lv,s){const st=STAGES[s],W=L[lv].W;let types=[];
   if(st.mix){for(const t in st.mix)for(let i=0;i<st.mix[t];i++)types.push(t);types=shuf(types)}else types=Array(st.n).fill(st.types[0]);
@@ -176,52 +180,97 @@ function mPick(side,k){if(VM.gone.has(k))return;VM.bad=null;
 function mEnd(){const ok=VM.miss<=STAGES[3].maxMiss;if(ok)markStage(VM.lv,3);
   VR={lv:VM.lv,s:3,ok,line:`실수 ${VM.miss}번`,msg:`실수는 ${STAGES[3].maxMiss}번까지 괜찮아요. 단어 카드를 한 번 더 보고 다시 도전해요.`,wrong:[]};V='vres';render()}
 
+/* ---------- 개념 익히기 ---------- */
+function richText(t){const lines=String(t||'').split('\n');let h='',list=null;
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const close=()=>{if(list){h+=`</${list}>`;list=null}};
+  lines.forEach(ln=>{const b=ln.match(/^\s*-\s+(.*)/),n=ln.match(/^\s*\d+[.)]\s+(.*)/);
+    if(b){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inl(b[1])}</li>`}
+    else if(n){if(list!=='ol'){close();h+='<ol>';list='ol'}h+=`<li>${inl(n[1])}</li>`}
+    else{close();if(ln.trim())h+=`<p>${inl(ln)}</p>`}});close();return h}
+function startLesson(lv){LQ={lv,i:0,ans:{},ord:LSN(lv).map(c=>shuf((c.check&&c.check.a||[]).map((_,k)=>k)))};V='lesson';render()}
+VIEWS.lesson=()=>{const cards=LSN(LQ.lv),n=cards.length,c=cards[LQ.i],ch=c.check,ans=LQ.ans[LQ.i],done=ans!==undefined||!ch;
+  return `<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${LQ.lv+1}단계 · 개념 익히기 · ${LQ.i+1}/${n}</p><button class="btn sm" data-act="level" data-lv="${LQ.lv}">나가기</button></div>
+<div class="steps" aria-hidden="true">${cards.map((_,j)=>`<span class="${j<=LQ.i?'on':''}"></span>`).join('')}</div>
+<article class="card lesson pop"><h1 style="font-size:clamp(24px,3.6vw,30px)">${esc(c.title)}</h1><div class="lbody">${richText(c.body)}</div>
+${(c.ex||[]).length?`<p class="lab" style="margin-top:18px">예문</p>${c.ex.map(e=>{const xs=G.parseChunks(e.c);return `<div class="exbox">${ann(xs,{ko:true})}<p class="ko-t" style="margin:8px 0 0">${esc(e.t)}</p></div>`}).join('')}`:''}
+${c.tip?`<div class="tipbox"><b>자주 하는 실수</b> ${esc(c.tip)}</div>`:''}</article>
+${ch?`<div class="card" style="margin-top:12px"><p class="lab">확인 문제</p><p class="qq" style="margin-top:0">${esc(ch.q)}</p>
+<div class="opts ${ch.a.length<=2?'two':''}">${LQ.ord[LQ.i].map(o=>`<button class="opt${done?(o===0?' ok':o===ans?' no':''):''}" data-act="lAns" data-o="${o}" ${done?'disabled':''}>${esc(ch.a[o])}</button>`).join('')}</div>
+${done?`<div class="ex"><b class="${ans===0?'o':'x'}">${ans===0?'정답!':'다시 확인해요.'}</b> ${esc(ch.x)}</div>`:''}</div>`:''}
+<div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" data-act="lMove" data-d="-1" ${LQ.i?'':'disabled'}>← 이전 카드</button>
+${LQ.i<n-1?`<button class="btn pri" data-act="lMove" data-d="1" ${done?'':'disabled'}>${done?'다음 카드 →':'확인 문제를 풀면 넘어갈 수 있어요'}</button>`:`<button class="btn pri" data-act="lDone" ${done?'':'disabled'}>개념 익히기 완료</button>`}</div>`};
+VIEWS.ldone=()=>`<div class="card pop" style="text-align:center"><p class="lab">${LQ.lv+1}단계 개념 익히기</p><h1>개념 익히기를 마쳤어요</h1><p class="sub">확인 문제 ${Object.values(LQ.ans).filter(a=>a===0).length}/${LSN(LQ.lv).filter(c=>c.check).length}개 정답. 이제 문장으로 연습해 봐요.</p>
+<div class="row" style="justify-content:center"><button class="btn pri" data-act="practice" data-lv="${LQ.lv}">문장 연습 시작</button><button class="btn" data-act="lesson" data-lv="${LQ.lv}">개념 다시 보기</button><button class="btn" data-act="level" data-lv="${LQ.lv}">단계로</button></div></div>`;
+
 /* ---------- 구문 학습 카드 ---------- */
+const SPLITW=new Set(['who','whom','whose','which','that','what','where','when','why','how','to','in','on','at','for','with','of','from','by','about','near','under','after','before','during','than','as','if','because','although','while','until','so','along','across','over','into','through','around','behind','without','but','and','or','since','unless','whether','whatever','whoever','however','whenever','wherever']);
+function pieces(ch){const out=[];ch.forEach(c=>{const w=c.en.split(/\s+/).filter(Boolean);let cur=[];
+  w.forEach((x,i)=>{const k=x.toLowerCase().replace(/[^a-z]/g,'');if(i>0&&cur.length&&SPLITW.has(k)&&!(cur.length===1&&/^[,]/.test(cur[0]))){out.push(cur.join(' '));cur=[]}cur.push(x)});if(cur.length)out.push(cur.join(' '))});
+  const fin=[];out.forEach(seg=>{const w=seg.split(' ');if(w.length<=4){fin.push(seg);return}for(let i=0;i<w.length;){const left=w.length-i,take=left<=4?left:3;fin.push(w.slice(i,i+take).join(' '));i+=take}});return fin}
+const shufNot=n=>{let a=shuf(Array.from({length:n},(_,i)=>i));if(n>1&&a.every((v,k)=>v===k))a.reverse();return a};
 function startCard(lv,id,src='level',queue=[]){const it=itemById(lv,id);if(!it){V='level';lvSel=lv;render();return}
-  C={lv,id,src,queue,step:1,sel:0,lab:{},checked:false,err:0,err1:0,fo:shuf([0,1,2,3]),fa:null,pick:[],pool:shuf(it.ch.map((_,k)=>k)),oc:null};
-  if(C.pool.every((v,k)=>v===k))C.pool.reverse();V='card';render()}
+  const pc=pieces(it.ch);
+  C={lv,id,src,queue,step:1,sel:0,lab:{},checked:false,err:0,err1:0,fo:shuf([0,1,2,3]),fa:null,gpick:[],gpool:shufNot(it.ch.length),gok:null,pc,pick:[],pool:shufNot(pc.length),oc:null};
+  V='card';render()}
+const STEPN=['성분 표시','끊어 해석','구조 확인','어구 배열','정리'];
 VIEWS.card=()=>{const it=itemById(C.lv,C.id),ch=it.ch,num=L[C.lv].items.indexOf(it)+1;
   const head=`<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${C.src==='review'?'오답 복습 · ':''}${C.lv+1}단계 · ${esc(L[C.lv].title)} · 문장 ${num}</p><button class="btn sm" data-act="${C.src==='review'?'review':'level'}" data-lv="${C.lv}">나가기</button></div>
-<div class="steps" aria-hidden="true">${[1,2,3,4].map(s=>`<span class="${s<=C.step?'on':''}"></span>`).join('')}</div>`;
+<div class="steps" aria-hidden="true">${[1,2,3,4,5].map(s=>`<span class="${s<=C.step?'on':''}" title="${STEPN[s-1]}"></span>`).join('')}</div>`;
   if(C.step===1){const rs=roleSet(C.lv);
     return head+`<div class="card"><p class="lab">1단계 · 성분 표시하기</p><p class="sub" style="margin:0 0 8px">덩어리를 누르고, 아래에서 알맞은 성분을 고르세요.</p>
 <div class="sent">${ch.map((c,k)=>{const a=C.lab[k],bad=C.checked&&a!==c.r;
   return (k?'<span class="sl" aria-hidden="true">/</span>':'')+`<button class="ck r-${C.checked?c.r:(a||'x')}${!C.checked&&C.sel===k?' sel':''}${bad?' bad':''}" data-act="pickChunk" data-k="${k}" ${C.checked?'disabled':''}><span class="en">${esc(c.en)}</span><span class="tag">${a?esc(a):'?'}</span>${bad?`<span class="fix">정답 ${esc(c.r)}</span>`:''}</button>`}).join('')}</div>
-${C.checked?`<div class="ex">${C.err1?`<b class="x">${C.err1}개를 고쳐야 해요.</b> 색깔 밑줄이 정답이에요.`:'<b class="o">모두 맞았어요!</b>'}</div><button class="btn pri" data-act="step" data-s="2">다음: 구조 확인</button>`:
+${C.checked?`<div class="ex">${C.err1?`<b class="x">${C.err1}개를 고쳐야 해요.</b> 색깔 밑줄이 정답이에요.`:'<b class="o">모두 맞았어요!</b>'}</div><button class="btn pri" data-act="step" data-s="2">다음: 끊어 해석하기</button>`:
 `<div class="pal">${rs.map(r=>`<button class="rb r-${r}" data-act="setRole" data-r="${r}">${r}<small>${ROLES[r]}</small></button>`).join('')}</div>
 <button class="btn pri" data-act="checkRoles" ${Object.keys(C.lab).length===ch.length?'':'disabled'}>확인</button>`}</div>`}
-  if(C.step===2)return head+`<div class="card"><p class="lab">2단계 · 구조 확인</p>${ann(ch)}<p class="qq">${esc(it.q)}</p>
+  if(C.step===2){const done=C.gok!==null;
+    return head+`<div class="card"><p class="lab">2단계 · 끊어 읽고 해석하기</p><p class="sub" style="margin:0 0 8px">영어 덩어리 순서대로, 아래에서 알맞은 뜻을 차례로 누르세요.</p>
+<div class="sent">${ch.map((c,k)=>{const g=C.gpick[k],bad=done&&g!==k;
+  return (k?'<span class="sl" aria-hidden="true">/</span>':'')+`<span class="ck r-${c.r}"><span class="en">${esc(c.en)}</span><span class="tag">${esc(c.r)}</span><span class="ko" style="min-height:1.4em;${bad?'color:var(--red);text-decoration:line-through':g!==undefined?'color:var(--ink);font-weight:600':''}">${g!==undefined?esc(ch[g].ko):(k===C.gpick.length&&!done?'▢ ?':'▢')}</span>${bad?`<span class="fix">${esc(c.ko)}</span>`:''}</span>`}).join('')}</div>
+<div class="row" style="margin-top:14px">${C.gpool.map(k=>`<button class="chip ko${C.gpick.includes(k)?' used':''}" data-act="gPick" data-k="${k}" ${done?'disabled':''}>${esc(ch[k].ko)}</button>`).join('')}</div>
+${done?`<div class="ex"><b class="${C.gok?'o':'x'}">${C.gok?'정확해요!':'뜻을 다시 확인해요.'}</b> 전체 해석: ${esc(it.t)}</div><button class="btn pri" data-act="step" data-s="3">다음: 구조 확인</button>`:
+`<div class="row" style="margin-top:14px"><button class="btn pri" data-act="checkGloss" ${C.gpick.length===ch.length?'':'disabled'}>확인</button><button class="btn" data-act="gUndo" ${C.gpick.length?'':'disabled'}>하나 지우기</button><button class="btn" data-act="gClear">다시 놓기</button></div>`}</div>`}
+  if(C.step===3)return head+`<div class="card"><p class="lab">3단계 · 구조 확인</p>${ann(ch)}<p class="qq">${esc(it.q)}</p>
 <div class="opts">${C.fo.map(o=>{const cls=C.fa===null?'':o===0?' ok':o===C.fa?' no':'';return `<button class="opt${cls}" data-act="focus" data-o="${o}" ${C.fa!==null?'disabled':''}>${esc(it.a[o])}</button>`}).join('')}</div>
-${C.fa!==null?`<div class="ex"><b class="${C.fa===0?'o':'x'}">${C.fa===0?'정답!':'아쉬워요.'}</b> ${esc(it.x)}</div><button class="btn pri" data-act="step" data-s="3">다음: 어순 배열</button>`:''}</div>`;
-  if(C.step===3)return head+`<div class="card"><p class="lab">3단계 · 해석을 보고 덩어리를 순서대로 배열하기</p><p class="ko-t">${esc(it.t)}</p>
-<div class="tray">${C.pick.map((k,j)=>`<button class="chip" data-act="unpick" data-j="${j}" ${C.oc!==null?'disabled':''}>${esc(ch[k].en)}</button>`).join('')||'<span class="sub" style="margin:0 6px">아래 덩어리를 차례로 누르세요</span>'}</div>
-<div class="row">${C.pool.map(k=>`<button class="chip${C.pick.includes(k)?' used':''}" data-act="pick" data-k="${k}" ${C.oc!==null?'disabled':''}>${esc(ch[k].en)}</button>`).join('')}</div>
-${C.oc===null?`<div class="row" style="margin-top:14px"><button class="btn pri" data-act="checkOrder" ${C.pick.length===ch.length?'':'disabled'}>확인</button><button class="btn" data-act="clearPick">다시 놓기</button></div>`:
-`<div class="ex"><b class="${C.oc?'o':'x'}">${C.oc?'정확해요!':'순서가 달라요.'}</b> 정답: <span style="font-family:Newsreader,serif;font-size:18px">${esc(it.en)}</span></div><button class="btn pri" data-act="step" data-s="4">직독직해 보기</button>`}</div>`;
+${C.fa!==null?`<div class="ex"><b class="${C.fa===0?'o':'x'}">${C.fa===0?'정답!':'아쉬워요.'}</b> ${esc(it.x)}</div><button class="btn pri" data-act="step" data-s="4">다음: 어구 배열하기</button>`:''}</div>`;
+  if(C.step===4)return head+`<div class="card"><p class="lab">4단계 · 뜻에 맞게 어구를 배열해 문장 완성하기</p><p class="ko-t">${esc(it.t)}</p>
+${orderUI(C.pc,C.pick,C.pool,C.oc!==null,'pick','unpick')}
+${C.oc===null?`<div class="row" style="margin-top:14px"><button class="btn pri" data-act="checkOrder" ${C.pick.length===C.pc.length?'':'disabled'}>확인</button><button class="btn" data-act="clearPick">다시 놓기</button></div>`:
+`<div class="ex"><b class="${C.oc?'o':'x'}">${C.oc?'정확해요!':'순서가 달라요.'}</b> 정답: <span style="font-family:Newsreader,serif;font-size:18px">${esc(it.en)}</span></div><button class="btn pri" data-act="step" data-s="5">정리 보기</button>`}</div>`;
   const more=C.src==='review'?C.queue.length:1;
   return head+`<div class="card pop"><p class="lab">정리 · 끊어 읽고 앞에서부터 해석하기</p>${ann(ch,{ko:true})}<p class="ko-t">${esc(it.t)}</p>
 <div class="ex">${C.err?`<b class="x">${C.err}곳에서 실수했어요.</b> 이 문장은 오답노트에 담겼어요.`:`<b class="o">완벽해요!</b>${C.src==='review'?' 오답노트에서 지웠어요.':''}`}</div>
 <div class="row">${more?`<button class="btn pri" data-act="nextCard">다음 문장</button>`:''}<button class="btn" data-act="${C.src==='review'?'review':'level'}" data-lv="${C.lv}">${C.src==='review'?'오답노트로':'단계로 돌아가기'}</button></div></div>`};
+function orderUI(pc,pick,pool,done,pa,ua){return `<div class="tray" aria-label="내가 만든 문장">${pick.map((k,j)=>`<button class="chip" data-act="${ua}" data-j="${j}" ${done?'disabled':''}>${esc(pc[k])}</button>`).join('')||'<span class="sub" style="margin:0 6px">아래 어구를 문장 순서대로 누르세요. 잘못 놓은 어구는 다시 누르면 빠져요.</span>'}</div>
+<div class="row">${pool.map(k=>`<button class="chip${pick.includes(k)?' used':''}" data-act="${pa}" data-k="${k}" ${done?'disabled':''}>${esc(pc[k])}</button>`).join('')}</div>`}
+const sameOrder=(pc,pick)=>pick.length===pc.length&&pick.every((k,j)=>pc[k]===pc[j]);
 function finishCard(){const k=wkey(C.lv,C.id);P.prac[C.lv]=P.prac[C.lv]||[];if(!P.prac[C.lv].includes(C.id))P.prac[C.lv].push(C.id);
   P.wrong=P.wrong.filter(x=>x!==k);if(C.err)P.wrong.push(k);if(P.need[C.lv])P.need[C.lv]--;save()}
 
 /* ---------- 구문 테스트 · 진단 ---------- */
 function mkQ(lv,it,type){const q={lv,id:it.id,type,ans:null};
   if(type==='focus')q.o=shuf([0,1,2,3]);
-  else if(type==='role'){const ks=it.ch.map((_,k)=>k),pref=ks.filter(k=>it.ch[k].r!=='M');const pool=pref.length?pref:ks;q.k=pool[Math.random()*pool.length|0];
-    const right=it.ch[q.k].r;q.o=shuf([right,...shuf(roleSet(lv).filter(r=>r!==right)).slice(0,3)])}
-  else{q.pool=shuf(it.ch.map((_,k)=>k));if(q.pool.every((v,k)=>v===k))q.pool.reverse();q.pick=[]}
+  else if(type==='role'||type==='gloss'){const ks=it.ch.map((_,k)=>k),pref=ks.filter(k=>it.ch[k].r!=='M');const pool=pref.length?pref:ks;q.k=pool[Math.random()*pool.length|0];
+    if(type==='role'){const right=it.ch[q.k].r;q.o=shuf([right,...shuf(roleSet(lv).filter(r=>r!==right)).slice(0,3)])}
+    else{const right=it.ch[q.k].ko,seen=new Set([right]),others=[];
+      for(const c of shuf(it.ch))if(!seen.has(c.ko)){seen.add(c.ko);others.push(c.ko)}
+      for(const x of shuf(L[lv].items))for(const c of x.ch)if(others.length<3&&c.r===it.ch[q.k].r&&!seen.has(c.ko)){seen.add(c.ko);others.push(c.ko)}
+      q.o=shuf([right,...others.slice(0,3)])}}
+  else{q.pc=pieces(it.ch);q.pool=shufNot(q.pc.length);q.pick=[]}
   return q}
-function startTest(lv){const items=shuf(L[lv].items).slice(0,NQ),types=shuf(Array.from({length:items.length},(_,i)=>['focus','role','order'][i%3]));
+function startTest(lv){const items=shuf(L[lv].items).slice(0,NQ),types=shuf(Array.from({length:items.length},(_,i)=>['focus','role','gloss','order'][i%4]));
   Q={kind:'test',lv,list:items.map((it,n)=>mkQ(lv,it,types[n])),pos:0,score:0};V='test';render()}
 function startPlace(){const list=[];L.forEach((l,lv)=>shuf(l.items).slice(0,2).forEach(it=>list.push(mkQ(lv,it,'focus'))));Q={kind:'place',list,pos:0,score:0};V='test';render()}
+const markSent=(ch,k)=>`<div class="sent">${ch.map((c,j)=>(j?'<span class="sl" aria-hidden="true">/</span>':'')+`<span class="ck ${j===k?'r-V':'r-x'}"><span class="en">${esc(c.en)}</span><span class="tag">${j===k?'▲':''}</span></span>`).join('')}</div>`;
 VIEWS.test=()=>{const q=Q.list[Q.pos],it=itemById(q.lv,q.id),ch=it.ch,n=Q.list.length,done=q.ans!==null;let body='';
   if(q.type==='focus')body=`${ann(ch)}<p class="qq">${esc(it.q)}</p><div class="opts">${q.o.map(o=>`<button class="opt${done?(o===0?' ok':o===q.ans?' no':''):''}" data-act="tAns" data-v="${o}" ${done?'disabled':''}>${esc(it.a[o])}</button>`).join('')}</div>${done?`<div class="ex">${esc(it.x)}</div>`:''}`;
-  else if(q.type==='role'){const right=ch[q.k].r;body=`<div class="sent">${ch.map((c,k)=>(k?'<span class="sl" aria-hidden="true">/</span>':'')+`<span class="ck ${k===q.k?'r-V':'r-x'}"><span class="en">${esc(c.en)}</span><span class="tag">${k===q.k?'▲':''}</span></span>`).join('')}</div>
+  else if(q.type==='role'){const right=ch[q.k].r;body=`${markSent(ch,q.k)}
 <p class="qq">표시된 덩어리(▲)의 문장 성분은?</p><div class="opts two">${q.o.map(r=>`<button class="opt${done?(r===right?' ok':r===q.ans?' no':''):''}" data-act="tAns" data-v="${r}" ${done?'disabled':''}>${r} · ${ROLES[r]}</button>`).join('')}</div>${done?ann(ch):''}`}
-  else body=`<p class="lab">해석을 보고 덩어리를 순서대로 배열하세요</p><p class="ko-t">${esc(it.t)}</p><div class="tray">${q.pick.map((k,j)=>`<button class="chip" data-act="tUnpick" data-j="${j}" ${done?'disabled':''}>${esc(ch[k].en)}</button>`).join('')}</div>
-<div class="row">${q.pool.map(k=>`<button class="chip${q.pick.includes(k)?' used':''}" data-act="tPick" data-k="${k}" ${done?'disabled':''}>${esc(ch[k].en)}</button>`).join('')}</div>
-${done?`<div class="ex">정답: <span style="font-family:Newsreader,serif;font-size:18px">${esc(it.en)}</span></div>`:`<div class="row" style="margin-top:14px"><button class="btn pri" data-act="tOrder" ${q.pick.length===ch.length?'':'disabled'}>확인</button><button class="btn" data-act="tClear">다시 놓기</button></div>`}`;
+  else if(q.type==='gloss'){const right=ch[q.k].ko;body=`${markSent(ch,q.k)}
+<p class="qq">표시된 덩어리(▲)를 이 문장에 맞게 해석한 것은?</p><div class="opts two">${q.o.map((g,j)=>`<button class="opt${done?(g===right?' ok':g===q.ans?' no':''):''}" data-act="tAns" data-v="${esc(g)}" ${done?'disabled':''}>${esc(g)}</button>`).join('')}</div>${done?`${ann(ch,{ko:true})}<p class="ko-t">${esc(it.t)}</p>`:''}`}
+  else body=`<p class="lab">해석에 맞게 어구를 배열해 문장을 완성하세요</p><p class="ko-t">${esc(it.t)}</p>${orderUI(q.pc,q.pick,q.pool,done,'tPick','tUnpick')}
+${done?`<div class="ex">정답: <span style="font-family:Newsreader,serif;font-size:18px">${esc(it.en)}</span></div>`:`<div class="row" style="margin-top:14px"><button class="btn pri" data-act="tOrder" ${q.pick.length===q.pc.length?'':'disabled'}>확인</button><button class="btn" data-act="tClear">다시 놓기</button></div>`}`;
   return `<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${Q.kind==='place'?'진단 테스트':`${Q.lv+1}단계 통과 테스트 · 기준 ${PASS}/${NQ}`} · ${Q.pos+1}/${n}</p><span class="pill b">맞힌 문제 ${Q.score}</span></div>
 <div class="steps" aria-hidden="true">${Q.list.map((x,j)=>`<span class="${x.ans!==null?(x.ok?'on':'x'):''}"></span>`).join('')}</div>
 <div class="card">${body}${done?`<div class="row" style="margin-top:10px"><b class="${q.ok?'o':'x'}">${q.ok?'정답':'오답'}</b><button class="btn pri" data-act="tNext">${Q.pos+1<n?'다음 문제':'결과 보기'}</button></div>`:''}</div>`};
@@ -290,23 +339,31 @@ const A={
  vAns(d){const q=VQ.list[VQ.pos];if(q.ans!==null)return;vGrade(+d.j===q.k,+d.j)},
  vNext(){if(VQ.pos+1<VQ.list.length){VQ.pos++;render();const i=$('#sp');if(i)i.focus()}else vEnd()},
  mPick(d){mPick(d.side,+d.k)},
- practice(d){const lv=Math.min(+d.lv,P.cur);if(!vocabDone(lv)){lvSel=lv;V='level';render();return}startCard(lv,d.id||nextId(lv))},
+ practice(d){const lv=Math.min(+d.lv,P.cur);if(!vocabDone(lv)){lvSel=lv;V='level';render();return}if(!lessonDone(lv)){startLesson(lv);return}startCard(lv,d.id||nextId(lv))},
+ lesson(d){const lv=Math.min(+d.lv,P.cur);if(!vocabDone(lv)||!LSN(lv).length){lvSel=lv;V='level';render();return}startLesson(lv)},
+ lAns(d){if(LQ.ans[LQ.i]!==undefined)return;LQ.ans[LQ.i]=+d.o;rr()},
+ lMove(d){LQ.i=Math.max(0,Math.min(LSN(LQ.lv).length-1,LQ.i+ +d.d));render()},
+ lDone(){P.les=P.les||{};if(!P.les[LQ.lv])P.les[LQ.lv]=Date.now();save();V='ldone';render()},
  pickChunk(d){C.sel=+d.k;rr()},
  setRole(d){C.lab[C.sel]=d.r;const n=itemById(C.lv,C.id).ch.length;for(let j=1;j<=n;j++){const k=(C.sel+j)%n;if(!C.lab[k]){C.sel=k;break}}rr()},
  checkRoles(){const ch=itemById(C.lv,C.id).ch;C.err1=ch.filter((c,k)=>C.lab[k]!==c.r).length;C.checked=true;P.ans++;if(!C.err1)P.cor++;else C.err++;rr()},
- step(d){C.step=+d.s;if(C.step===4)finishCard();rr()},
+ step(d){C.step=+d.s;if(C.step===5)finishCard();rr()},
+ gPick(d){if(!C.gpick.includes(+d.k))C.gpick.push(+d.k);rr()},
+ gUndo(){C.gpick.pop();rr()},
+ gClear(){C.gpick=[];rr()},
+ checkGloss(){const ch=itemById(C.lv,C.id).ch;C.gok=C.gpick.every((g,k)=>ch[g].ko===ch[k].ko);P.ans++;if(C.gok)P.cor++;else C.err++;rr()},
  focus(d){C.fa=+d.o;P.ans++;if(C.fa===0)P.cor++;else C.err++;rr()},
  pick(d){if(!C.pick.includes(+d.k))C.pick.push(+d.k);rr()},
  unpick(d){C.pick.splice(+d.j,1);rr()},
  clearPick(){C.pick=[];rr()},
- checkOrder(){const ch=itemById(C.lv,C.id).ch;C.oc=C.pick.every((k,j)=>ch[k].en===ch[j].en);P.ans++;if(C.oc)P.cor++;else C.err++;rr()},
+ checkOrder(){C.oc=sameOrder(C.pc,C.pick);P.ans++;if(C.oc)P.cor++;else C.err++;rr()},
  nextCard(){if(C.src==='review'){const q=C.queue;if(!q.length){V='review';render();return}startCard(q[0][0],q[0][1],'review',q.slice(1))}else startCard(C.lv,nextId(C.lv))},
  testStart(d){startTest(+d.lv)},
- tAns(d){const q=Q.list[Q.pos];if(q.ans!==null)return;const it=itemById(q.lv,q.id);q.ans=q.type==='focus'?+d.v:d.v;grade(q,q.type==='focus'?q.ans===0:q.ans===it.ch[q.k].r)},
+ tAns(d){const q=Q.list[Q.pos];if(q.ans!==null)return;const it=itemById(q.lv,q.id);q.ans=q.type==='focus'?+d.v:d.v;grade(q,q.type==='focus'?q.ans===0:q.type==='gloss'?q.ans===it.ch[q.k].ko:q.ans===it.ch[q.k].r)},
  tPick(d){const q=Q.list[Q.pos];if(!q.pick.includes(+d.k))q.pick.push(+d.k);rr()},
  tUnpick(d){Q.list[Q.pos].pick.splice(+d.j,1);rr()},
  tClear(){Q.list[Q.pos].pick=[];rr()},
- tOrder(){const q=Q.list[Q.pos],ch=itemById(q.lv,q.id).ch;q.ans=q.pick.slice();grade(q,q.pick.every((k,j)=>ch[k].en===ch[j].en))},
+ tOrder(){const q=Q.list[Q.pos];q.ans=q.pick.slice();grade(q,sameOrder(q.pc,q.pick))},
  tNext(){if(Q.pos+1<Q.list.length){Q.pos++;render()}else endTest()},
  review(){V='review';render()},
  readStart(d){const lv=Math.min(+d.lv,P.cur);if(!synDone(lv))return;startRead(lv,+d.r)},

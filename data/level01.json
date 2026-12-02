@@ -2,6 +2,134 @@
  "title": "주어와 동사",
  "goal": "문장의 뼈대인 주어(S)와 동사(V)를 찾고, 1형식·2형식을 구별한다.",
  "tip": "동사를 먼저 찾으세요. 동사 앞 덩어리가 주어, 동사 뒤에 '주어가 어떤 상태인지' 말해 주는 말이 오면 보어(C)입니다. 전치사구는 대부분 수식어(M)예요.",
+ "lessons": [
+  {
+   "id": "c1",
+   "title": "문장의 뼈대: 주어와 동사",
+   "body": "영어 문장의 뼈대는 **누가(주어 S) + 어찌하다/이다(동사 V)**예요.\n- 먼저 **동사**를 찾으세요. 그 앞 덩어리 전체가 주어예요.\n- 주어는 한 단어가 아니라 여러 단어로 된 **덩어리**일 때가 많아요.",
+   "ex": [
+    {
+     "c": "S:The tall boy in the blue shirt=파란 셔츠를 입은 키 큰 소년은|V:runs=달린다|M:every morning=매일 아침",
+     "t": "파란 셔츠를 입은 키 큰 소년은 매일 아침 달린다."
+    },
+    {
+     "c": "S:My little sister=내 여동생은|V:laughed=웃었다",
+     "t": "내 여동생은 웃었다."
+    }
+   ],
+   "tip": "주어 덩어리 안에 있는 다른 명사(shirt)를 주어로 착각하지 마세요. 주어의 핵심은 boy예요.",
+   "check": {
+    "q": "The tall boy in the blue shirt runs every morning.에서 주어의 핵심어는?",
+    "a": [
+     "boy",
+     "shirt",
+     "morning",
+     "tall"
+    ],
+    "x": "in the blue shirt는 boy를 꾸미는 말이에요. 동사 runs도 boy(단수)에 맞춘 형태예요."
+   }
+  },
+  {
+   "id": "c2",
+   "title": "1형식: 주어 + 동사 (+ 수식어)",
+   "body": "동사만으로 뜻이 완성되면 **1형식**이에요.\n- 뒤에 붙는 장소·시간·방법은 모두 **수식어(M)**예요.\n- **전치사 + 명사**(at the station, in the park)는 거의 항상 수식어예요.",
+   "ex": [
+    {
+     "c": "S:The bus=그 버스는|V:arrived=도착했다|M:at the station=역에|M:on time=제시간에",
+     "t": "그 버스는 제시간에 역에 도착했다."
+    },
+    {
+     "c": "S:Birds=새들이|V:sing=노래한다|M:in the trees=나무에서",
+     "t": "새들이 나무에서 노래한다."
+    }
+   ],
+   "tip": "수식어가 길어도 문장의 형식은 바뀌지 않아요. 뼈대만 보세요.",
+   "check": {
+    "q": "The bus arrived at the station on time.은 몇 형식인가요?",
+    "a": [
+     "1형식",
+     "2형식",
+     "3형식",
+     "4형식"
+    ],
+    "x": "at the station과 on time은 수식어예요. 뼈대는 The bus arrived(S+V)예요."
+   }
+  },
+  {
+   "id": "c3",
+   "title": "2형식: 주어 + 동사 + 주격보어",
+   "body": "**보어(C)**는 주어가 **무엇인지, 어떤 상태인지** 설명해요. **주어 = 보어** 관계가 성립해요.\n- 2형식 동사: be, become, seem, remain, stay, get, turn, go(나쁜 상태로)\n- 보어 자리에는 **명사나 형용사**가 와요.",
+   "ex": [
+    {
+     "c": "S:My uncle=우리 삼촌은|V:is=~이다|C:a firefighter=소방관",
+     "t": "우리 삼촌은 소방관이다."
+    },
+    {
+     "c": "S:The room=그 방은|V:became=~해졌다|C:quiet=조용한",
+     "t": "그 방은 조용해졌다."
+    }
+   ],
+   "tip": "우리말로 '조용하게'라고 해석돼도 부사 quietly를 쓰면 안 돼요. 보어 자리에는 형용사가 와요.",
+   "check": {
+    "q": "The room became quiet.에서 quiet의 문장 성분은?",
+    "a": [
+     "주격보어",
+     "목적어",
+     "수식어",
+     "주어"
+    ],
+    "x": "the room = quiet(조용한 상태) 관계가 성립하므로 주격보어예요."
+   }
+  },
+  {
+   "id": "c4",
+   "title": "감각동사 + 형용사",
+   "body": "look, sound, smell, taste, feel 뒤에 **형용사**가 오면 '~하게 보이다/들리다/냄새가 나다/맛이 나다/느껴지다'예요.\n- 이때도 형용사는 **주격보어**예요.\n- 명사가 올 때는 **like**를 붙여요: look like + 명사(~처럼 보이다, ~을 닮다).",
+   "ex": [
+    {
+     "c": "S:This bread=이 빵은|V:smells=냄새가 난다|C:delicious=맛있는",
+     "t": "이 빵은 맛있는 냄새가 난다."
+    },
+    {
+     "c": "S:You=너는|V:look=보인다|C:like a movie star=영화배우처럼",
+     "t": "너는 영화배우처럼 보인다."
+    }
+   ],
+   "tip": "smells deliciously, looks happily처럼 부사를 쓰면 틀려요.",
+   "check": {
+    "q": "This bread smells ______.에 알맞은 것은?",
+    "a": [
+     "delicious",
+     "deliciously"
+    ],
+    "x": "감각동사 뒤 보어 자리에는 형용사가 와요."
+   }
+  },
+  {
+   "id": "c5",
+   "title": "There is/are 구문과 수 일치",
+   "body": "**There is/are + 주어**는 '~이 있다'예요. There는 '거기'라고 해석하지 않아요.\n- **진짜 주어는 be동사 뒤**에 있고, 동사는 그 주어에 수를 맞춰요.\n- 다른 문장에서도 동사는 **주어의 핵심어**에 수를 맞춰요. of 뒤 명사는 대부분 꾸미는 말이에요.",
+   "ex": [
+    {
+     "c": "M:There=(유도부사)|V:are=있다|S:three cats=고양이 세 마리가|M:in the yard=마당에",
+     "t": "마당에 고양이 세 마리가 있다."
+    },
+    {
+     "c": "S:The color of the leaves=나뭇잎의 색깔이|V:changes=변한다|M:in fall=가을에",
+     "t": "가을에 나뭇잎의 색깔이 변한다."
+    }
+   ],
+   "tip": "leaves가 복수라서 change를 쓰기 쉬워요. 핵심어는 color(단수)예요.",
+   "check": {
+    "q": "There ______ two books on the desk.에 알맞은 것은?",
+    "a": [
+     "are",
+     "is"
+    ],
+    "x": "진짜 주어 two books가 복수이므로 are예요."
+   }
+  }
+ ],
  "words": [
   "smile=미소 짓다",
   "hospital=병원",
