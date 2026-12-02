@@ -241,11 +241,17 @@ ${C.oc===null?`<div class="row" style="margin-top:14px"><button class="btn pri" 
   const more=C.src==='review'?C.queue.length:1;
   return head+`<div class="card pop"><p class="lab">정리 · 끊어 읽고 앞에서부터 해석하기</p>${ann(ch,{ko:true})}<p class="ko-t">${esc(it.t)}</p>
 <div class="ex">${C.err?`<b class="x">${C.err}곳에서 실수했어요.</b> 이 문장은 오답노트에 담겼어요.`:`<b class="o">완벽해요!</b>${C.src==='review'?' 오답노트에서 지웠어요.':''}`}</div>
-<div class="row">${more?`<button class="btn pri" data-act="nextCard">다음 문장</button>`:''}<button class="btn" data-act="${C.src==='review'?'review':'level'}" data-lv="${C.lv}">${C.src==='review'?'오답노트로':'단계로 돌아가기'}</button></div></div>`};
+${C.src==='review'?`<div class="row">${more?`<button class="btn pri" data-act="nextCard">다음 문장</button>`:''}<button class="btn" data-act="review">오답노트로</button></div>`:(()=>{
+  const tot=L[C.lv].items.length,n=pracIds(C.lv).length,need=P.need[C.lv]||0,left=Math.max(0,PRAC_MIN-n),canTest=!left&&!need,sd=synDone(C.lv);
+  const msg=sd?(n<tot?`구문 테스트는 이미 통과했어요. 남은 문장은 원할 때 더 연습해도 돼요.`:`이 단계 문장을 모두 학습했어요.`):need?`문장 ${need}개를 더 학습하면 통과 테스트에 다시 도전할 수 있어요.`:left?`문장 ${left}개를 더 학습하면 통과 테스트를 볼 수 있어요.`:`통과 테스트를 볼 수 있어요! 더 연습하고 싶으면 다음 문장을 계속해도 돼요.`;
+  return `<div class="progbox"><div class="row" style="justify-content:space-between"><b>이 단계 학습 문장 ${n} / ${tot}</b><span class="sub" style="margin:0;font-size:14px">이번에 ${sessN}문장 학습</span></div>
+<span class="bar" style="margin:8px 0"><i style="width:${n/tot*100}%"></i></span><p style="margin:0">${esc(msg)}</p></div>
+<div class="row">${canTest&&!sd?`<button class="btn pri" data-act="testStart" data-lv="${C.lv}">통과 테스트 보기</button><button class="btn" data-act="nextCard">다음 문장 더 연습</button>`:`<button class="btn ${sd?'':'pri'}" data-act="nextCard">다음 문장</button>${sd&&!P.passed[C.lv]?`<button class="btn pri" data-act="readNext" data-lv="${C.lv}">독해 하러 가기</button>`:''}`}<button class="btn" data-act="level" data-lv="${C.lv}">그만하고 단계로</button></div>`})()}</div>`};
 function orderUI(pc,pick,pool,done,pa,ua){return `<div class="tray" aria-label="내가 만든 문장">${pick.map((k,j)=>`<button class="chip" data-act="${ua}" data-j="${j}" ${done?'disabled':''}>${esc(pc[k])}</button>`).join('')||'<span class="sub" style="margin:0 6px">아래 어구를 문장 순서대로 누르세요. 잘못 놓은 어구는 다시 누르면 빠져요.</span>'}</div>
 <div class="row">${pool.map(k=>`<button class="chip${pick.includes(k)?' used':''}" data-act="${pa}" data-k="${k}" ${done?'disabled':''}>${esc(pc[k])}</button>`).join('')}</div>`}
 const sameOrder=(pc,pick)=>pick.length===pc.length&&pick.every((k,j)=>pc[k]===pc[j]);
-function finishCard(){const k=wkey(C.lv,C.id);P.prac[C.lv]=P.prac[C.lv]||[];if(!P.prac[C.lv].includes(C.id))P.prac[C.lv].push(C.id);
+let sessN=0;
+function finishCard(){sessN++;const k=wkey(C.lv,C.id);P.prac[C.lv]=P.prac[C.lv]||[];if(!P.prac[C.lv].includes(C.id))P.prac[C.lv].push(C.id);
   P.wrong=P.wrong.filter(x=>x!==k);if(C.err)P.wrong.push(k);if(P.need[C.lv])P.need[C.lv]--;save()}
 
 /* ---------- 구문 테스트 · 진단 ---------- */
@@ -328,7 +334,7 @@ const A={
  placeIntro(){V='placeIntro';render()},
  placeStart(){startPlace()},
  placeSkip(){P.placed=true;save();lvSel=0;V='level';render()},
- level(d){lvSel=Math.min(+d.lv||0,P.cur);V='level';render()},
+ level(d){sessN=0;lvSel=Math.min(+d.lv||0,P.cur);V='level';render()},
  stage(d){const lv=Math.min(+d.lv,P.cur),s=+d.s;if(!stageOpen(lv,s))return;
    if(s===0){VS={lv,i:0,flip:false,seen:new Set([0])};V='slides';render()}else if(s===3)startMatch(lv);else startVQ(lv,s)},
  flip(){VS.flip=!VS.flip;rr()},
