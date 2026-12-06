@@ -17,6 +17,12 @@ let saving=Promise.resolve(),pendingSave=false;
 const lkey=id=>'gubun:'+id;
 function loadLocal(id){try{return JSON.parse(localStorage.getItem(lkey(id))||'null')}catch(e){return null}}
 function saveLocal(){try{localStorage.setItem(lkey(P.id),JSON.stringify(P));localStorage.setItem('gubun:last',JSON.stringify({id:P.id,name:P.name}))}catch(e){}}
+const p2=n=>String(n).padStart(2,'0');
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+function logAct(kind,lv){try{const now=Date.now();P.log=P.log||{};const k=dayKey(now),e=P.log[k]=P.log[k]||{};e[kind]=(e[kind]||0)+1;
+  if(lv!=null){e.lv=e.lv||[];if(!e.lv.includes(lv+1))e.lv.push(lv+1)}
+  const gap=now-(+P.la||0);e.sec=(e.sec||0)+(gap>0&&gap<10*60e3?Math.round(gap/1000):60);P.la=now;
+  const ks=Object.keys(P.log).sort();while(ks.length>180)delete P.log[ks.shift()]}catch(x){}}
 function save(){P.last=Date.now();saveLocal();if(!API)return;
   if(pendingSave)return;pendingSave=true;
   saving=saving.then(async()=>{pendingSave=false;setSync('저장 중…');
@@ -170,7 +176,7 @@ ${done&&!q.ok?`<div class="ex">정답: <b style="font-family:Newsreader,serif;fo
   return `${vhead(VQ.lv,VQ.s)}<div class="row" style="justify-content:space-between"><p class="lab" style="margin:0">${VQ.pos+1}/${n} · 통과 기준 ${VQ.pass}개</p><span class="pill b">맞힌 문제 ${VQ.score}</span></div>
 <div class="card" style="margin-top:8px">${body}${done?`<div class="row" style="margin-top:10px"><b class="${q.ok?'o':'x'}">${q.ok?'정답':'오답'}</b><button class="btn pri" data-act="vNext" id="vnext">${VQ.pos+1<n?'다음 문제':'결과 보기'}</button></div>`:''}</div>`};
 function vGrade(ok,ans){const q=VQ.list[VQ.pos];q.ans=ans;q.ok=ok;if(ok)VQ.score++;rr();const b=$('#vnext');if(b)b.focus({preventScroll:true})}
-function vEnd(){const ok=VQ.score>=VQ.pass,st=STAGES[VQ.s];if(ok)markStage(VQ.lv,VQ.s);
+function vEnd(){const ok=VQ.score>=VQ.pass,st=STAGES[VQ.s];logAct('v',VQ.lv);if(ok)markStage(VQ.lv,VQ.s);else save();
   VR={lv:VQ.lv,s:VQ.s,ok,line:`${VQ.score} / ${VQ.list.length}`,msg:ok?'통과!':`통과 기준은 ${VQ.pass}개예요. 새 문제로 다시 도전해요.`,wrong:VQ.list.filter(q=>!q.ok).map(q=>L[VQ.lv].W[q.k])};V='vres';render()}
 function markStage(lv,s){P.voc[lv]=P.voc[lv]||{};P.voc[lv][STAGES[s].k]=Date.now();save()}
 VIEWS.vres=()=>{const r=VR,last=r.s===STAGES.length-1;
@@ -193,7 +199,7 @@ function mPick(side,k){if(VM.gone.has(k))return;VM.bad=null;
   if(a.k===k){VM.gone.add(k);if(VM.gone.size===VM.rounds[VM.r].length){if(VM.r+1<VM.rounds.length){VM.r++;newRound()}else return mEnd()}}
   else{VM.miss++;VM.bad=side==='L'?{L:k,R:a.k}:{L:a.k,R:k}}
   rr()}
-function mEnd(){const ok=VM.miss<=STAGES[3].maxMiss;if(ok)markStage(VM.lv,3);
+function mEnd(){const ok=VM.miss<=STAGES[3].maxMiss;logAct('v',VM.lv);if(ok)markStage(VM.lv,3);else save();
   VR={lv:VM.lv,s:3,ok,line:`실수 ${VM.miss}번`,msg:`실수는 ${STAGES[3].maxMiss}번까지 괜찮아요. 단어 카드를 한 번 더 보고 다시 도전해요.`,wrong:[]};V='vres';render()}
 
 /* ---------- 개념 익히기 ---------- */
@@ -245,7 +251,7 @@ function startGame(lv,type){gStop();GS={lv,type,phase:'play',score:0,combo:0,max
   V='game';render();if(type==='meteor')gLoop()}
 function gTick(){gTimer=setInterval(()=>{if(V!=='game'||!GS||GS.phase!=='play'){gStop();return}GS.left-=.1;const e=$('#gTime');if(e)e.textContent=Math.max(0,Math.ceil(GS.left))+'초';const b=$('#gTbar');if(b)b.style.width=Math.max(0,GS.left/60*100)+'%';if(GS.left<=0)gOver()},100)}
 function gAdd(ok,k){if(ok){GS.combo++;GS.maxCombo=Math.max(GS.maxCombo,GS.combo);GS.hits++;GS.score+=10*Math.min(5,GS.combo)}else{GS.combo=0;if(k!=null&&!GS.miss.includes(k))GS.miss.push(k)}beep(ok)}
-function gOver(){gStop();if(!GS||GS.phase==='over')return;GS.phase='over';P.gm=P.gm||{};P.gm[GS.lv]=P.gm[GS.lv]||{};const prev=P.gm[GS.lv][GS.type]||0;GS.newBest=GS.score>prev;
+function gOver(){gStop();if(!GS||GS.phase==='over')return;GS.phase='over';logAct('g',GS.lv);P.gm=P.gm||{};P.gm[GS.lv]=P.gm[GS.lv]||{};const prev=P.gm[GS.lv][GS.type]||0;GS.newBest=GS.score>prev;
   if(GS.newBest)P.gm[GS.lv][GS.type]=GS.score;save();render()}
 /* 별똥별 */
 function gNewWave(){const k=gPick(1)[0],opts=shuf([k,...gDistract(k,3,'w')]);GS.wave={k,opts,start:performance.now(),dur:Math.max(2600,6500-GS.hits*160),lock:false,bad:[]}}
@@ -354,7 +360,7 @@ function orderUI(pc,pick,pool,done,pa,ua){return `<div class="tray" aria-label="
 <div class="row">${pool.map(k=>`<button class="chip${pick.includes(k)?' used':''}" data-act="${pa}" data-k="${k}" ${done?'disabled':''}>${esc(pc[k])}</button>`).join('')}</div>`}
 const sameOrder=(pc,pick)=>pick.length===pc.length&&pick.every((k,j)=>pc[k]===pc[j]);
 let sessN=0;
-function finishCard(){sessN++;const k=wkey(C.lv,C.id);P.prac[C.lv]=P.prac[C.lv]||[];if(!P.prac[C.lv].includes(C.id))P.prac[C.lv].push(C.id);
+function finishCard(){sessN++;logAct('c',C.lv);const k=wkey(C.lv,C.id);P.prac[C.lv]=P.prac[C.lv]||[];if(!P.prac[C.lv].includes(C.id))P.prac[C.lv].push(C.id);
   P.wrong=P.wrong.filter(x=>x!==k);if(C.err)P.wrong.push(k);if(P.need[C.lv])P.need[C.lv]--;save()}
 
 /* ---------- 구문 테스트 · 진단 ---------- */
@@ -384,7 +390,7 @@ ${done?`<div class="ex">정답: <span style="font-family:Newsreader,serif;font-s
 <div class="steps" aria-hidden="true">${Q.list.map((x,j)=>`<span class="${x.ans!==null?(x.ok?'on':'x'):''}"></span>`).join('')}</div>
 <div class="card">${body}${done?`<div class="row" style="margin-top:10px"><b class="${q.ok?'o':'x'}">${q.ok?'정답':'오답'}</b><button class="btn pri" data-act="tNext">${Q.pos+1<n?'다음 문제':'결과 보기'}</button></div>`:''}</div>`};
 function grade(q,ok){q.ok=ok;if(ok)Q.score++;rr()}
-function endTest(){const res={kind:Q.kind};
+function endTest(){const res={kind:Q.kind};if(Q.kind==='place')logAct('pt',null);else{logAct('t',Q.lv);if(Q.score>=PASS)logAct('tp',Q.lv)}
   if(Q.kind==='place'){const per=L.map((_,lv)=>Q.list.filter(q=>q.lv===lv&&q.ok).length);let start=per.findIndex(c=>c<2);if(start<0)start=L.length-1;
     P.placed=true;for(const k in P.passed)if(P.passed[k]==='place'||P.passed[k]==='pick')delete P.passed[k];for(let j=0;j<start;j++)if(!P.passed[j])P.passed[j]='place';P.cur=Math.max(P.cur,start);P.sel=start;res.per=per;res.start=start}
   else{const ok=Q.score>=PASS;P.tests.push({lv:Q.lv,s:Q.score,n:Q.list.length,ok,at:Date.now()});if(P.tests.length>60)P.tests=P.tests.slice(-60);
@@ -418,7 +424,7 @@ VIEWS.read=()=>{const r=RD(RQ.lv)[RQ.i],n=r.qs.length,need=RD_PASS(n);
 <div class="card"><p class="lab">문제 ${RQ.pos+1}/${n}</p><p class="qq" style="margin-top:0">${esc(q.q)}</p>
 <div class="opts">${st.o.map(o=>`<button class="opt${done?(o===0?' ok':o===st.ans?' no':''):''}" data-act="rAns" data-o="${o}" ${done?'disabled':''}>${esc(q.a[o])}</button>`).join('')}</div>
 ${done?`<div class="ex"><b class="${st.ans===0?'o':'x'}">${st.ans===0?'정답!':'아쉬워요.'}</b> ${esc(q.x)}</div><button class="btn pri" data-act="rNext">${RQ.pos+1<n?'다음 문제':'결과 보기'}</button>`:''}</div>`};
-function endRead(){const r=RD(RQ.lv)[RQ.i],n=r.qs.length,ok=RQ.score>=RD_PASS(n);P.rd[RQ.lv]=P.rd[RQ.lv]||{};const prev=P.rd[RQ.lv][r.id]||{};
+function endRead(){const r=RD(RQ.lv)[RQ.i],n=r.qs.length,ok=RQ.score>=RD_PASS(n);logAct('r',RQ.lv);if(ok)logAct('rp',RQ.lv);P.rd[RQ.lv]=P.rd[RQ.lv]||{};const prev=P.rd[RQ.lv][r.id]||{};
   P.rd[RQ.lv][r.id]={ok:!!prev.ok||ok,best:Math.max(prev.best||0,RQ.score),n,tries:(prev.tries||0)+1,at:Date.now()};
   RQ.lvPass=ok&&tryPass(RQ.lv);RQ.done=true;save();render()}
 
@@ -446,7 +452,7 @@ const A={
  slide(d){const n=L[VS.lv].W.length;VS.i=Math.max(0,Math.min(n-1,VS.i+ +d.d));VS.flip=false;VS.seen.add(VS.i);rr()},
  say(){speak(L[VS.lv].W[VS.i].w)},
  sayw(d){speak(d.w)},
- slidesDone(){markStage(VS.lv,0);VR={lv:VS.lv,s:0,ok:true,line:`${L[VS.lv].W.length}개`,msg:'',wrong:[]};V='vres';render()},
+ slidesDone(){logAct('v',VS.lv);markStage(VS.lv,0);VR={lv:VS.lv,s:0,ok:true,line:`${L[VS.lv].W.length}개`,msg:'',wrong:[]};V='vres';render()},
  vAns(d){const q=VQ.list[VQ.pos];if(q.ans!==null)return;vGrade(+d.j===q.k,+d.j)},
  vNext(){if(VQ.pos+1<VQ.list.length){VQ.pos++;render();const i=$('#sp');if(i)i.focus()}else vEnd()},
  mPick(d){mPick(d.side,+d.k)},
@@ -454,7 +460,7 @@ const A={
  lesson(d){const lv=Math.min(+d.lv,P.cur);if(!vocabDone(lv)||!LSN(lv).length){lvSel=lv;V='level';render();return}startLesson(lv)},
  lAns(d){if(LQ.ans[LQ.i]!==undefined)return;LQ.ans[LQ.i]=+d.o;rr()},
  lMove(d){LQ.i=Math.max(0,Math.min(LSN(LQ.lv).length-1,LQ.i+ +d.d));render()},
- lDone(){P.les=P.les||{};if(!P.les[LQ.lv])P.les[LQ.lv]=Date.now();save();V='ldone';render()},
+ lDone(){logAct('l',LQ.lv);P.les=P.les||{};if(!P.les[LQ.lv])P.les[LQ.lv]=Date.now();save();V='ldone';render()},
  pickChunk(d){C.sel=+d.k;rr()},
  setRole(d){C.lab[C.sel]=d.r;const n=itemById(C.lv,C.id).ch.length;for(let j=1;j<=n;j++){const k=(C.sel+j)%n;if(!C.lab[k]){C.sel=k;break}}rr()},
  checkRoles(){const ch=itemById(C.lv,C.id).ch;C.err1=ch.filter((c,k)=>C.lab[k]!==c.r).length;C.checked=true;P.ans++;if(!C.err1)P.cor++;else C.err++;rr()},
