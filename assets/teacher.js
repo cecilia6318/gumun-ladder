@@ -1,6 +1,7 @@
 // 구문 사다리 — 교사용 현황
 {
-const {esc,API,fmtTime,apiGet}=G;
+const {esc,fmtTime,apiGet}=G;
+const SV=G.allServers(),API=SV[0]||'';let partial='';
 const $=s=>document.querySelector(s);
 const STK=['slides','meaning','spelling','match','quiz'],STN=['카드','뜻','고르기','짝','퀴즈'];
 let L=[],rows=null,key='',err='',loading=false,f={g:'',c:'',q:''},sort={k:'id',d:1},sel=null,loadedAt=0,mode='students',calDay=null;
@@ -27,14 +28,22 @@ function stat(r){const P=r.data||{},prac=Object.values(P.prac||{}).reduce((a,v)=
     passed:Object.values(P.passed||{}).filter(x=>x==='test'||x==='place').length,voc:Object.keys(P.voc||{}).filter(k=>P.voc[k]&&P.voc[k].quiz).length,prac,
     acc:P.ans?Math.round(P.cor/P.ans*100):null,rd:Object.values(P.rd||{}).reduce((a,v)=>a+Object.values(v||{}).filter(x=>x&&x.ok).length,0),lt:ts[ts.length-1],tests:ts,wrong:(P.wrong||[]).length,last:+P.last||0,P}}
 async function load(){if(!key)return;loading=true;err='';render();
-  try{const r=await apiGet({action:'list',key});if(!r||!r.ok){err=r&&r.error==='bad_key'?'교사용 비밀번호가 맞지 않아요.':'불러오지 못했어요: '+(r&&r.error||'알 수 없는 오류');rows=null;if(r&&r.error==='bad_key'){key='';try{sessionStorage.removeItem('gubun:tkey')}catch(e){}}}
-    else{rows=(r.rows||[]).map(stat);loadedAt=Date.now();try{sessionStorage.setItem('gubun:tkey',key)}catch(e){}}}
-  catch(e){err='기록 저장 서버에 연결하지 못했어요. config.js의 API_URL과 Apps Script 배포 설정(액세스: 모든 사용자)을 확인하세요.'}
+  partial='';
+  /* 등록된 모든 기록 서버에 같은 비밀번호로 물어보고, 받아 준 서버의 학생만 합친다 */
+  const res=await Promise.allSettled(SV.map(u=>apiGet({action:'list',key},u)));
+  const okRes=res.filter(x=>x.status==='fulfilled'&&x.value&&x.value.ok),down=res.filter(x=>x.status!=='fulfilled').length;
+  if(okRes.length){const seen=new Map();okRes.forEach(x=>(x.value.rows||[]).forEach(r=>{if(!seen.has(String(r.id)))seen.set(String(r.id),r)}));
+    rows=[...seen.values()].map(stat);loadedAt=Date.now();try{sessionStorage.setItem('gubun:tkey',key)}catch(e){}
+    if(down)partial=`기록 서버 ${SV.length}개 중 ${down}개에 연결하지 못했어요. 그 서버의 학생은 빠져 있을 수 있어요.`}
+  else if(down===SV.length){err='기록 저장 서버에 연결하지 못했어요. config.js의 주소와 Apps Script 배포 설정(액세스: 모든 사용자)을 확인하세요.'}
+  else{err='교사용 비밀번호가 맞지 않아요.';rows=null;key='';try{sessionStorage.removeItem('gubun:tkey')}catch(e){}}
   loading=false;render()}
 
 function render(){const a=$('#app');
   if(!API){a.innerHTML=`<h1>학생 현황</h1><div class="card"><p class="err" style="margin-top:0">기록 저장 서버가 아직 설정되지 않았어요.</p><p style="margin-bottom:0">README의 2단계(구글 시트와 Apps Script 연결)를 마친 뒤 <b>config.js</b>의 <code>API_URL</code>에 웹 앱 주소를 넣으면 학생 기록이 이 화면에 모입니다.</p></div>`;return}
-  if(!key||(!rows&&!loading)){a.innerHTML=`<h1>학생 현황</h1><div class="card" style="max-width:520px"><form id="fk"><label for="k" style="margin-top:0">교사용 비밀번호</label><input id="k" type="password" autocomplete="current-password"><p class="sub" style="margin:8px 0 0">Apps Script의 TEACHER_KEY에 적은 값이에요.</p>${err?`<p class="err">${esc(err)}</p>`:''}<div class="row" style="margin-top:14px"><button class="btn pri" type="submit">들어가기</button></div></form></div>`;return}
+  if(!key||(!rows&&!loading)){a.innerHTML=`<h1>학생 현황</h1><div class="card" style="max-width:520px"><form id="fk"><label for="k" style="margin-top:0">교사용 비밀번호</label><input id="k" type="password" autocomplete="current-password"><p class="sub" style="margin:8px 0 0">Apps Script의 TEACHER_KEY에 적은 값이에요.</p>${err?`<p class="err">${esc(err)}</p>`:''}<div class="row" style="margin-top:14px"><button class="btn pri" type="submit">들어가기</button></div></form>
+<details style="margin-top:18px"><summary>총괄 선생님용: 다른 선생님께 줄 '확인 코드' 만들기</summary><p class="sub" style="margin:8px 0">내 교사용 비밀번호를 넣으면 64자리 확인 코드가 만들어져요. 다른 선생님은 이 코드를 Apps Script의 ADMIN_CODE에 적으면 돼요. 코드로는 비밀번호를 알아낼 수 없어요.</p>
+<form id="fh"><label for="hk" style="margin-top:0">내 교사용 비밀번호</label><input id="hk" type="password" autocomplete="off"><div class="row" style="margin-top:10px"><button class="btn sm" type="submit">확인 코드 만들기</button></div></form><p id="hout" style="word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:14px;margin:10px 0 0"></p></details></div>`;return}
   if(loading&&!rows){a.innerHTML='<h1>학생 현황</h1><p class="sub">학생 기록을 불러오는 중…</p>';return}
   if(sel){a.innerHTML=detail(rows.find(r=>r.id===sel));window.scrollTo({top:0});return}
   const gs=[...new Set(rows.map(r=>r.g))].sort(),cs=[...new Set(rows.filter(r=>!f.g||r.g===f.g).map(r=>r.c))].sort();
@@ -44,7 +53,7 @@ function render(){const a=$('#app');
   const th=(k,t)=>`<th><button class="nb" style="min-height:36px;padding:4px 6px;font-size:13px" data-sort="${k}">${t}${sort.k===k?(sort.d>0?' ▲':' ▼'):''}</button></th>`;
   if(mode==='daily'){a.innerHTML=daily(list,gs,cs);return}
   a.innerHTML=`${tabs()}<div class="row" style="justify-content:space-between"><h1 style="margin:0">학생 현황</h1><div class="row"><button class="btn sm" data-act="reload">${loading?'불러오는 중…':'새로고침'}</button><button class="btn sm" data-act="csv">CSV 내려받기</button><button class="btn sm" data-act="out">잠그기</button></div></div>
-<p class="sub">불러온 시각 ${fmtTime(loadedAt)} · 학생을 누르면 단계별 기록을 볼 수 있어요.${err?` <span class="err">${esc(err)}</span>`:''}</p>
+<p class="sub">불러온 시각 ${fmtTime(loadedAt)} · 학생을 누르면 단계별 기록을 볼 수 있어요.${err?` <span class="err">${esc(err)}</span>`:''}${partial?` <span class="err">${esc(partial)}</span>`:''}</p>
 <div class="row" style="align-items:flex-end"><div style="width:120px"><label for="fg">학년</label><select id="fg"><option value="">전체</option>${gs.map(g=>`<option ${f.g===g?'selected':''} value="${esc(g)}">${esc(g)}학년</option>`).join('')}</select></div>
 <div style="width:120px"><label for="fc">반</label><select id="fc"><option value="">전체</option>${cs.map(c=>`<option ${f.c===c?'selected':''} value="${esc(c)}">${+c}반</option>`).join('')}</select></div>
 <div style="flex:1;min-width:180px"><label for="fq">이름·학번 검색</label><input id="fq" type="text" value="${esc(f.q)}"></div></div>
@@ -103,7 +112,11 @@ function csv(){const head=['학번','이름','현재단계','통과단계수','�
   const lines=[head.join(',')].concat(rows.map(r=>[r.id,r.name,r.cur,r.passed,r.voc,r.prac,r.rd,r.acc==null?'':r.acc,r.lt?`${+r.lt.lv+1}단계 ${r.lt.s}/${r.lt.n}`:'',r.wrong,r.last?new Date(r.last).toLocaleString('ko-KR'):''].map(q).join(',')));
   const b=new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`구문사다리_학생현황_${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove()}
 
-document.addEventListener('submit',e=>{if(e.target.id==='fk'){e.preventDefault();key=$('#k').value.trim();if(key)load()}});
+document.addEventListener('submit',async e=>{if(e.target.id==='fk'){e.preventDefault();key=$('#k').value.trim();if(key)load()}
+  if(e.target.id==='fh'){e.preventDefault();const v=$('#hk').value.trim(),o=$('#hout');if(!v)return;
+    try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
+      o.innerHTML='';o.append('확인 코드: ',Object.assign(document.createElement('b'),{textContent:hex}),' ');const c=Object.assign(document.createElement('button'),{className:'btn sm',type:'button',textContent:'복사'});c.onclick=async()=>{try{await navigator.clipboard.writeText(hex);c.textContent='복사됨'}catch(x){}};o.append(c)}
+    catch(x){o.textContent='이 브라우저에서는 만들 수 없어요. 주소가 https://로 시작하는지 확인하세요.'}}});
 document.addEventListener('change',e=>{if(e.target.id==='fg'){f.g=e.target.value;f.c='';render()}if(e.target.id==='fc'){f.c=e.target.value;render()}
   if(e.target.id==='dday'&&e.target.value){day=e.target.value>today()?today():e.target.value;render()}if(e.target.id==='rf')rFrom=e.target.value;if(e.target.id==='rt')rTo=e.target.value});
 document.addEventListener('input',e=>{if(e.target.id==='fq'){f.q=e.target.value.trim();const p=e.target.selectionStart;render();const i=$('#fq');i.focus();i.setSelectionRange(p,p)}});

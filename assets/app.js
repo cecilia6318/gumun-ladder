@@ -1,6 +1,7 @@
 // 구문 사다리 — 학생용 앱
 {
-const {ROLES,RORDER,esc,shuf,API,ann,legend,speak,summary,apiGet,apiPost}=G;
+const {ROLES,RORDER,esc,shuf,ann,legend,speak,summary,apiGet,apiPost}=G;
+let API=G.allServers()[0]||'';
 const PASS=10,NQ=12,PRAC_MIN=8,RETRY=4;
 const STAGES=[
  {k:'slides',t:'단어 카드',d:'카드를 모두 넘겨 보기'},
@@ -27,7 +28,7 @@ function save(){P.last=Date.now();saveLocal();if(!API)return;
   if(pendingSave)return;pendingSave=true;
   saving=saving.then(async()=>{pendingSave=false;setSync('저장 중…');
     const body={action:'save',id:P.id,name:P.name,summary:summary(P,L),data:JSON.parse(JSON.stringify(P))};
-    for(let t=0;t<2;t++){try{const r=await apiPost(body);if(r&&r.ok){setSync('저장됨 ✓');return}
+    for(let t=0;t<2;t++){try{const r=await apiPost(body,API);if(r&&r.ok){setSync('저장됨 ✓');return}
         if(r&&r.error==='name_mismatch'){setSync('저장 실패: 학번과 이름이 맞지 않아요',1);return}throw new Error(r&&r.error)}
       catch(e){if(t)setSync('저장 실패 · 다음 활동 때 다시 저장해요',1);else await new Promise(r=>setTimeout(r,1500))}}})}
 function setSync(t,bad){syncState=t;const el=$('#sync');if(el){el.textContent=t;el.className='sync'+(bad?' bad':'')}}
@@ -75,8 +76,9 @@ ${loginErr?`<p class="err">${esc(loginErr)}</p>`:''}
 ${API?'':'<p class="sub" style="margin-top:16px">※ 기록 저장 서버가 설정되지 않아 학습 기록이 이 기기에만 저장됩니다.</p>'}</div>`};
 async function doLogin(name,id){loginErr='';busy=true;render();
   let local=loadLocal(id);if(local&&local.name!==name)local=null;
+  API=G.serverFor(id);
   let remote=null,ok=!API;
-  if(API){try{const r=await apiGet({action:'load',id,name});
+  if(API){try{const r=await apiGet({action:'load',id,name},API);
       if(r&&r.ok){remote=r.data;ok=true}else if(r&&r.error==='name_mismatch'){busy=false;loginErr='이 학번은 다른 이름으로 등록되어 있어요. 이름을 확인하거나 선생님께 문의하세요.';render();return}
       else throw new Error(r&&r.error)}
     catch(e){warn='기록 저장 서버에 연결하지 못했어요. 지금은 이 기기에 저장하고, 연결되면 다시 저장합니다.'}}

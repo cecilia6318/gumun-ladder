@@ -7,6 +7,10 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const pad=n=>String(n).padStart(2,'0');
 const CFG=Object.assign({API_URL:'',LEVELS:10},window.CONFIG||{});
 const API=String(CFG.API_URL||'').trim();
+/* 반별 기록 서버: config.js의 SERVERS {"학번 앞 세 자리": "웹 앱 주소"} */
+const SERVERS={};Object.entries(CFG.SERVERS||{}).forEach(([k,v])=>{const u=String(v||'').trim();if(u)SERVERS[String(k).trim()]=u});
+function serverFor(id){id=String(id||'');return SERVERS[id.slice(0,3)]||SERVERS[id.slice(0,1)]||API}
+function allServers(){return [...new Set([API,...Object.values(SERVERS)].filter(Boolean))]}
 
 /* "S:The baby=그 아기는|V:smiled=미소 지었다" → 덩어리 배열 */
 function parseChunks(c){return String(c||'').split('|').map(s=>s.trim()).filter(Boolean).map(s=>{
@@ -28,8 +32,8 @@ async function loadLevels(){const n=Math.max(+CFG.LEVELS||0,20),v=Math.floor(Dat
   return out.map((d,i)=>prepLevel(d,i+1))}
 
 /* 구글 Apps Script 통신 */
-async function apiGet(params){const u=API+(API.includes('?')?'&':'?')+new URLSearchParams(params);const r=await fetch(u,{redirect:'follow'});if(!r.ok)throw new Error('http '+r.status);return r.json()}
-async function apiPost(body){const r=await fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+async function apiGet(params,url){url=url||API;const u=url+(url.includes('?')?'&':'?')+new URLSearchParams(params);const r=await fetch(u,{redirect:'follow'});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+async function apiPost(body,url){const r=await fetch(url||API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});if(!r.ok)throw new Error('http '+r.status);return r.json()}
 
 /* 학생 기록 요약 (시트의 열로 저장) */
 function summary(P,L){const prac=Object.values(P.prac||{}).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0),ts=P.tests||[],lt=ts[ts.length-1];
@@ -43,5 +47,5 @@ const legend=rs=>'<div class="legend">'+rs.map(r=>`<span class="r-${r}"><b>${r}<
 function fmtTime(t){if(!t)return '-';const d=new Date(+t);if(isNaN(d))return '-';return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
 function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
-window.G={ROLES,RORDER,esc,shuf,pad,CFG,API,parseChunks,joinEn,sentence,chunkErrors,parseWord,prepLevel,loadLevels,apiGet,apiPost,summary,ann,legend,fmtTime,speak};
+window.G={ROLES,RORDER,esc,shuf,pad,CFG,API,SERVERS,serverFor,allServers,parseChunks,joinEn,sentence,chunkErrors,parseWord,prepLevel,loadLevels,apiGet,apiPost,summary,ann,legend,fmtTime,speak};
 })();

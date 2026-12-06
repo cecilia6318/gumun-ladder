@@ -12,6 +12,16 @@
 
 const TEACHER_KEY = '여기에-교사용-비밀번호를-적으세요';
 
+// (선택) 여러 선생님이 기록 서버를 나눠 쓸 때, 총괄 선생님이 알려 준 '확인 코드'(영문·숫자 64자리).
+// 이 코드를 적어 두면 총괄 선생님이 자기 비밀번호로 이 서버의 학생 목록도 볼 수 있어요.
+// 확인 코드로는 총괄 선생님의 비밀번호를 알아낼 수 없어요. 쓰지 않으면 '' 그대로 두세요.
+const ADMIN_CODE = '';
+
+function sha256_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8)
+    .map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+
 const SHEET_NAME = '학습기록';
 const HEAD = ['학번', '이름', '현재단계', '통과단계수', '어휘완료단계', '학습문장수', '정답률(%)', '최근테스트', '오답수', '마지막학습', '기록(수정 금지)'];
 
@@ -48,7 +58,9 @@ function doGet(e) {
   try {
     if (p.action === 'load') return out_(load_(p.id, p.name));
     if (p.action === 'list') {
-      if (String(p.key || '') !== TEACHER_KEY) return out_({ ok: false, error: 'bad_key' });
+      const k = String(p.key || '');
+      const code = String(ADMIN_CODE || '').trim().toLowerCase();
+      if (!(k === TEACHER_KEY || (code && sha256_(k) === code))) return out_({ ok: false, error: 'bad_key' });
       return out_(list_());
     }
     return out_({ ok: true, service: 'gubun-ladder' });
